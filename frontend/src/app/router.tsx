@@ -6,6 +6,7 @@ import { routePaths } from '../content/routes'
 import { AboutPage } from '../pages/about/AboutPage'
 import { ArticlePage } from '../pages/blog/ArticlePage'
 import { BlogPage } from '../pages/blog/BlogPage'
+import { TopicsPage } from '../pages/blog/TopicsPage'
 import { ContactPage } from '../pages/contact/ContactPage'
 import { HomePage } from '../pages/home/HomePage'
 import { LegalPage } from '../pages/legal/LegalPage'
@@ -39,8 +40,8 @@ export const router = createBrowserRouter([
       { index: true, element: <HomePage /> },
       { path: routePaths.about.slice(1), element: <AboutPage /> },
       { path: routePaths.photos.slice(1), element: <PhotosPage /> },
-      { path: 'topics', element: <Navigate to={routePaths.blog} replace /> },
-      { path: 'topics/:slug', element: <Navigate to={routePaths.blog} replace /> },
+      { path: 'topics', element: <TopicsPage /> },
+      { path: 'topics/:slug', element: <TopicsPage /> },
       { path: routePaths.blog.slice(1), element: <BlogPage /> },
       { path: `${routePaths.blog.slice(1)}/:slug`, element: <ArticlePage /> },
       { path: routePaths.videos.slice(1), element: <VideosPage /> },

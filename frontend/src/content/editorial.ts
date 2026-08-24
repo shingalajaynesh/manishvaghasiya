@@ -576,45 +576,679 @@ export const articles: ArticleSummary[] = [
       },
     ],
   },
+  {
+    slug: 'daily-habits-of-highly-focused-students',
+    title: 'Daily Habits of Highly Focused Students: The Science of Deep Concentration',
+    excerpt: 'A research-backed framework on mastering deep focus, optimizing morning routines, overcoming digital dopamine addiction, and achieving top academic results with fewer study hours.',
+    topic: 'Students and Career Guidance',
+    audience: 'Students',
+    readTime: '13 min read',
+    leadMagnet: 'Student Confidence Starter Guide',
+    publishedAt: '2026-08-20',
+    updatedAt: '2026-08-24',
+    author: 'Manish Vaghasiya',
+    keyTakeaways: [
+      'Deep focus is a trainable cognitive muscle, not an innate talent bestowed at birth.',
+      'Protecting the first 90 minutes of your morning creates unmatched academic productivity.',
+      'Multitasking and study multitasking reduce IQ scores by up to 10 points during learning sessions.',
+      'Structured physical movement and sunlight exposure dramatically enhance alertness and memory consolidation.',
+      'Daily intentional recovery prevents the chronic burnout that derails high-achieving students.',
+    ],
+    sections: [
+      {
+        heading: '1. The Cognitive Crisis of Modern Digital Distraction',
+        paragraphs: [
+          'We live in the most distracted era in human history. Short-form video algorithms, push notifications, and instant messaging have fragmented the human attention span into 30-second intervals. For students preparing for board exams or competitive tests, this constant mental fragmentation creates a state of chronic cognitive exhaustion.',
+          'When you glance at your phone during a study session, your attention does not switch cleanly; a significant portion of your mental bandwidth remains stuck on that distraction—a phenomenon neuroscientists call attention residue. Achieving academic excellence requires intentionally building fortress-like focus habits.',
+        ],
+      },
+      {
+        heading: '2. The 90-Minute Morning Deep Work Block',
+        paragraphs: [
+          'Cortisol and cognitive alertness naturally peak within the first two hours of waking. High-performing students capitalize on this neurological window by dedicating the first 90 minutes of the morning exclusively to their most conceptually demanding subject.',
+          'During this window:\n• Zero smartphone contact for the first 60 minutes after waking.\n• Keep only one textbook and one notebook on the desk.\n• Work with an analog stopwatch in 45-minute focus sprints with a 5-minute hydration stretch.',
+        ],
+      },
+      {
+        heading: '3. Engineering a Distraction-Free Study Sanctuary',
+        paragraphs: [
+          'Relying on willpower to ignore temptations is a losing battle. Your physical environment dictates your cognitive performance. Create a dedicated study space associated solely with focus.',
+          'Rules for your study sanctuary:\n• Physical Phone Separation: Charge your phone in another room during study blocks.\n• Visual Minimalism: Keep only current study materials in your visual field.\n• Natural Light and Hydration: Adequate lighting and regular water intake reduce cognitive fatigue by up to 25%.',
+        ],
+      },
+      {
+        heading: '4. Active Recall vs. The Illusion of Competence',
+        paragraphs: [
+          'Reading textbooks repeatedly or highlighting passages gives a false sense of mastery. The human brain consolidates neural connections only when forced to retrieve information.',
+          'Implement Active Retrieval protocols: after completing a chapter, close the book and summarize key theorems, flowcharts, or formulas onto a blank sheet. Cross-check your retention and repeat until recall is effortless.',
+        ],
+      },
+      {
+        heading: '5. Daily Recovery, Sleep, and Neurochemical Balance',
+        paragraphs: [
+          'High concentration requires high-quality neurochemical recovery. Consistent 7–8 hour sleep cycles are non-negotiable for transferring short-term memory into long-term storage in the cerebral cortex. Practice an evening wind-down routine without screens for 45 minutes before sleep.',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: 'How do I handle drowsiness and low energy while studying in the afternoon?',
+        answer: 'Take a 20-minute power nap or a 10-minute brisk walk in fresh air. Avoid heavy carbohydrate meals before study blocks, and ensure adequate hydration.',
+      },
+      {
+        question: 'How many hours should a student study daily for top competitive exam results?',
+        answer: 'Quality always beats quantity. 5 to 6 hours of hyper-focused deep work produce far greater conceptual retention than 12 hours of distracted pseudo-studying.',
+      },
+      {
+        question: 'What is the best way to regain focus when my mind wanders during long chapters?',
+        answer: 'Use the "Rubber Band" or somatic grounding technique: take 3 deep breaths, write down the distracting thought on a notepad to review later, and immediately resume reading out loud.',
+      },
+    ],
+  },
+  {
+    slug: 'how-parents-can-stop-comparing-children',
+    title: 'How Parents Can Stop Comparing Children and Unlock True Potential',
+    excerpt: 'A psychological and compassionate guide for parents on breaking the destructive cycle of comparing siblings and peers, rebuilding authentic self-worth, and celebrating individual uniqueness.',
+    topic: 'Parenting',
+    audience: 'Parents',
+    readTime: '12 min read',
+    leadMagnet: 'Parenting Mistakes Gujarati Families Should Avoid',
+    publishedAt: '2026-08-20',
+    updatedAt: '2026-08-24',
+    author: 'Manish Vaghasiya',
+    keyTakeaways: [
+      'Comparative parenting damages self-esteem and fuels chronic resentment between siblings and peers.',
+      'Every child possesses a unique developmental timeline and distinct cognitive strength profile.',
+      'Praising effort, perseverance, and curiosity builds intrinsic motivation far better than rank comparison.',
+      'Unconscious comparisons often reflect parents\' own unhealed societal anxieties and status pressures.',
+      'Shifting to benchmark-against-self models allows children to thrive without fear of judgment.',
+    ],
+    sections: [
+      {
+        heading: '1. The Hidden Psychological Damage of Comparison',
+        paragraphs: [
+          'In many traditional households, comparison is weaponized with good intentions. Parents frequently believe that pointing out a cousin\'s high marks or a neighbor\'s discipline will motivate their child to work harder. In psychological reality, comparison produces the exact opposite result.',
+          'When a child hears "Why can\'t you be more like your cousin?", they do not hear a call to study harder. They hear: "You are inadequate, and our love and pride in you are conditional on you mimicking someone else." This creates deep-seated inadequacy, chronic anxiety, and rebellious withdrawal.',
+        ],
+      },
+      {
+        heading: '2. Uncovering the Root: Societal Status and Parental Anxiety',
+        paragraphs: [
+          'Most comparative habits stem not from the child\'s behavior, but from parental fear of societal judgment. When relatives or social circles discuss academic ranks and entrance exams, parents feel an unconscious urge to defend their family prestige.',
+          'Recognizing that your child is an independent human being—not a trophy for societal validation—is the first step toward genuine empathetic parenting. Your role is to cultivate their individual strengths, not mold them into a clone of society\'s expectations.',
+        ],
+      },
+      {
+        heading: '3. The Benchmark-Against-Self Framework',
+        paragraphs: [
+          'Replace external peer comparisons with personal growth tracking:\n• Compare Today with Yesterday: Ask "Did you understand this concept better today than last week?"\n• Focus on Work Ethic and Integrity: Celebrate hours of dedicated practice rather than test rankings.\n• Acknowledge Non-Academic Talents: Validate emotional intelligence, artistic creativity, problem-solving, and kindness alongside academic marks.',
+        ],
+      },
+      {
+        heading: '4. Healing Sibling Rivalry and Building Family Unity',
+        paragraphs: [
+          'When parents compare siblings, they inadvertently sow seeds of lifelong resentment. Eliminate phrases like "Look how disciplined your elder brother is." Instead, give each child individual praise for their unique contributions to the home and their personal milestones.',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: 'How do I answer relatives when they constantly ask about my child\'s exam marks?',
+        answer: 'Respond with calm pride and firm grace: "Our child is working hard, learning valuable life skills, and we are proud of their progress." Refuse to engage in comparative rank debates.',
+      },
+      {
+        question: 'What if one child is naturally brilliant at academics and the other struggles?',
+        answer: 'Provide extra academic coaching for the struggling child without shame, while actively recognizing and celebrating the non-academic gifts where that child naturally excels.',
+      },
+      {
+        question: 'How can a parent apologize after years of comparing their teenager to others?',
+        answer: 'Have an open, heart-to-heart conversation: "I realize that comparing you to others was wrong and hurtful. I am sorry. I love you for who you are, and I believe in your unique path."',
+      },
+    ],
+  },
+  {
+    slug: 'overcoming-procrastination-and-lazy-mindset',
+    title: 'Overcoming Procrastination and Developing Relentless Mental Drive',
+    excerpt: 'A tactical guide to understanding the neuroscience of task avoidance, beating chronic delays with the 5-Minute Momentum rule, and creating unstoppable daily execution habits.',
+    topic: 'Students and Career Guidance',
+    audience: 'Students',
+    readTime: '14 min read',
+    leadMagnet: 'Student Confidence Starter Guide',
+    publishedAt: '2026-08-20',
+    updatedAt: '2026-08-24',
+    author: 'Manish Vaghasiya',
+    keyTakeaways: [
+      'Procrastination is an emotional regulation problem, not a character flaw or laziness.',
+      'The brain avoids daunting tasks because the amygdala perceives potential failure as a threat.',
+      'The "5-Minute Momentum Rule" dissolves cognitive starting resistance effortlessly.',
+      'Breaking complex syllabi into micro-deliverables eliminates psychological paralysis.',
+      'Replacing self-criticism with self-compassion accelerates task completion and productivity.',
+    ],
+    sections: [
+      {
+        heading: '1. The True Neuroscience Behind Procrastination',
+        paragraphs: [
+          'Society commonly labels people who delay important tasks as "lazy" or "unmotivated." Behavioral science reveals a fundamentally different truth: procrastination is a subconscious emotional coping mechanism. When a task appears overwhelming, boring, or tied to high stakes of failure, the brain\'s emotional center (the amygdala) triggers an avoidance response.',
+          'Scrolling social media or cleaning your room instead of studying is your nervous system\'s attempt to escape immediate emotional discomfort. Recognizing this dynamic allows you to tackle the root psychological trigger rather than blaming your character.',
+        ],
+      },
+      {
+        heading: '2. The 5-Minute Momentum Protocol',
+        paragraphs: [
+          'Starting a task requires far more mental energy than continuing it. The 5-Minute Momentum Protocol exploits this psychological law:\n• Make a micro-commitment: "I will work on this difficult chapter for only 5 minutes. If I still want to quit after 5 minutes, I have full permission to stop."\n• Once you begin, the Zeigarnik effect (the brain\'s desire to finish uncompleted tasks) takes over, and continuing becomes easy.\n• 85% of the time, students continue working for 45 to 60 minutes once the starting hurdle is crossed.',
+        ],
+      },
+      {
+        heading: '3. Micro-Chunking: Turning Mountains into Stepping Stones',
+        paragraphs: [
+          'A study goal like "Complete Physics Mechanics syllabus" triggers instant overwhelm. A micro-chunked goal like "Solve problems 1 to 5 on Page 42" triggers immediate action.',
+          'Always break large study goals into concrete physical actions that take under 25 minutes. Write them on a physical notepad and cross them off with a pen to generate neurochemical dopamine reward signals.',
+        ],
+      },
+      {
+        heading: '4. Eliminating the Perfectionism Trap',
+        paragraphs: [
+          'Perfectionism is the primary driver of chronic procrastination. Many students delay starting because they believe conditions must be ideal—a clean room, perfect mood, and 4 uninterrupted hours.',
+          'Adopt the "Messy First Draft" philosophy: imperfect action taken today is infinitely superior to perfect plans postponed until tomorrow.',
+        ],
+      },
+      {
+        heading: '5. Building an Unbreakable Daily Action Routine',
+        paragraphs: [
+          'Establish non-negotiable daily anchors: study at the exact same desk at the exact same hour every day. When action becomes an automated habit, cognitive resistance evaporates.',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: 'What should I do when I feel completely overwhelmed by a massive exam syllabus?',
+        answer: 'Pick the single smallest, easiest subtopic. Solve just 3 problems. Achieving one tiny victory breaks the cycle of paralysis and restores your momentum.',
+      },
+      {
+        question: 'Why do I procrastinate on tasks even when I know the deadline is approaching?',
+        answer: 'Approaching deadlines increase anxiety. If your brain associates the task with extreme stress, it seeks instant relief through distraction. Lower the stakes by committing to just 10 minutes of work.',
+      },
+      {
+        question: 'How do habit trackers help defeat chronic procrastination?',
+        answer: 'Visual habit trackers provide immediate visual proof of progress. Crossing off daily boxes reinforces your identity as a disciplined, action-oriented individual.',
+      },
+    ],
+  },
+  {
+    slug: 'building-emotional-intelligence-in-children',
+    title: 'Building Emotional Intelligence in Children: A Parent\'s Practical Blueprint',
+    excerpt: 'How to teach children emotional vocabulary, healthy frustration tolerance, empathetic conflict resolution, and mental resilience from childhood through young adulthood.',
+    topic: 'Parenting',
+    audience: 'Parents',
+    readTime: '11 min read',
+    leadMagnet: 'Parenting Mistakes Gujarati Families Should Avoid',
+    publishedAt: '2026-08-20',
+    updatedAt: '2026-08-24',
+    author: 'Manish Vaghasiya',
+    keyTakeaways: [
+      'Emotional Intelligence (EQ) is a stronger predictor of life success and relationship happiness than IQ alone.',
+      'Validating emotions while setting boundaries on behavior teaches self-regulation.',
+      'Children learn emotional control by observing how parents handle stress and anger at home.',
+      'Teaching precise emotional vocabulary prevents destructive physical and verbal tantrums.',
+      'Allowing children to experience healthy frustration builds lifelong grit and problem-solving resilience.',
+    ],
+    sections: [
+      {
+        heading: '1. Why Emotional Intelligence Outweighs Academic IQ',
+        paragraphs: [
+          'While academic grades open doors to initial job interviews, emotional intelligence (EQ)—the ability to recognize, understand, and manage emotions in oneself and others—determines lifelong career success, marital harmony, and personal peace.',
+          'A child with high IQ but low EQ will struggle with leadership, crumble under workplace pressure, and experience volatile relationships. Cultivating EQ at home provides your child with an unshakeable inner foundation.',
+        ],
+      },
+      {
+        heading: '2. The 4-Step Emotion Coaching Framework',
+        paragraphs: [
+          'Step 1: Notice the Emotion Early. Pay attention to subtle behavioral shifts before tantrums or explosive anger occur.\n\nStep 2: Connect Before Correcting. Treat emotional outbursts as opportunities for closeness and teaching rather than defiance.\n\nStep 3: Name the Emotion. Help the child label their feeling: "Are you feeling frustrated because the homework is tricky, or tired from football practice?" Naming an emotion engages the rational prefrontal cortex.\n\nStep 4: Problem-Solve Collaboratively. "It is okay to feel angry, but it is not okay to throw items or speak rudely. What can we do to solve this together?"',
+        ],
+      },
+      {
+        heading: '3. Modeling Emotional Mastery in Daily Domestic Life',
+        paragraphs: [
+          'Children are keen observers and poor listeners. If a parent reacts to spilled milk or traffic delays with shouting and slamming doors, the child adopts that exact emotional playbook.',
+          'Model healthy emotional regulation: when stressed, say out loud: "I had a stressful day at work and I am feeling irritable. I am going to wash my face and sit quietly for 10 minutes so I can be present with you."',
+        ],
+      },
+      {
+        heading: '4. Cultivating Empathy and Social Awareness',
+        paragraphs: [
+          'Encourage empathy by asking perspective-taking questions during daily conversations: "How do you think your classmate felt when that happened?" Encourage acts of service, kindness, and sharing within the family and community.',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: 'How can parents handle a child who cries easily over minor disappointments?',
+        answer: 'Never shame sensitivity with phrases like "Don\'t cry like a baby." Hug the child, acknowledge the disappointment, and guide them to take 3 deep breaths before brainstorming solutions.',
+      },
+      {
+        question: 'At what age can parents start teaching emotional intelligence?',
+        answer: 'From as early as age 2 to 3, by helping them name basic emotions like happy, sad, mad, and scared through storybooks and daily conversations.',
+      },
+      {
+        question: 'How does high EQ protect teenagers from peer pressure and bad habits?',
+        answer: 'Teenagers with high EQ possess strong self-awareness and self-respect. They do not depend on peer approval for validation, making them confident in saying "No" to harmful trends.',
+      },
+    ],
+  },
+  {
+    slug: 'handling-failure-in-business-and-career',
+    title: 'How to Handle Career Setbacks and Rebuild After Professional Failure',
+    excerpt: 'A roadmap for young professionals, graduates, and entrepreneurs on overcoming career burnout, financial stress, loss of confidence, and pivoting into lasting success.',
+    topic: 'Students and Career Guidance',
+    audience: 'Students',
+    readTime: '13 min read',
+    leadMagnet: 'Student Confidence Starter Guide',
+    publishedAt: '2026-08-20',
+    updatedAt: '2026-08-24',
+    author: 'Manish Vaghasiya',
+    keyTakeaways: [
+      'Professional failure is a diagnostic market feedback loop, not an indictment of your human capability.',
+      'Separating your professional identity from your human worth prevents psychological collapse.',
+      'Conducting an unemotional post-mortem reveals the exact tactical skills required for your next venture.',
+      'Maintaining lean personal overheads during career pivots provides crucial financial runway.',
+      'Resilience is forged in the crucible of career setbacks, creating seasoned leaders and entrepreneurs.',
+    ],
+    sections: [
+      {
+        heading: '1. Deconstructing Professional Setbacks and Financial Loss',
+        paragraphs: [
+          'Whether it is losing a dream job, failing a professional licensing exam, or facing financial loss in a startup venture, career setbacks strike at the core of personal identity, status, and financial security.',
+          'In competitive professional landscapes, failure is often treated as a shameful taboo. However, every legendary entrepreneur, corporate leader, and visionary has walked through seasons of profound professional disappointment. The defining differentiator is not the absence of failure, but the speed and wisdom of recovery.',
+        ],
+      },
+      {
+        heading: '2. The 3-Step Professional Recovery Blueprint',
+        paragraphs: [
+          'Phase 1: Emotional and Financial Stabilization (Days 1–14). Avoid impulsive, panic-driven career moves. Audit your financial reserves, reduce non-essential expenses, and allow yourself to process the grief of lost expectations without self-blame.\n\nPhase 2: Objective Tactical Post-Mortem (Weeks 3–4). Analyze what went wrong with scientific objectivity. Was the failure caused by inadequate market demand, poor cashflow management, skill deficits, or macroeconomic shifts? Extract the critical lessons.\n\nPhase 3: Targeted Upskilling and Strategic Re-entry (Months 2–6). Identify current high-demand industry skills, build practical portfolio projects, and network proactively with industry mentors.',
+        ],
+      },
+      {
+        heading: '3. Managing Family Expectations and Social Pressure',
+        paragraphs: [
+          'In close-knit communities, career setbacks often bring uncomfortable questions from relatives and peers. Maintain quiet dignity: communicate openly with your immediate family about your plan, while filtering out gossip and negativity from distant acquaintances.',
+        ],
+      },
+      {
+        heading: '4. The Mindset of the Relentless Builder',
+        paragraphs: [
+          'Adopt the perspective that a setback is merely tuition paid to the university of life. When you view challenges as essential training for future leadership, fear transforms into determination.',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: 'How do I explain a career gap or failed business venture in a job interview?',
+        answer: 'Own the experience with confidence and transparency: "I launched a venture that provided incredible real-world lessons in operations, customer acquisition, and grit. Here is what I mastered and how it benefits your company."',
+      },
+      {
+        question: 'How do I overcome the fear of starting a new business after a heavy loss?',
+        answer: 'Start with low capital, high-skill service businesses or freelance consulting to rebuild cash reserves and self-belief before undertaking capital-intensive projects.',
+      },
+      {
+        question: 'How can family members support someone who just experienced a career setback?',
+        answer: 'Provide emotional stability, avoid unsolicited financial lectures, and reassure them of your unconditional faith in their talent and integrity.',
+      },
+    ],
+  },
+  {
+    slug: 'parent-teen-communication-rules',
+    title: '7 Non-Negotiable Rules for Parent-Teen Peace and Mutual Respect',
+    excerpt: 'Essential daily boundaries and conversational protocols that eliminate screaming matches, restore emotional safety, and bridge the generational divide in modern households.',
+    topic: 'Parenting',
+    audience: 'Parents',
+    readTime: '12 min read',
+    leadMagnet: 'Parenting Mistakes Gujarati Families Should Avoid',
+    publishedAt: '2026-08-20',
+    updatedAt: '2026-08-24',
+    author: 'Manish Vaghasiya',
+    keyTakeaways: [
+      'Screaming and lecturing immediately activate teenage defensiveness and shutdown.',
+      'Conversations should be dialogues with active listening, not one-sided interrogations.',
+      'Respecting teenage personal boundaries and privacy builds reciprocal respect for house rules.',
+      'Separate behavioral guidance from unconditional love and emotional acceptance.',
+      'Consistency and calm authority earn more influence than emotional outbursts.',
+    ],
+    sections: [
+      {
+        heading: '1. The Breaking Point of Modern Parent-Teen Communication',
+        paragraphs: [
+          'Many homes operate in a state of continuous tension between parents and teenagers. Routine interactions regarding homework, phone usage, and bedtime frequently erupt into shouting matches followed by days of icy silence.',
+          'To establish lasting harmony, families must replace chaotic emotional reactions with clear, non-negotiable conversational ground rules that protect dignity on both sides.',
+        ],
+      },
+      {
+        heading: '2. The 7 Ground Rules for Parent-Teen Harmony',
+        paragraphs: [
+          'Rule 1: The Zero-Yelling Policy. If voices are raised, the conversation automatically pauses for 20 minutes.\n\nRule 2: No Public Humiliation. Never reprimand or criticize your teenager in front of relatives, siblings, or friends.\n\nRule 3: The 3:1 Affirmation Ratio. For every corrective remark you make, provide at least three genuine affirmations of gratitude, effort, or character.\n\nRule 4: Listen to Understand, Not to Counter-Attack. When your teen shares a frustration, summarize their perspective before offering advice.\n\nRule 5: Distinguish Identity from Behavior. Say "That choice was poor," never "You are foolish or lazy."\n\nRule 6: Equal Digital Boundaries. Family rules regarding screens at meal times and bedrooms apply to parents as well as teens.\n\nRule 7: Never Go to Bed in Hostility. Reconnect with a simple gesture or kind word before the day ends.',
+        ],
+      },
+      {
+        heading: '3. Navigating Sensitive Topics: Friendships, Studies, and Future',
+        paragraphs: [
+          'When discussing sensitive matters like peer groups or career paths, ask open-ended questions: "What do you find most interesting about this field?" rather than issuing unilateral declarations.',
+        ],
+      },
+      {
+        heading: '4. The Long-Term Reward: Lifelong Friendship with Your Adult Child',
+        paragraphs: [
+          'Parenting is a temporary 20-year assignment, but friendship with your adult child lasts for decades. The patience and respect you model today dictate whether your child will willingly seek your counsel when they are 30.',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: 'What if my teenager rolls their eyes and walks away during a conversation?',
+        answer: 'Do not chase them angrily. State calmly: "I expect respect, and I will treat you with respect. We will discuss this at dinner when we are both ready."',
+      },
+      {
+        question: 'How do I handle a teenager who only communicates with one-word answers?',
+        answer: 'Engage in shared parallel activities (car rides, sports, cooking) where conversation happens naturally without intense direct eye contact.',
+      },
+      {
+        question: 'Can these rules work even if we have had a toxic relationship for years?',
+        answer: 'Yes. Consistency over 4 to 6 weeks softens even deeply entrenched resistance. Change begins with the parent modeling unbroken calm.',
+      },
+    ],
+  },
+  {
+    slug: 'mastering-time-management-for-board-exams',
+    title: 'Mastering Time Management for Board Exams: The 100-Day Study Strategy',
+    excerpt: 'A step-by-step master timetable, syllabus breakdown methodology, revision cycles, and energy management system designed for 10th and 12th standard students.',
+    topic: 'Students and Career Guidance',
+    audience: 'Students',
+    readTime: '15 min read',
+    leadMagnet: 'Student Confidence Starter Guide',
+    publishedAt: '2026-08-20',
+    updatedAt: '2026-08-24',
+    author: 'Manish Vaghasiya',
+    keyTakeaways: [
+      'A structured 100-day roadmap transforms overwhelming exam syllabi into predictable daily milestones.',
+      'The 3-Pass Revision System guarantees comprehensive conceptual mastery and retention.',
+      'Energy management and sleep schedules are as critical as study timetables for peak exam performance.',
+      'Solving past 5-year question papers under timed conditions eliminates hall panic.',
+      'Weekly rest and mental decompression maintain high cognitive stamina throughout the season.',
+    ],
+    sections: [
+      {
+        heading: '1. The 100-Day Countdown to Board Exam Excellence',
+        paragraphs: [
+          'The final 100 days preceding 10th and 12th board examinations are where ranks, distinctions, and academic futures are decided. Most students panic because they approach this period without a structured tactical master plan.',
+          'High performance is the natural result of disciplined daily execution, systematic revision cycles, and physiological stamina management.',
+        ],
+      },
+      {
+        heading: '2. The 3-Phase 100-Day Strategic Master Plan',
+        paragraphs: [
+          'Phase 1: Comprehensive Syllabus Completion (Days 100–50). Focus on conceptual clarity and resolving all lingering doubts. Complete end-of-chapter problems and organize concise formula sheets.\n\nPhase 2: The 1st Deep Revision & Topic Mock Tests (Days 49–20). Execute active recall on high-weightage chapters. Solve previous years\' board question papers chapter by chapter.\n\nPhase 3: Full-Length Timed Simulations & Fine-Tuning (Days 19–1). Take full 3-hour mock board exams under strict examination conditions from 10:30 AM to 1:30 PM to align your circadian peak performance.',
+        ],
+      },
+      {
+        heading: '3. Crafting a Sustainable Daily Timetable',
+        paragraphs: [
+          'A realistic, high-efficiency daily routine for board exam aspirants:\n• 06:00 AM – 06:30 AM: Wake up, hydration, 10 min light stretching/pranayama.\n• 06:30 AM – 08:30 AM: Deep Work Block 1 (Concept-heavy subjects: Physics / Accounts / Mathematics).\n• 09:00 AM – 12:30 PM: School / Coaching / Revision Block 2.\n• 02:00 PM – 04:00 PM: Deep Work Block 3 (Problem solving & numerical practice).\n• 04:30 PM – 06:00 PM: Language / Theory subjects & formula flashcards.\n• 07:00 PM – 09:00 PM: Timed Question Paper Writing.\n• 10:30 PM: Non-negotiable lights out for 7.5 hours of restorative sleep.',
+        ],
+      },
+      {
+        heading: '4. Mastering the Art of Answer Presentation',
+        paragraphs: [
+          'Board examiners grade hundreds of papers daily. Make your paper a joy to review: write clean headings, use bullet points, underline key formulas with pencil, draw labeled diagrams, and leave neat margins.',
+        ],
+      },
+      {
+        heading: '5. Maintaining Mental Resilience and Physical Health',
+        paragraphs: [
+          'Avoid junk food and sugary energy drinks during exam season. Eat balanced meals rich in fruits, nuts, and lentils, and drink plenty of water to maintain peak brain alertness.',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: 'How do I cover backlogs if I am already behind schedule with 60 days left?',
+        answer: 'Prioritize chapters strictly by historical mark weightage. Master the top 70% highest-yield topics thoroughly before touching low-yield chapters.',
+      },
+      {
+        question: 'How many mock tests should a student take before the actual board exams?',
+        answer: 'Complete at least 5 to 7 full-length, timed mock papers per subject. Analyze lost marks meticulously after every test.',
+      },
+      {
+        question: 'What is the ideal bedtime routine for students during board exam week?',
+        answer: 'Stop studying 45 minutes before sleep. Review light formula sheets, avoid smartphone screens, and sleep by 10:30 PM to guarantee sharp cognitive recall.',
+      },
+    ],
+  },
+  {
+    slug: 'resolving-in-law-and-family-conflicts',
+    title: 'Resolving Conflicts in Joint Families: A Guide to Respect and Healthy Boundaries',
+    excerpt: 'Practical relationship wisdom on navigating generational expectations, honoring elders, establishing respectful personal boundaries, and preserving peace in extended families.',
+    topic: 'Family Relationships',
+    audience: 'Families',
+    readTime: '14 min read',
+    leadMagnet: '21 Family Communication Tips',
+    publishedAt: '2026-08-20',
+    updatedAt: '2026-08-24',
+    author: 'Manish Vaghasiya',
+    keyTakeaways: [
+      'Joint family harmony relies on mutual respect, proactive communication, and emotional maturity.',
+      'Establishing respectful boundaries prevents domestic resentment without causing division.',
+      'Spousal unity and private conflict resolution protect the marital foundation in extended households.',
+      'Honoring elders\' emotional need for significance dissolves defensive power struggles.',
+      'Small acts of daily gratitude and shared meals foster deep domestic cohesion.',
+    ],
+    sections: [
+      {
+        heading: '1. The Beauty and Complexity of the Indian Joint Family',
+        paragraphs: [
+          'The traditional Indian joint family is an extraordinary social institution providing community support, shared economic strength, and collective childcare. However, living with multiple generations under one roof inevitably introduces interpersonal friction, differing lifestyle expectations, and privacy concerns.',
+          'Preserving domestic peace does not require sacrificing individuality or submitting to toxic control; it requires cultivating emotional wisdom, respectful diplomacy, and clear domestic communication.',
+        ],
+      },
+      {
+        heading: '2. The 4 Essential Pillars of Domestic Harmony',
+        paragraphs: [
+          '1. Spousal Unity in Private: Husband and wife must align their decisions privately. Never criticize your spouse in front of in-laws or children.\n\n2. Respect Without Loss of Identity: Show genuine deference to elders while calmly expressing your personal needs and values.\n\n3. Financial Transparency and Fairness: Clear protocols for shared household expenses prevent silent economic bitterness.\n\n4. Emotional Significance for Elders: Elders fear becoming irrelevant. Regularly seek their blessing and counsel on family traditions and major milestones.',
+        ],
+      },
+      {
+        heading: '3. Constructive De-Escalation of In-Law Tensions',
+        paragraphs: [
+          'When disagreements arise over domestic chores, cooking, or child-rearing, address the issue with gentle curiosity rather than defensive hostility: "I appreciate your concern for the children, and we would love your advice on this specific matter."',
+        ],
+      },
+      {
+        heading: '4. Creating Meaningful Family Rituals',
+        paragraphs: [
+          'Shared joyful experiences—celebrating festivals together, weekend tea rituals, and family outings—build positive emotional capital that protects the family during stressful times.',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: 'How can a daughter-in-law set boundaries without appearing disrespectful to in-laws?',
+        answer: 'Set boundaries with gentle warmth and consistency. Communicate boundaries through actions and calm, polite phrasing rather than confrontational arguments.',
+      },
+      {
+        question: 'What is the husband\'s role when his wife and mother experience conflict?',
+        answer: 'The husband must act as a fair, empathetic bridge—never taking sides publicly, validating both perspectives privately, and guiding both parties toward mutual respect.',
+      },
+      {
+        question: 'How do you handle unsolicited parenting advice from extended family members?',
+        answer: 'Thank them for their loving concern ("Thank you, we appreciate your love for the baby"), while maintaining decision-making autonomy as parents.',
+      },
+    ],
+  },
+  {
+    slug: 'mindset-shift-from-fear-to-growth',
+    title: 'From Fear to Growth: Overcoming the Fear of Judgment and Failure',
+    excerpt: 'How to decondition the crippling fear of "What will people say" (Log Kya Kahenge), build authentic inner confidence, and step boldly into your true life purpose.',
+    topic: 'Family Relationships',
+    audience: 'Families',
+    readTime: '12 min read',
+    leadMagnet: '21 Family Communication Tips',
+    publishedAt: '2026-08-20',
+    updatedAt: '2026-08-24',
+    author: 'Manish Vaghasiya',
+    keyTakeaways: [
+      'The fear of societal opinion is the single largest destroyer of human potential and dreams.',
+      'Societal praise and criticism are both fickle; authentic peace comes from alignment with your values.',
+      'Developing a growth mindset transforms failures into valuable data points for mastery.',
+      'Taking small, courageous daily actions desensitizes social anxiety and fear of failure.',
+      'Surrounding yourself with growth-oriented mentors accelerates personal transformation.',
+    ],
+    sections: [
+      {
+        heading: '1. The Universal Prison of "Log Kya Kahenge"',
+        paragraphs: [
+          'Throughout South Asia and many traditional cultures, millions of lives are lived in the shadow of four paralyzing words: "Log Kya Kahenge" (What will people say?). This unconscious fear dictates career choices, marital decisions, creative ambitions, and daily happiness.',
+          'When you live to satisfy external observers who have no stake in your daily fulfillment, you surrender ownership of your life. True personal freedom begins the day you value internal integrity above external applause.',
+        ],
+      },
+      {
+        heading: '2. The Psychology of the Growth Mindset',
+        paragraphs: [
+          'Renowned psychologist Dr. Carol Dweck identified two fundamental mindsets:\n• Fixed Mindset: Believes that intelligence, talent, and personality are static. Mistakes are seen as devastating proof of inadequacy.\n• Growth Mindset: Believes that abilities can be developed through dedication, strategic effort, and learning from setbacks. Challenges are welcomed as opportunities for growth.',
+        ],
+      },
+      {
+        heading: '3. The 3-Step Courage Protocol',
+        paragraphs: [
+          'Step 1: Identify Your Core Values. What truly matters to you? Family, integrity, contribution, mastery? Filter all decisions through your values, not public opinion.\n\nStep 2: Take Imperfect Action. Do not wait for confidence to appear before taking action; confidence is the byproduct of taking action in the presence of fear.\n\nStep 3: Reframing Criticism. Remember that critics rarely build anything of lasting value. People who are genuinely busy achieving greatness have zero time to tear down others.',
+        ],
+      },
+      {
+        heading: '4. Living with Unshakeable Inner Alignment',
+        paragraphs: [
+          'When your thoughts, speech, and actions are in complete harmony, you radiate an infectious, authentic confidence that inspires your family, children, and community.',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: 'How do I handle criticism from close family members regarding unconventional career choices?',
+        answer: 'Stay calm, listen respectfully without arguing, and let your consistent work ethic and tangible results do the talking over time.',
+      },
+      {
+        question: 'How do I stop overthinking past embarrassing mistakes or failures?',
+        answer: 'Recognize that nobody remembers your minor stumbles as intensely as you do. Treat every past mistake as useful data and focus your energy entirely on today\'s actions.',
+      },
+      {
+        question: 'How does developing a growth mindset improve family relationships?',
+        answer: 'A growth mindset allows you to see family members as capable of change and growth, replacing permanent resentment with patience and encouragement.',
+      },
+    ],
+  },
+  {
+    slug: 'power-of-gratitude-and-daily-prayer-in-family-life',
+    title: 'The Power of Gratitude and Daily Routines in Building Family Peace',
+    excerpt: 'Discover how simple daily rituals, shared evening reflections, and mutual gratitude cultivate a deeply serene, stress-resilient, and united home environment.',
+    topic: 'Family Relationships',
+    audience: 'Families',
+    readTime: '11 min read',
+    leadMagnet: '21 Family Communication Tips',
+    publishedAt: '2026-08-20',
+    updatedAt: '2026-08-24',
+    author: 'Manish Vaghasiya',
+    keyTakeaways: [
+      'Practicing daily gratitude rewires neural pathways to reduce anxiety, cortisol, and domestic irritability.',
+      'Shared family rituals create psychological safety and emotional anchoring across generations.',
+      'Expressing explicit gratitude to spouses and children transforms the emotional atmosphere of the home.',
+      'Daily morning reflection and evening gratitude sessions foster mental clarity and contentment.',
+      'Gratitude shifts the family focus from scarcity and complaint to abundance and mutual support.',
+    ],
+    sections: [
+      {
+        heading: '1. The Science and Spiritual Power of Gratitude',
+        paragraphs: [
+          'Modern neuroscience confirms what ancient wisdom traditions have taught for millennia: gratitude is not merely a polite sentiment; it is a powerful neurochemical state that elevates dopamine and serotonin while lowering stress hormones.',
+          'In fast-paced modern households, families frequently get trapped in a hedonic treadmill of continuous complaint—focusing on what is missing, what went wrong, or what others have achieved. Introducing intentional gratitude rituals instantly recalibrates the family\'s emotional equilibrium.',
+        ],
+      },
+      {
+        heading: '2. Implementing the "Three Blessings" Family Ritual',
+        paragraphs: [
+          'Transform your evening dinner or bedtime routine with the "Three Blessings" practice:\n• Every family member shares one small thing that went well during their day.\n• Share one person they are grateful for and why.\n• Share one lesson learned from a challenge faced today.\n\nThis simple 10-minute ritual teaches children resilience, optimism, and deep appreciation for daily blessings.',
+        ],
+      },
+      {
+        heading: '3. Gratitude as the Ultimate Antidote to Resentment',
+        paragraphs: [
+          'It is impossible for the human brain to experience genuine gratitude and bitter resentment simultaneously. When marital friction or parent-child tension peaks, consciously writing down 5 virtues or past sacrifices made by that person dissolves defensiveness.',
+        ],
+      },
+      {
+        heading: '4. Anchoring the Home with Spiritual Calm',
+        paragraphs: [
+          'Cultivating moments of quiet prayer, meditation, or shared reflection fills the home with a tranquil presence where children feel secure, loved, and inspired to reach their highest potential.',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: 'How can we encourage resistant teenagers to participate in family gratitude rituals?',
+        answer: 'Keep it short, casual, and enjoyable. Ask simple questions around the dinner table without forcing formal participation.',
+      },
+      {
+        question: 'How quickly do gratitude practices change the atmosphere of a home?',
+        answer: 'Families report noticeable reductions in arguments, improved sleep quality, and greater warmth within 7 to 14 days of daily practice.',
+      },
+      {
+        question: 'Can gratitude help students overcome academic stress and anxiety?',
+        answer: 'Yes. Gratitude shifts focus from fear of failure to appreciation for learning opportunities, stabilizing heart rate and boosting cognitive retention.',
+      },
+    ],
+  },
 ]
 
 export const topicHubs: TopicHub[] = [
   {
     slug: 'parenting',
     title: 'Parenting',
-    description: 'Supportive, practical guidance for understanding children better and improving communication at home.',
+    description: 'Supportive, practical guidance for understanding children better, positive discipline, and improving communication at home.',
     pillarArticleSlug: 'how-parents-can-better-understand-teenagers',
     resourceTitle: 'Parenting Mistakes Gujarati Families Should Avoid',
     conversionTitle: 'Parenting Workshop',
     supportingArticleSlugs: [
+      'how-parents-can-stop-comparing-children',
+      'building-emotional-intelligence-in-children',
+      'parent-teen-communication-rules',
       'mother-child-emotional-bonding-habits',
       'common-parenting-mistakes-in-indian-homes',
-      'how-to-reduce-stress-before-exams',
     ],
   },
   {
     slug: 'family-relationships',
     title: 'Family Relationships',
-    description: 'Articles for building trust, respect, listening, and emotional repair across family relationships.',
+    description: 'Articles for building trust, respect, active listening, emotional repair, and peace across joint and nuclear families.',
     pillarArticleSlug: 'why-family-communication-breaks-down',
     resourceTitle: '21 Family Communication Tips',
     conversionTitle: 'Family Guidance Program',
     supportingArticleSlugs: [
       'father-and-son-relationship-problems-and-solutions',
       'how-to-handle-anger-in-relationships',
+      'resolving-in-law-and-family-conflicts',
+      'mindset-shift-from-fear-to-growth',
+      'power-of-gratitude-and-daily-prayer-in-family-life',
     ],
   },
   {
     slug: 'students-and-career-guidance',
     title: 'Students and Career Guidance',
-    description: 'Confidence, career direction, exam stress, and emotional support for teenagers and young adults.',
+    description: 'Confidence, career direction, exam stress, deep focus, and self-discipline strategies for students and young adults.',
     pillarArticleSlug: 'how-students-can-build-confidence-after-failure',
     resourceTitle: 'Student Confidence Starter Guide',
     conversionTitle: 'Student Seminar Program',
     supportingArticleSlugs: [
+      'daily-habits-of-highly-focused-students',
+      'overcoming-procrastination-and-lazy-mindset',
       'how-to-reduce-stress-before-exams',
       'career-confusion-after-10th-and-12th',
       'self-discipline-habits-for-students',
+      'mastering-time-management-for-board-exams',
+      'handling-failure-in-business-and-career',
     ],
   },
 ]
@@ -626,3 +1260,4 @@ export function getArticleBySlug(slug: string) {
 export function getTopicHubBySlug(slug: string) {
   return topicHubs.find((hub) => hub.slug === slug)
 }
+
