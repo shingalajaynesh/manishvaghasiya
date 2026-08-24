@@ -64,16 +64,16 @@ export function PhotosPage() {
             <Card variant="borderless" className="photo-gallery-highlight__card">
               <Space orientation="vertical" size={14} className="w-full">
                 <Tag variant="filled" color="volcano" className="!w-fit !rounded-full !px-3 !py-1 !text-xs !font-semibold !uppercase !tracking-[0.15em]">
-                  Real event photography
+                  Live Keynote Gallery
                 </Tag>
                 <Title level={3} className="font-playfair !m-0 !text-2xl !leading-tight !text-[var(--text-strong)]">
-                  Better photo browsing, cleaner homepage
+                  Capturing Over 4,500 Inspiring Live Programs
                 </Title>
                 <Paragraph className="!mb-0 !text-base !leading-8 !text-[var(--text-soft)]">
-                  The homepage now stays focused on clarity and conversion, while this gallery page carries the full photo story in a more elegant way.
+                  Explore authentic photographs from auditoriums, school assemblies, youth conventions, and family workshops conducted across Gujarat and India.
                 </Paragraph>
                 <Button type="primary" onClick={() => navigate(routePaths.contact)}>
-                  Contact Manish
+                  Book for an Event
                 </Button>
 
               </Space>

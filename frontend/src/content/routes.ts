@@ -2,7 +2,7 @@ export const routePaths = {
   home: '/',
   about: '/about',
   photos: '/photos',
-  topics: '/blog',
+  topics: '/topics',
   blog: '/blog',
   videos: '/videos',
   resources: '/resources',

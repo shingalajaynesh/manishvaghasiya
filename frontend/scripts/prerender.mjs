@@ -508,6 +508,13 @@ articles.forEach(art => {
         </section>
       ` : ''}
 
+      <!-- Author E-E-A-T Bio Box -->
+      <div style="background:#fff9f2;border:1px solid #f2dfc6;border-radius:16px;padding:24px;margin-top:36px;">
+        <h3 style="font-size:18px;margin:0 0 8px;color:#201c18;font-family:'Outfit',sans-serif;">About the Author: Manish Vaghasiya</h3>
+        <p style="font-size:14px;line-height:1.7;color:#594f44;margin:0 0 10px;">Manish Vaghasiya is a renowned Transformational Coach, Youth Mentor, and Inspirational Speaker based in Surat, Gujarat, India with over 4,500+ live seminars delivered and 1.5M+ followers across social media platforms.</p>
+        <p style="font-size:12px;color:#8c8275;margin:0;line-height:1.5;"><em>Disclaimer: The guidance, articles, and frameworks published on this website represent educational and motivational mentorship. They do not constitute clinical psychiatric treatment, medical diagnosis, or licensed psychotherapy.</em></p>
+      </div>
+
       <div style="border-top:1px solid #eee8df;padding-top:28px;margin-top:40px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;">
         <a href="/blog" style="color:#c0471b;font-weight:700;text-decoration:none;font-size:15px;">← Back to All Articles</a>
         <a href="/resources" style="display:inline-block;background:#d4a017;color:#fff;font-weight:700;padding:10px 20px;border-radius:10px;text-decoration:none;font-size:14px;">Explore Official E-Books</a>

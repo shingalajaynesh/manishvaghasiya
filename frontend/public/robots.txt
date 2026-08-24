@@ -8,17 +8,25 @@ Disallow: /sign-in
 Disallow: /sign-up
 Disallow: /sso-callback
 
-Sitemap: https://www.manishvaghasiya.com/sitemap.xml
-
-# Google AdSense & Search Crawlers
 User-agent: Googlebot
 Allow: /
+Disallow: /api/
+Disallow: /dashboard
+Disallow: /admin*
+Disallow: /1908/admin
+Disallow: /sign-in
+Disallow: /sign-up
+Disallow: /sso-callback
 
 User-agent: Mediapartners-Google
 Allow: /
+Disallow: /admin*
+Disallow: /1908/admin
 
 User-agent: AdsBot-Google
 Allow: /
 
 User-agent: AdsBot-Google-Mobile
 Allow: /
+
+Sitemap: https://www.manishvaghasiya.com/sitemap.xml

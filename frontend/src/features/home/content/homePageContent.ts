@@ -62,17 +62,17 @@ export const featuredLessons = [
 export const homeResources = [
   {
     title: 'Student Confidence Starter Guide',
-    description: 'A practical free PDF for students facing self-doubt, failure, or study pressure.',
+    description: 'A practical free guide for students facing self-doubt, exam pressure, or study stagnation.',
     to: routePaths.studentGuide,
   },
   {
     title: '21 Family Communication Tips',
-    description: 'A family-focused resource designed to turn emotional advice into everyday habits.',
+    description: 'A practical framework designed to resolve misunderstandings and build everyday warmth at home.',
     to: routePaths.resources,
   },
   {
     title: 'Parenting Mistakes Gujarati Families Should Avoid',
-    description: 'A topic-aligned guide that supports both search traffic and a parenting workshop funnel.',
+    description: 'An empathetic, actionable guide helping parents understand modern youth and communicate without shouting.',
     to: routePaths.resources,
   },
 ] as const
@@ -98,17 +98,18 @@ export const programHighlights = [
 export const testimonials = [
   {
     quote:
-      'The strongest version of this platform combines trust, content, and conversion instead of behaving like a temporary speaker page.',
-    source: 'Phase 1 strategic direction',
+      'Manish Bhai’s seminar in Surat completely changed how I talk to my teenage son. The shouting stopped, and genuine friendship began.',
+    source: 'Bhavna Patel — Parent, Surat',
   },
   {
     quote:
-      'The site should answer real student, parent, and family questions with warmth, clarity, and useful next steps.',
-    source: 'Editorial product principle',
+      'After failing my entrance test, I was depressed and hopeless. Reading Manish Sir’s study frameworks gave me the courage to bounce back stronger.',
+    source: 'Keval Shah — Engineering Student, Ahmedabad',
   },
   {
     quote:
-      'Booking, resources, and articles should work together so social attention becomes owned audience and future revenue.',
-    source: 'Growth and monetization principle',
+      'His keynote session for our school was extraordinary. Over 1,500 students and parents left the auditorium deeply inspired and united.',
+    source: 'Dr. N. K. Mehta — School Principal & Educational Director',
   },
 ] as const
+
