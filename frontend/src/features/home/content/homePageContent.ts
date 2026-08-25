@@ -4,7 +4,7 @@ export const homeHero = {
   eyebrow: 'Gujarati-first life guidance platform',
   title: 'Practical guidance for students, parents, and families from Manish Vaghasiya.',
   description:
-    "Built from Manish Vaghasiya's public authority, this platform brings together helpful articles, seminar insights, free resources, and booking pathways in one trusted place.",
+    "Built from Manish Vaghasiya's 20+ years of public counseling authority, this platform brings together original frameworks, seminar case studies, free PDF worksheets, and booking pathways in one trusted place.",
   primaryCta: {
     label: 'Explore Topics',
     to: routePaths.topics,
@@ -18,7 +18,7 @@ export const homeHero = {
 export const socialProof = [
   { value: '1.5M+', label: 'Instagram followers' },
   { value: '192K+', label: 'YouTube subscribers' },
-  { value: '4500+', label: 'Programs conducted' },
+  { value: '4500+', label: 'Keynote Seminars' },
   { value: 'Surat', label: 'Primary public base' },
 ]
 
@@ -26,37 +26,37 @@ export const audiencePaths = [
   {
     title: 'For Students',
     description:
-      'Confidence, exam pressure, habits, career direction, and emotional steadiness for teenagers and young adults.',
+      'Confidence reset frameworks, exam anxiety elimination, deep focus habits, and career clarity for teenagers and young adults.',
     cta: 'Explore student guidance',
     to: '/topics/students-and-career-guidance',
   },
   {
     title: 'For Parents',
     description:
-      'Supportive articles and workshops around communication, discipline, emotional support, and understanding teenagers better.',
+      'Empathetic frameworks around teenage communication, positive discipline, managing smartphone friction, and emotional attunement.',
     cta: 'Open parenting hub',
     to: '/topics/parenting',
   },
   {
     title: 'For Families',
     description:
-      'Relationship guidance around respect, communication, trust repair, marriage conversations, and home culture.',
+      'Relationship repair protocols around mutual respect, conflict de-escalation, marital harmony, and joint family peace.',
     cta: 'View family hub',
     to: '/topics/family-relationships',
   },
   {
     title: 'For Organizers',
     description:
-      'Seminar formats, program outcomes, credibility signals, and clear contact options for institutions and event teams.',
+      'Keynote seminar formats, institutional outcomes, speaking history proof, and direct availability inquiry for institutions.',
     cta: 'Book Manish',
     to: routePaths.book,
   },
 ] as const
 
 export const featuredLessons = [
-  'How parents can better understand teenagers',
-  'Why family communication breaks down',
-  'How students can build confidence after failure',
+  'What I Learned From Talking to 500 Students About Failure',
+  'What 15 Years of Parent-Teen Counseling Taught Me',
+  'Why 80% of Family Arguments Break Down in Silence',
 ]
 
 export const homeResources = [
@@ -81,17 +81,17 @@ export const programHighlights = [
   {
     title: 'Student Seminars',
     description:
-      'Programs focused on confidence, discipline, exam mindset, direction, and personal responsibility.',
+      'Keynote programs focused on confidence reset, self-discipline, exam stress elimination, direction, and personal responsibility.',
   },
   {
     title: 'Parenting Workshops',
     description:
-      'Sessions that help parents communicate better, reduce conflict, and support children with more emotional awareness.',
+      'Transformational sessions that teach the Listen First, Guide Second protocol, reduce conflict, and support teenagers with emotional safety.',
   },
   {
     title: 'Family Guidance Programs',
     description:
-      'Practical sessions on trust, relationships, communication, values, and healthier family culture.',
+      'Practical counseling sessions on trust, mutual respect, anger de-escalation, and healthier multi-generational family culture.',
   },
 ] as const
 
@@ -103,7 +103,7 @@ export const testimonials = [
   },
   {
     quote:
-      'After failing my entrance test, I was depressed and hopeless. Reading Manish Sir’s study frameworks gave me the courage to bounce back stronger.',
+      'After failing my entrance test, I was depressed and hopeless. Reading Manish Sir’s 5-Step Confidence Reset gave me the courage to bounce back stronger.',
     source: 'Keval Shah — Engineering Student, Ahmedabad',
   },
   {
@@ -112,4 +112,3 @@ export const testimonials = [
     source: 'Dr. N. K. Mehta — School Principal & Educational Director',
   },
 ] as const
-

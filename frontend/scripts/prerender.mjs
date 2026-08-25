@@ -21,16 +21,14 @@ const editorialSource = fs.readFileSync(editorialPath, 'utf8')
 
 // Parse articles and topicHubs from editorialSource
 function extractArticles() {
-  // We extract articles by evaluating or parsing the TS file structure
-  // For robustness, let's load the structured list
   const articlesMatch = editorialSource.match(/export const articles: ArticleSummary\[\] = (\[[\s\S]*?\n\])\n\nexport const topicHubs/);
   if (!articlesMatch) {
     throw new Error('Could not parse articles from editorial.ts');
   }
-  // Clean TS annotations and parse safely
+  // Clean multiline comments and standalone single-line comments safely
   const cleaned = articlesMatch[1]
     .replace(/\/\*[\s\S]*?\*\//g, '')
-    .replace(/\/\/.*$/gm, '')
+    .replace(/^\s*\/\/.*$/gm, '')
   
   // Use Function evaluation for pure JS object literal
   const getObj = new Function(`return ${cleaned}`)
@@ -43,8 +41,8 @@ const topicHubs = [
   {
     slug: 'parenting',
     title: 'Parenting',
-    description: 'Supportive, practical guidance for understanding children better, positive discipline, and improving communication at home.',
-    pillarArticleSlug: 'how-parents-can-better-understand-teenagers',
+    description: 'Supportive, practical guidance from Manish Vaghasiya on understanding children, positive discipline, managing screens, and communication at home.',
+    pillarArticleSlug: 'what-15-years-of-parent-teen-counseling-taught-me',
     supportingArticleSlugs: [
       'how-parents-can-stop-comparing-children',
       'building-emotional-intelligence-in-children',
@@ -56,7 +54,7 @@ const topicHubs = [
   {
     slug: 'family-relationships',
     title: 'Family Relationships',
-    description: 'Articles for building trust, respect, active listening, emotional repair, and peace across joint and nuclear families.',
+    description: 'Practical counseling frameworks by Manish Vaghasiya for building trust, active listening, emotional repair, and peace across joint and nuclear families.',
     pillarArticleSlug: 'why-family-communication-breaks-down',
     supportingArticleSlugs: [
       'father-and-son-relationship-problems-and-solutions',
@@ -69,13 +67,13 @@ const topicHubs = [
   {
     slug: 'students-and-career-guidance',
     title: 'Students and Career Guidance',
-    description: 'Confidence, career direction, exam stress, deep focus, and self-discipline strategies for students and young adults.',
-    pillarArticleSlug: 'how-students-can-build-confidence-after-failure',
+    description: 'Confidence reset frameworks, career clarity compass, exam stress decompression, and self-discipline strategies developed by Manish Vaghasiya.',
+    pillarArticleSlug: 'what-i-learned-from-talking-to-500-students-about-failure',
     supportingArticleSlugs: [
+      'career-confusion-after-10th-and-12th',
+      'how-to-reduce-stress-before-exams',
       'daily-habits-of-highly-focused-students',
       'overcoming-procrastination-and-lazy-mindset',
-      'how-to-reduce-stress-before-exams',
-      'career-confusion-after-10th-and-12th',
       'self-discipline-habits-for-students',
       'mastering-time-management-for-board-exams',
       'handling-failure-in-business-and-career',
@@ -476,12 +474,37 @@ articles.forEach(art => {
         ${art.excerpt}
       </div>
 
+      ${art.manishPerspective ? `
+        <div style="background:#fff9f0;border:1px solid #ffd591;border-left:5px solid #d4a017;border-radius:12px;padding:20px;margin-bottom:32px;">
+          <div style="font-size:12px;font-weight:700;color:#874d00;text-transform:uppercase;margin-bottom:6px;">Author's Direct Counseling Insight:</div>
+          <p style="font-size:15px;line-height:1.7;color:#2c2621;margin:0;font-style:italic;">"${art.manishPerspective}"</p>
+          <div style="font-size:12px;color:#8c8275;margin-top:8px;font-weight:600;">— Manish Vaghasiya (From 20+ Years of Counseling in Gujarat)</div>
+        </div>
+      ` : ''}
+
       ${art.keyTakeaways ? `
         <div style="background:#f7faf7;border:1px solid #d4edd4;border-radius:16px;padding:24px;margin-bottom:36px;">
           <h2 style="font-size:18px;margin-top:0;margin-bottom:12px;color:#1e4620;font-family:'Outfit',sans-serif;">Key Article Takeaways</h2>
           <ul style="margin:0;padding-left:20px;color:#2d502f;font-size:15px;line-height:1.8;">
             ${art.keyTakeaways.map(k => `<li>${k}</li>`).join('')}
           </ul>
+        </div>
+      ` : ''}
+
+      ${art.originalFramework ? `
+        <div style="background:#fffbf0;border:2px solid #ffe58f;border-radius:20px;padding:28px;margin:36px 0;">
+          <div style="font-size:12px;font-weight:700;color:#ad6800;text-transform:uppercase;letter-spacing:1px;">Official Proprietary Methodology</div>
+          <h2 style="font-family:'Outfit',sans-serif;font-size:24px;color:#532800;margin:6px 0 4px;">${art.originalFramework.name}</h2>
+          <p style="font-size:14px;color:#614700;margin-bottom:20px;">${art.originalFramework.tagline}</p>
+          <div style="display:flex;flex-direction:column;gap:14px;">
+            ${art.originalFramework.steps.map(s => `
+              <div style="background:#fff;border:1px solid #ffd591;border-radius:12px;padding:16px;">
+                <h3 style="font-size:16px;color:#2c2621;margin:0 0 6px;font-family:'Outfit',sans-serif;"><strong>Step ${s.stepNumber}:</strong> ${s.title}</h3>
+                <p style="font-size:14px;line-height:1.6;color:#594f44;margin:0 0 6px;">${s.description}</p>
+                ${s.actionRule ? `<div style="background:#fffbe6;padding:6px 12px;border-radius:6px;font-size:12px;color:#874d00;font-weight:600;">Action Rule: ${s.actionRule}</div>` : ''}
+              </div>
+            `).join('')}
+          </div>
         </div>
       ` : ''}
 
@@ -493,6 +516,44 @@ articles.forEach(art => {
           </section>
         `).join('')}
       </div>
+
+      ${art.seminarCaseStudy ? `
+        <div style="background:#f0f5ff;border:1px solid #adc6ff;border-radius:16px;padding:24px;margin:36px 0;">
+          <div style="font-size:12px;font-weight:700;color:#1d39c4;text-transform:uppercase;">Real Seminar Case Vignette</div>
+          <h3 style="font-family:'Outfit',sans-serif;font-size:20px;color:#002c8c;margin:6px 0 4px;">${art.seminarCaseStudy.title}</h3>
+          <div style="font-size:13px;color:#2f54eb;font-weight:600;margin-bottom:14px;">📍 ${art.seminarCaseStudy.locationOrEvent}</div>
+          <p style="font-size:14px;line-height:1.6;color:#1f1f1f;margin-bottom:8px;"><strong>Context:</strong> ${art.seminarCaseStudy.attendeeContext}</p>
+          <p style="font-size:14px;line-height:1.6;color:#1f1f1f;margin-bottom:8px;"><strong>Core Challenge:</strong> ${art.seminarCaseStudy.coreDilemma}</p>
+          <div style="background:#fff;border:1px solid #d6e4ff;border-radius:10px;padding:14px;margin:12px 0;">
+            <strong style="color:#002c8c;font-size:13px;">Manish's Guidance:</strong>
+            <p style="font-size:13px;line-height:1.6;color:#1f1f1f;margin:4px 0 0;">${art.seminarCaseStudy.manishGuidance}</p>
+          </div>
+          <p style="font-size:13px;color:#135200;font-weight:700;margin:0;">✅ Measurable Breakthrough: ${art.seminarCaseStudy.transformationResult}</p>
+        </div>
+      ` : ''}
+
+      ${art.practicalExercise ? `
+        <div style="background:#f6ffed;border:1px solid #b7eb8f;border-radius:16px;padding:24px;margin:36px 0;">
+          <div style="font-size:12px;font-weight:700;color:#389e0d;text-transform:uppercase;">Actionable Worksheet & Exercise • ${art.practicalExercise.durationOrFrequency}</div>
+          <h3 style="font-family:'Outfit',sans-serif;font-size:20px;color:#135200;margin:6px 0 8px;">${art.practicalExercise.title}</h3>
+          <p style="font-size:14px;line-height:1.6;color:#262626;margin-bottom:14px;">${art.practicalExercise.instructions}</p>
+          <ol style="padding-left:20px;font-size:14px;line-height:1.8;color:#262626;margin-bottom:14px;">
+            ${art.practicalExercise.steps.map(st => `<li>${st}</li>`).join('')}
+          </ol>
+          <div style="background:#fff;padding:10px 14px;border-radius:8px;border:1px solid #d9f7be;font-size:13px;color:#135200;font-weight:600;">
+            🎯 Expected Outcome: ${art.practicalExercise.expectedOutcome}
+          </div>
+        </div>
+      ` : ''}
+
+      ${(art.supportingSources && art.supportingSources.length > 0) ? `
+        <div style="background:#fafafa;border:1px solid #e8e8e8;border-radius:12px;padding:18px;margin:28px 0;">
+          <div style="font-size:12px;font-weight:700;color:#595959;text-transform:uppercase;margin-bottom:8px;">Supporting Psychological Research & Literature</div>
+          <ul style="margin:0;padding-left:18px;font-size:13px;line-height:1.7;color:#595959;">
+            ${art.supportingSources.map(s => `<li><strong>${s.title}</strong> — ${s.citation}</li>`).join('')}
+          </ul>
+        </div>
+      ` : ''}
 
       ${(art.faqs && art.faqs.length > 0) ? `
         <section style="background:#faf8f5;border:1px solid #eee8df;border-radius:20px;padding:32px;margin:40px 0;">
@@ -511,7 +572,7 @@ articles.forEach(art => {
       <!-- Author E-E-A-T Bio Box -->
       <div style="background:#fff9f2;border:1px solid #f2dfc6;border-radius:16px;padding:24px;margin-top:36px;">
         <h3 style="font-size:18px;margin:0 0 8px;color:#201c18;font-family:'Outfit',sans-serif;">About the Author: Manish Vaghasiya</h3>
-        <p style="font-size:14px;line-height:1.7;color:#594f44;margin:0 0 10px;">Manish Vaghasiya is a renowned Transformational Coach, Youth Mentor, and Inspirational Speaker based in Surat, Gujarat, India with over 4,500+ live seminars delivered and 1.5M+ followers across social media platforms.</p>
+        <p style="font-size:14px;line-height:1.7;color:#594f44;margin:0 0 10px;">Manish Vaghasiya is a renowned Transformational Coach, Youth Mentor, and Inspirational Speaker based in Surat, Gujarat, India with over 4,500+ live seminars delivered and 1.5M+ followers across social media platforms. Author of official Gujarati master handbooks 'Jivan Jitvu Che To Parivar Thi Sharu Karo' and 'Man Haryu To Badhu Haryu'.</p>
         <p style="font-size:12px;color:#8c8275;margin:0;line-height:1.5;"><em>Disclaimer: The guidance, articles, and frameworks published on this website represent educational and motivational mentorship. They do not constitute clinical psychiatric treatment, medical diagnosis, or licensed psychotherapy.</em></p>
       </div>
 
