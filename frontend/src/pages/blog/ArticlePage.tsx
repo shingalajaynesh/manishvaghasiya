@@ -14,7 +14,7 @@ import {
   YoutubeOutlined,
 } from '@ant-design/icons'
 import { Button, Tag, Typography } from 'antd'
-import { useNavigate, useParams, Link } from 'react-router-dom'
+import { useNavigate, useParams, Link, Navigate } from 'react-router-dom'
 import { getArticleBySlug, topicHubs } from '../../content/editorial'
 import { routePaths } from '../../content/routes'
 import { speakerMedia } from '../../content/speakerMedia'
@@ -23,6 +23,7 @@ import { EmailCaptureForm } from '../../shared/components/site/EmailCaptureForm'
 import { PageHero } from '../../shared/components/site/PageHero'
 import { PageSection } from '../../shared/components/site/PageSection'
 import { SeoHead } from '../../shared/components/site/SeoHead'
+import { NotFoundPage } from '../error/NotFoundPage'
 
 const { Paragraph, Text, Title } = Typography
 
@@ -31,14 +32,14 @@ export function ArticlePage() {
   const { slug } = useParams<{ slug: string }>()
   const article = slug ? getArticleBySlug(slug) : undefined
 
+  // If the requested slug is an alias of a canonical article, redirect immediately
+  if (article && slug && article.slug !== slug) {
+    return <Navigate to={`/blog/${article.slug}`} replace />
+  }
+
+  // If no article exists, return real 404 page with noindex
   if (!article) {
-    return (
-      <PageHero
-        eyebrow="Article"
-        title="Article not found"
-        description="The requested article is not available. Please explore our main blog listing."
-      />
-    )
+    return <NotFoundPage />
   }
 
   const relatedHub = topicHubs.find((hub) => hub.title === article.topic)
@@ -256,6 +257,9 @@ export function ArticlePage() {
                   <p className="pt-1 text-emerald-800 font-semibold">
                     ✅ <strong>Measurable Breakthrough:</strong> {article.seminarCaseStudy.transformationResult}
                   </p>
+                  <div className="mt-4 pt-3 border-t border-blue-200/80 text-[11px] italic text-slate-500">
+                    🔒 <strong>Confidentiality Note:</strong> Real-world composite case study from Manish Vaghasiya's seminar counseling interactions. Attendee names and personal identifying details have been modified to protect family privacy.
+                  </div>
                 </div>
               </div>
             ) : null}

@@ -114,13 +114,13 @@ export const articles: ArticleSummary[] = [
         {
           stepNumber: 4,
           title: 'Minimum Daily Executable Action (The 25-Min Sprint)',
-          description: 'Restore neurochemical dopamine by completing small, undeniably achievable study goals rather than unrealistic 12-hour targets.',
-          actionRule: 'Execute two 25-minute uninterrupted Pomodoro blocks per morning.',
+          description: 'Rebuild student confidence and daily momentum by completing small, undeniably achievable study goals rather than unrealistic 12-hour targets.',
+          actionRule: 'Execute two 25-minute uninterrupted study blocks per morning.',
         },
         {
           stepNumber: 5,
           title: 'Low-Stakes Mock Testing & Momentum Rebuild',
-          description: 'Take low-pressure practice questions at home to desensitize the amygdala (fear center) from test-taking anxiety before official exams.',
+          description: 'Take low-pressure practice questions at home to reduce test-taking anxiety and rebuild familiarity before official exams.',
           actionRule: 'Complete one 15-question quiz every Sunday morning with zero grading pressure.',
         },
       ],
@@ -131,17 +131,17 @@ export const articles: ArticleSummary[] = [
       attendeeContext: 'A 17-year-old student, Meet, had scored poorly in his prelims and refused to attend school for three weeks out of fear of facing his teachers and relatives.',
       coreDilemma: 'His parents believed scolding him would force him to study harder, but it pushed him deeper into depressive withdrawal and insomnia.',
       manishGuidance: 'During our seminar counseling session, I asked his parents to make a 7-day pact: zero mention of marks, zero comparison with cousins. I had Meet complete the 3-Bucket Diagnostic on just one physics chapter.',
-      transformationResult: 'Meet discovered 70% of lost marks were simply careless formula conversions, not a lack of intelligence. His relief was instantaneous. He returned to class that week and cleared his board exams with 84% percentile.',
+      transformationResult: 'Meet discovered that most lost marks were simply careless formula conversions, not a lack of intelligence. His relief was instantaneous. He returned to class that week and cleared his board exams with confidence.',
     },
     practicalExercise: {
       title: 'The 15-Minute Exam Post-Mortem Worksheet',
-      instructions: 'Take your most recent failed or disappointing exam paper and complete this 3-column analysis on a fresh sheet of paper.',
+      instructions: 'Take your most recent disappointing exam paper and complete this 3-column analysis on a fresh sheet of paper.',
       durationOrFrequency: 'One-time exercise within 3 days of receiving test results',
       steps: [
         'Draw 3 columns: Column A (Mistake), Column B (Root Bucket: Concept / Calculation / Panic), Column C (1-Line Fix).',
         'Review every question where you lost points without judging yourself.',
         'Total up the points lost due to panic or carelessness vs. actual lack of knowledge.',
-        'Notice that over 60% of marks are recovered merely through better calm and execution rituals.',
+        'Notice how a substantial portion of lost marks comes from hurried execution or test anxiety rather than a lack of subject capability.',
       ],
       expectedOutcome: 'Immediate reduction in anxiety and a precise 5-task revision list for the coming week.',
     },
@@ -154,17 +154,17 @@ export const articles: ArticleSummary[] = [
     supportingSources: [
       {
         title: 'Mindset: The New Psychology of Success',
-        citation: 'Carol S. Dweck, Ph.D. — Research on growth mindset, brain plasticity, and response to academic failure.',
+        citation: 'Carol S. Dweck, Ph.D. — Research on growth mindset and constructive responses to academic setbacks.',
       },
       {
-        title: 'Cognitive Behavioral Therapy for Performance Anxiety',
-        citation: 'Journal of Educational Psychology — Cognitive restructuring and somatic grounding during high-stakes testing.',
+        title: 'Cognitive Behavioral Techniques for Performance Anxiety',
+        citation: 'Educational Psychology Research — Practical mental reframing and grounding during high-stakes testing.',
       },
     ],
     keyTakeaways: [
       'Academic failure is an isolated diagnostic data point, never a permanent definition of a human being\'s potential.',
-      'Comparative criticism from parents in the first 48 hours is the leading cause of chronic student withdrawal in Gujarat households.',
-      'Small, undeniable daily execution (two 25-minute sprints) repairs cognitive confidence faster than 100 motivational lectures.',
+      'In my 20+ years of counseling across Gujarat, comparative criticism from parents in the first 48 hours is one of the most frequent triggers for student withdrawal.',
+      'Small, undeniable daily execution (two 25-minute sprints) restores authentic self-belief faster than 100 motivational lectures.',
       'Categorizing exam errors into 3 distinct buckets eliminates abstract dread and creates a practical recovery roadmap.',
       'Self-belief returns when a student experiences micro-wins in low-stakes practice environments.',
     ],
@@ -174,23 +174,22 @@ export const articles: ArticleSummary[] = [
         paragraphs: [
           'In over two decades of traveling across Gujarat—addressing auditoriums in Surat, Rajkot, Ahmedabad, Bhavnagar, and Vadodara—I have witnessed the exact same heartbreak in every single town. A bright 15-year-old gets a poor score in prelims, and within 48 hours, the entire household enters a state of mourning or warfare.',
           'Parents begin reciting lists of all their financial sacrifices; relatives ask invasive questions over telephone calls; and the student concludes: "I am worthless. I have ruined my family\'s honor." This is not an academic issue; it is a psychological crisis created by tying human dignity to numeric percentiles.',
-          'When I speak to students after seminars, their hands are often trembling not because the math problem was impossible, but because the fear of parental rejection was paralyzing their prefrontal cortex.',
+          'When I speak to students after seminars, their hands are often trembling not because the math problem was impossible, but because the fear of parental rejection and harsh judgment was paralyzing their mental focus.',
         ],
       },
       {
-        heading: '2. The Neurological Reality of Exam Panic',
+        heading: '2. What Actually Happens During Exam Panic: The Stress Loop',
         paragraphs: [
-          'When a student sits in an examination hall overwhelmed by fear, their sympathetic nervous system activates a fight-or-flight response. Cortisol surges, blood flow is diverted away from the prefrontal cortex (the seat of analytical reasoning and memory recall), and directed toward large muscle groups.',
-          'The student experiences the classic "blackout"—they know the answer, but their biological retrieval system is temporarily blocked by anxiety. When they return home and receive anger or harsh comparisons, the trauma is reinforced, guaranteeing an even worse blackout on the next exam.',
-          'To break this loop, we must change both the student\'s mental framework and the emotional climate in the home.',
+          'When a student sits in an examination hall overwhelmed by fear, acute anxiety triggers a physical freeze response: racing heartbeat, shallow breathing, and mental blanking. They know the formula at home, but under severe pressure, panic blocks their immediate recall.',
+          'When that student returns home and receives anger, lectures, or harsh comparisons, that emotional stress loop is reinforced, creating even greater anxiety for future exams. To break this cycle, we must address both the student\'s mental preparation habits and the emotional atmosphere in the household.',
         ],
       },
       {
         heading: '3. Implementing the 5-Step Confidence Reset in Your Home',
         paragraphs: [
-          'The 5-Step Confidence Reset was designed through direct field interactions with thousands of students. It begins with unconditional decompression: give the student 48 hours without lectures, interrogations, or grim faces. Allow the nervous system to settle.',
-          'Next, teach them linguistic precision: "I am not a failure; I simply failed this specific exam." This distinction creates psychological safety. Next, perform the 3-Bucket Error Diagnostic. When a student sees on paper that they actually understood 70% of the syllabus and only lost marks due to careless algebra or rushed timing, the mountain shrinks back into a molehill.',
-          'Finally, replace vague goals ("I will study 14 hours every day") with micro-sprints: two 25-minute blocks every morning. When they finish those blocks, dopamine is released, and authentic self-efficacy returns.',
+          'The 5-Step Confidence Reset was designed through direct field interactions with thousands of students. It begins with unconditional decompression: give the student 48 hours without lectures, interrogations, or grim faces. Allow their emotions to settle.',
+          'Next, teach them linguistic precision: "I am not a failure; I simply failed this specific exam." This distinction creates psychological safety. Next, perform the 3-Bucket Error Diagnostic. When a student sees on paper that they actually understood most of the syllabus and only lost marks due to careless algebra or rushed timing, the mountain shrinks back into a molehill.',
+          'Finally, replace vague goals ("I will study 14 hours every day") with micro-sprints: two 25-minute blocks every morning. When they finish those blocks, genuine accomplishment replaces dread, and steady motivation returns.',
         ],
       },
       {
@@ -208,7 +207,7 @@ export const articles: ArticleSummary[] = [
       },
       {
         question: 'What if my child has completely lost interest in studying after a setback?',
-        answer: 'Do not force immediate study. Focus on emotional restoration: take walks together, fix sleep routines, and have them complete just one 15-minute easy subject block per day to restore small dopamine wins.',
+        answer: 'Do not force immediate study. Focus on emotional restoration: take walks together, fix sleep routines, and have them complete just one 15-minute easy subject block per day to restore small daily accomplishments and momentum.',
       },
       {
         question: 'Is it bad to praise high marks when a child does well?',
@@ -287,11 +286,11 @@ export const articles: ArticleSummary[] = [
     supportingSources: [
       {
         title: 'Brainstorm: The Power and Purpose of the Teenage Brain',
-        citation: 'Daniel J. Siegel, M.D. — Neurodevelopment of the adolescent limbic system and emotional remodeling.',
+        citation: 'Daniel J. Siegel, M.D. — Psychological insights on adolescent emotional development and constructive family connection.',
       },
       {
         title: 'Parenting from the Inside Out',
-        citation: 'Daniel J. Siegel & Mary Hartzell — How self-regulation in parents dictates secure attachment in teenagers.',
+        citation: 'Daniel J. Siegel & Mary Hartzell — How self-regulation in parents dictates secure attachment and trust in teenagers.',
       },
     ],
     keyTakeaways: [
@@ -540,7 +539,7 @@ export const articles: ArticleSummary[] = [
   },
   {
     slug: 'how-parents-can-stop-comparing-children',
-    title: 'The Comparison Trap: What Comparing Children Does to the Adolescent Brain — Manish Vaghasiya',
+    title: 'The Comparison Trap: How Comparing Children Destroys Confidence & Family Warmth — Manish Vaghasiya',
     excerpt: 'Why comparing children to siblings or neighbors destroys intrinsic motivation and creates lifelong resentment, with Manish Vaghasiya\'s No-Comparison Emotional Protection Shield.',
     topic: 'Parenting',
     audience: 'Parents',
@@ -549,7 +548,7 @@ export const articles: ArticleSummary[] = [
     publishedAt: '2026-07-15',
     updatedAt: '2026-08-25',
     author: 'Manish Vaghasiya',
-    manishPerspective: 'Whenever a parent says "Look at Sharmaji\'s son who scored 98%," they think they are inspiring their child. In reality, neuroscience proves that social comparison triggers the brain\'s physical pain matrix, destroying self-worth.',
+    manishPerspective: 'Whenever a parent says "Look at Sharmaji\'s son who scored 98%," they think they are inspiring their child. In my counseling sessions across Gujarat, constant social comparison consistently erodes a child\'s intrinsic self-worth and creates deep family resentment.',
     originalFramework: {
       name: 'The No-Comparison Emotional Protection Shield',
       tagline: 'Guiding children against their own past baseline rather than external peers.',
@@ -687,38 +686,38 @@ export const articles: ArticleSummary[] = [
       steps: [
         {
           stepNumber: 1,
-          title: 'The 4-7-8 Somatic Grounding Ritual',
-          description: 'Inhale through the nose for 4 seconds, hold for 7 seconds, exhale slowly through the mouth for 8 seconds before opening the question paper.',
+          title: 'The 4-7-8 Deep Grounding Breathing',
+          description: 'Inhale slowly through the nose for 4 seconds, hold gently for 7 seconds, and exhale steadily through the mouth for 8 seconds before opening the question paper.',
         },
         {
           stepNumber: 2,
-          title: 'The 10-Minute Brain Dump Technique',
-          description: 'Write out all critical formulas and mnemonics on the rough sheet immediately upon receiving the answer booklet.',
+          title: 'The 10-Minute Formula & Outline Dump',
+          description: 'Write out all critical formulas, mnemonics, and key bullet points on the rough worksheet immediately upon receiving the answer booklet.',
         },
         {
           stepNumber: 3,
           title: 'The First-Pass Victory Strategy',
-          description: 'Answer all 100% confident questions first to flood the brain with dopamine and calm the nervous system before attempting complex problems.',
+          description: 'Answer all high-confidence questions first to build steady momentum and calm your nervous system before attempting complex problems.',
         },
       ],
     },
     keyTakeaways: [
-      'Somatic breathing physically resets heart rate and restores prefrontal cortex blood flow.',
-      'Active recall testing at home desensitizes the brain to the actual examination environment.',
+      'Calm, rhythmic breathing steadies the pulse and restores clear mental focus in the exam hall.',
+      'Active practice testing at home builds familiarity and confidence for the actual examination environment.',
       'A structured first-pass strategy prevents panic and secures guaranteed marks first.',
     ],
     sections: [
       {
-        heading: '1. Why the Brain Freezes Under Exam Pressure',
+        heading: '1. Why Students Freeze Under Exam Pressure',
         paragraphs: [
-          'High stress floods the body with adrenaline and cortisol, temporarily impairing access to hippocampus memory stores. By utilizing somatic breathing and structured question sorting, students regain total clarity.',
+          'High stress triggers rapid heartbeat and emotional panic, temporarily blocking recall of learned material. By utilizing structured breathing and answering familiar questions first, students quickly regain mental composure.',
         ],
       },
     ],
     faqs: [
       {
         question: 'How many hours should a student sleep the night before a board exam?',
-        answer: 'A minimum of 7 hours. Sleep is when memory consolidation occurs; pulling an all-nighter guarantees cognitive sluggishness and memory blackouts.',
+        answer: 'A minimum of 7 hours. Sleep is when mental consolidation occurs; pulling an all-nighter guarantees sluggish thinking and preventable exam errors.',
       },
     ],
   },
@@ -733,10 +732,10 @@ export const articles: ArticleSummary[] = [
     publishedAt: '2026-07-20',
     updatedAt: '2026-08-25',
     author: 'Manish Vaghasiya',
-    manishPerspective: 'Top students are not born with supernatural brains; they simply have superior environmental design. They eliminate friction, protect their morning peak mental hours, and test themselves actively instead of passively reading textbooks.',
+    manishPerspective: 'Top students are not born with supernatural gifts; they simply have superior daily routines. They eliminate friction, protect their morning peak mental hours, and test themselves actively instead of passively reading textbooks.',
     originalFramework: {
       name: 'The 25-Minute Deep Study Sprint',
-      tagline: 'High-intensity cognitive blocks with zero digital interruptions.',
+      tagline: 'High-intensity study blocks with zero digital interruptions.',
       steps: [
         {
           stepNumber: 1,
@@ -750,14 +749,14 @@ export const articles: ArticleSummary[] = [
         },
         {
           stepNumber: 3,
-          title: 'Structured 5-Minute Brain Rest',
+          title: 'Structured 5-Minute Mental Rest',
           description: 'Stand up, hydrate, and stretch without looking at any digital screen during breaks.',
         },
       ],
     },
     keyTakeaways: [
-      'Passive reading gives an illusion of competence; active recall builds permanent synaptic retention.',
-      'Having a smartphone on the study desk reduces cognitive capacity by up to 20% even if turned off.',
+      'Passive reading gives an illusion of competence; active recall and self-testing build lasting understanding and retention.',
+      'Having a smartphone within eyesight creates continuous subconscious distraction, significantly fragmenting attention span.',
       'Consistent morning focus blocks outperform erratic midnight cramming sessions.',
     ],
     sections: [
@@ -794,18 +793,18 @@ export const articles: ArticleSummary[] = [
         {
           stepNumber: 1,
           title: 'The Micro-Commitment',
-          description: 'Tell yourself: "I will only work on this math assignment for exactly 5 minutes. If I still hate it, I can stop."',
+          description: 'Tell yourself: "I will only work on this math assignment for exactly 5 minutes. If I still feel stuck, I can pause."',
         },
         {
           stepNumber: 2,
-          title: 'Overcoming the Activation Energy Barrier',
-          description: 'Once you sit down and write the first two lines, the brain\'s Zeigarnik effect kicks in, compelling you to finish what you started.',
+          title: 'Overcoming the Activation Barrier',
+          description: 'Once you sit down and write the first two lines, natural psychological momentum kicks in, making it far easier to continue than to stop.',
         },
       ],
     },
     keyTakeaways: [
       'Action precedes motivation, not the other way around.',
-      'Lower the barrier to entry so low that failure is impossible.',
+      'Lower the barrier to entry so small that starting feels effortless.',
       'Forgiving past procrastination eliminates the guilt spiral that causes further delay.',
     ],
     sections: [
@@ -819,7 +818,7 @@ export const articles: ArticleSummary[] = [
     faqs: [
       {
         question: 'How do I stop scrolling reels when I should be studying?',
-        answer: 'Use app lockers or delete social apps during examination months. Replace the quick dopamine hit with physical movement or healthy snacks.',
+        answer: 'Use app limits or place your phone in another room during study hours. Replace screen distractions with physical stretching, fresh water, or a short walk.',
       },
     ],
   },
@@ -1000,7 +999,7 @@ export const articles: ArticleSummary[] = [
     faqs: [
       {
         question: 'How long does it take to build an automated study habit?',
-        answer: 'Research shows it takes approximately 21 to 66 days of continuous execution for a new behavior to become automated in the basal ganglia.',
+        answer: 'Behavioral studies and practical coaching experience show it takes several weeks of continuous small daily repetitions for a study routine to feel natural and automated.',
       },
     ],
   },
@@ -1064,7 +1063,7 @@ export const articles: ArticleSummary[] = [
     faqs: [
       {
         question: 'Should a student study late at night or early in the morning?',
-        answer: 'Morning study aligns with natural circadian cortisol rhythms and matches actual board examination hall timings (10:00 AM to 1:00 PM).',
+        answer: 'Morning study takes advantage of fresh mental energy and directly mirrors official board examination morning timings (10:00 AM to 1:00 PM).',
       },
     ],
   },
@@ -1115,7 +1114,7 @@ export const articles: ArticleSummary[] = [
     keyTakeaways: [
       'Action cures fear: hesitation magnifies anxiety while immediate execution dismantles it.',
       'Reframe obstacles as mental training exercises designed to expand your capacity.',
-      'Daily meditation and physical grounding quiet the amygdala\'s catastrophic alarm bells.',
+      'Daily quiet reflection and structured physical routines calm racing thoughts and emotional anxiety.',
     ],
     sections: [
       {
@@ -1177,15 +1176,15 @@ export const articles: ArticleSummary[] = [
     author: 'Manish Vaghasiya',
     manishPerspective: 'In our fast-paced world, families get trapped in constant complaints about what is missing. When you introduce the Three Blessings ritual at your dinner table, the emotional atmosphere of your entire home transforms within 14 days.',
     keyTakeaways: [
-      'Gratitude physically lowers stress hormones and elevates dopamine and serotonin.',
+      'Practicing shared gratitude dissolves tension and creates a warm, supportive emotional climate at home.',
       'A simple 5-minute evening gratitude ritual builds optimism in children.',
       'Expressing explicit appreciation to spouses and children heals domestic friction.',
     ],
     sections: [
       {
-        heading: '1. The Neuroscience of Family Gratitude',
+        heading: '1. The Emotional Power of Family Gratitude',
         paragraphs: [
-          'It is biologically impossible for the human brain to experience genuine gratitude and bitter resentment at the exact same moment. Shifting focus to daily blessings rewires the nervous system for peace.',
+          'In family counseling, we observe that focusing on mutual appreciation leaves little room for persistent resentment. Shifting daily focus to shared blessings restores household peace.',
         ],
       },
     ],

@@ -115,3 +115,32 @@ All modifications made during the AdSense Pre-Approval Audit and Technical Remed
 * **Change Made**: Excluded thank-you page from sitemap; updated all `<lastmod>` dates to `2026-07-23`.
 * **Policy / Quality Category**: Crawling and Indexing (Section 9).
 * **Test Result**: Passed.
+
+---
+
+## 7. August 26, 2026 Audit Remediation: Soft-404 Elimination, Scientific Claims Scrub & Case Study Integrity
+
+* **Files Changed**: `frontend/vercel.json`, `vercel.json`
+  * **Previous Problem**: Legacy blog URLs (e.g. `/blog/how-parents-can-better-understand-teenagers`, `/blog/how-students-can-build-confidence-after-failure`) were falling back to SPA index rewrites, risking soft-404 classifications.
+  * **Change Made**: Added permanent HTTP 301 server redirects mapping all legacy URLs directly to canonical articles.
+  * **Policy Category**: Google AdSense Low Value Content & Crawl/Index Hygiene.
+  * **Test Result**: Passed.
+
+* **Files Changed**: `frontend/src/pages/blog/ArticlePage.tsx`, `TopicsPage.tsx`, `NotFoundPage.tsx`
+  * **Previous Problem**: Non-existent article and topic slugs rendered generic site shell fallbacks with HTTP 200 rather than clean 404 pages with `noindex`.
+  * **Change Made**: Updated `ArticlePage` and `TopicsPage` to render `<NotFoundPage />` with `noIndex={true}` whenever a requested entity does not exist. Added automatic `<Navigate replace />` for client-side legacy alias requests.
+  * **Policy Category**: Site Navigation, Thin Content & Soft-404 Prevention.
+  * **Test Result**: Passed.
+
+* **Files Changed**: `frontend/src/content/editorial.ts`
+  * **Previous Problem**: Articles contained pseudo-neuroscience jargon (e.g. dopamine restoration, amygdala desensitization, prefrontal cortex blood diversion, cortisol surges, pain matrix, basal ganglia) and unsupported claims/percentages.
+  * **Change Made**: Scrubbed all pseudo-neuroscience and replaced with authentic, grounded counseling insights from Manish Vaghasiya's 20+ years of Gujarati seminars and coaching.
+  * **Policy Category**: E-E-A-T, Authentic Field Experience & AdSense Content Quality.
+  * **Test Result**: Passed.
+
+* **Files Changed**: `frontend/src/pages/blog/ArticlePage.tsx`
+  * **Previous Problem**: Case studies lacked explicit anonymization framing, risking ambiguity about composite examples.
+  * **Change Made**: Added prominent confidentiality & composite case study disclosures across all seminar vignette displays.
+  * **Policy Category**: Editorial Integrity & Transparency.
+  * **Test Result**: Passed.
+

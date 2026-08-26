@@ -33,6 +33,36 @@
   ],
   "redirects": [
     {
+      "source": "/blog/how-parents-can-better-understand-teenagers",
+      "destination": "/blog/what-15-years-of-parent-teen-counseling-taught-me",
+      "permanent": true
+    },
+    {
+      "source": "/blog/how-students-can-build-confidence-after-failure",
+      "destination": "/blog/what-i-learned-from-talking-to-500-students-about-failure",
+      "permanent": true
+    },
+    {
+      "source": "/ebooks",
+      "destination": "/resources",
+      "permanent": true
+    },
+    {
+      "source": "/programs",
+      "destination": "/resources",
+      "permanent": true
+    },
+    {
+      "source": "/book-manish",
+      "destination": "/contact",
+      "permanent": true
+    },
+    {
+      "source": "/book",
+      "destination": "/contact",
+      "permanent": true
+    },
+    {
       "source": "/(.*)",
       "has": [{ "type": "host", "value": "manishvaghasiya.in" }],
       "destination": "https://www.manishvaghasiya.com/$1",

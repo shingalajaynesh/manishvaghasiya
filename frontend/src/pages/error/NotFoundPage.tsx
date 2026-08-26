@@ -12,6 +12,7 @@ export function NotFoundPage() {
       <SeoHead
         title="404 — Page Not Found | Manish Vaghasiya"
         description="The page you requested could not be found. Explore Manish Vaghasiya Gujarati E-Books, articles, and talks."
+        noIndex={true}
       />
       <div className="editorial-container flex min-h-[70vh] flex-col items-center justify-center px-4 py-16 text-center">
         <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-3xl bg-amber-100 text-amber-800">
@@ -72,6 +73,7 @@ export function AppErrorBoundary() {
       <SeoHead
         title="Something went wrong | Manish Vaghasiya"
         description="An error occurred while displaying this page. Return to the home page or contact support."
+        noIndex={true}
       />
 
       <div className="editorial-container flex min-h-[70vh] flex-col items-center justify-center px-4 py-16 text-center">

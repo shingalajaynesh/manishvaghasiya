@@ -15,6 +15,7 @@ import { routePaths } from '../../content/routes'
 import { PageHero } from '../../shared/components/site/PageHero'
 import { PageSection } from '../../shared/components/site/PageSection'
 import { SeoHead } from '../../shared/components/site/SeoHead'
+import { NotFoundPage } from '../error/NotFoundPage'
 
 const { Paragraph, Title, Text } = Typography
 
@@ -33,13 +34,7 @@ export function TopicsPage() {
     const hub = getTopicHubBySlug(slug)
 
     if (!hub) {
-      return (
-        <PageHero
-          eyebrow="Topic Hub"
-          title="Topic Not Found"
-          description="The requested topic category does not exist. Please explore our main topics overview."
-        />
-      )
+      return <NotFoundPage />
     }
 
     const pillarArticle = articles.find((a) => a.slug === hub.pillarArticleSlug)
