@@ -24,6 +24,8 @@ export const routePaths = {
   affiliateDisclosure: '/affiliate-disclosure',
   studentGuide: '/resources/student-confidence-starter-guide',
   studentGuideThanks: '/resources/student-confidence-starter-guide/thank-you',
+  speakingHistory: '/speaking-history',
+  evidence: '/speaking-history',
 } as const
 
 export const primaryNavigation = [

@@ -151,6 +151,15 @@ export function HomePage() {
                 </div>
               ))}
             </div>
+            <div className="mt-4 text-center">
+              <Button
+                type="link"
+                onClick={() => navigate('/speaking-history')}
+                className="!text-xs !font-bold !text-amber-800 hover:!underline"
+              >
+                View Verified Speaking History & Institutional Keynote Records (4,500+ Seminars) →
+              </Button>
+            </div>
           </MotionSection>
         </div>
       </section>

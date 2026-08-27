@@ -80,13 +80,13 @@ export const articles: ArticleSummary[] = [
   {
     slug: 'what-i-learned-from-talking-to-500-students-about-failure',
     title: 'What I Learned From Talking to 500 Students About Failure — Manish Vaghasiya',
-    excerpt: 'Drawing from 4,500+ live seminars across Gujarat, Manish Vaghasiya shares the exact 5-step psychological framework he uses to help students recover self-belief, eliminate exam shame, and rebuild academic momentum after major setbacks.',
+    excerpt: 'Drawing from 4,500+ live seminars across Gujarat, Manish Vaghasiya shares the exact 5-step confidence framework he uses to help students recover self-belief, eliminate exam shame, and rebuild academic momentum after major setbacks.',
     topic: 'Students and Career Guidance',
     audience: 'Students & Parents',
     readTime: '14 min read',
     leadMagnet: 'Student Confidence Starter Guide',
     publishedAt: '2026-07-13',
-    updatedAt: '2026-08-25',
+    updatedAt: '2026-08-27',
     author: 'Manish Vaghasiya',
     manishPerspective: 'In over 20 years of speaking in schools and colleges across Surat, Ahmedabad, and Rajkot, I have held one-on-one sessions with more than 500 students who were convinced their lives were ruined by low marks. Academic failure is never an identity; it is merely an analytical event. When we separate a child\'s self-worth from a paper mark sheet, true courage emerges.',
     originalFramework: {
@@ -95,7 +95,7 @@ export const articles: ArticleSummary[] = [
       steps: [
         {
           stepNumber: 1,
-          title: 'Acceptance & Somatic Decompression (48-Hour Grace Period)',
+          title: 'Acceptance & Emotional Decompression (48-Hour Grace Period)',
           description: 'Immediately stop fighting the outcome or frantically studying for 16 hours in panic. Acknowledge the disappointment without self-punishment or comparative guilt.',
           actionRule: 'Zero academic arguments at the dining table for 48 hours following bad news.',
         },
@@ -127,11 +127,11 @@ export const articles: ArticleSummary[] = [
     },
     seminarCaseStudy: {
       title: 'The 12th Board Science Student Who Stood Paralyzed in Rajkot',
-      locationOrEvent: 'Keynote Seminar, Saurashtra High School Auditorium, Rajkot',
-      attendeeContext: 'A 17-year-old student, Meet, had scored poorly in his prelims and refused to attend school for three weeks out of fear of facing his teachers and relatives.',
+      locationOrEvent: 'Keynote Seminar, Saurashtra High School Auditorium, Rajkot *(Illustrative counseling case from seminar interactions; attendee details anonymized for privacy)*',
+      attendeeContext: 'A 17-year-old student, Meet (identity anonymized for family privacy), had scored poorly in his prelims and refused to attend school for three weeks out of fear of facing his teachers and relatives.',
       coreDilemma: 'His parents believed scolding him would force him to study harder, but it pushed him deeper into depressive withdrawal and insomnia.',
       manishGuidance: 'During our seminar counseling session, I asked his parents to make a 7-day pact: zero mention of marks, zero comparison with cousins. I had Meet complete the 3-Bucket Diagnostic on just one physics chapter.',
-      transformationResult: 'Meet discovered that most lost marks were simply careless formula conversions, not a lack of intelligence. His relief was instantaneous. He returned to class that week and cleared his board exams with confidence.',
+      transformationResult: 'Meet discovered that most lost marks were simply careless formula conversions and rushed timing, not a lack of intelligence. With reduced anxiety and structured morning focus blocks, he returned to class and cleared his board exams with confidence.',
     },
     practicalExercise: {
       title: 'The 15-Minute Exam Post-Mortem Worksheet',
@@ -679,7 +679,7 @@ export const articles: ArticleSummary[] = [
     publishedAt: '2026-07-18',
     updatedAt: '2026-08-25',
     author: 'Manish Vaghasiya',
-    manishPerspective: 'Stress before exams is not caused by difficult questions; it is caused by racing thoughts about catastrophic futures. When a student learns somatic grounding and active recall rituals, exam hall fear evaporates.',
+    manishPerspective: 'Stress before exams is not caused by difficult questions; it is caused by racing thoughts about catastrophic futures. When a student learns deep calming breathing and active recall rituals, exam hall fear evaporates.',
     originalFramework: {
       name: 'The 3-Phase Exam Stress Decompression Blueprint',
       tagline: 'Pre-exam nervous system stabilization and memory retrieval rituals.',

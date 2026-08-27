@@ -180,7 +180,7 @@ export function AboutPage() {
                   5-Step Confidence Reset
                 </div>
                 <p className="text-xs text-[var(--text-soft)] leading-relaxed mb-3">
-                  A structured protocol for students recovering from exam failure: Somatic Decompression → Identity Separation → 3-Bucket Error Diagnostic → 25-Min Sprints → Low-Stakes Mock Tests.
+                  A structured protocol for students recovering from exam failure: Emotional Decompression → Identity Separation → 3-Bucket Error Diagnostic → 25-Min Sprints → Low-Stakes Mock Tests.
                 </p>
                 <Link to="/blog/what-i-learned-from-talking-to-500-students-about-failure" className="text-xs font-bold text-amber-800 hover:underline">
                   Read Full Framework Guide →
@@ -220,11 +220,16 @@ export function AboutPage() {
 
         {/* Verified Speaking History & Major Venues */}
         <div className="mb-12 rounded-3xl border border-[var(--line-soft)] bg-white p-8 shadow-editorial">
-          <div className="flex items-center gap-2 mb-2">
-            <EnvironmentOutlined className="text-[#D4A017] text-lg" />
-            <span className="text-xs font-bold uppercase tracking-wider text-[var(--accent-earth)]">
-              Verified Public Speaking History
-            </span>
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-2">
+            <div className="flex items-center gap-2">
+              <EnvironmentOutlined className="text-[#D4A017] text-lg" />
+              <span className="text-xs font-bold uppercase tracking-wider text-[var(--accent-earth)]">
+                Verified Public Speaking History
+              </span>
+            </div>
+            <Link to="/speaking-history" className="text-xs font-bold text-amber-800 hover:underline">
+              View Full 4,500+ Seminar Archive & Credentials →
+            </Link>
           </div>
           <Title level={3} className="font-playfair !mb-3 !text-2xl !text-[var(--text-strong)]">
             Major Keynote Seminars & Institutional Hosts Across Gujarat
@@ -253,6 +258,15 @@ export function AboutPage() {
               </Col>
             ))}
           </Row>
+          <div className="mt-6 text-center">
+            <Button
+              type="primary"
+              onClick={() => navigate('/speaking-history')}
+              className="!rounded-xl !bg-[#D4A017] !font-bold"
+            >
+              Explore Complete Speaking Chronology & Institutional Record →
+            </Button>
+          </div>
         </div>
 
         {/* Live Keynote Audience Photos Showcase */}

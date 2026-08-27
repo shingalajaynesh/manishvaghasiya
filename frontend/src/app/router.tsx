@@ -3,6 +3,7 @@ import { routePaths } from '../content/routes'
 
 
 
+import { SpeakingHistoryPage } from '../pages/about/SpeakingHistoryPage'
 import { AboutPage } from '../pages/about/AboutPage'
 import { ArticlePage } from '../pages/blog/ArticlePage'
 import { BlogPage } from '../pages/blog/BlogPage'
@@ -39,10 +40,20 @@ export const router = createBrowserRouter([
     children: [
       { index: true, element: <HomePage /> },
       { path: routePaths.about.slice(1), element: <AboutPage /> },
+      { path: 'speaking-history', element: <SpeakingHistoryPage /> },
+      { path: 'evidence', element: <Navigate to="/speaking-history" replace /> },
       { path: routePaths.photos.slice(1), element: <PhotosPage /> },
       { path: 'topics', element: <TopicsPage /> },
       { path: 'topics/:slug', element: <TopicsPage /> },
       { path: routePaths.blog.slice(1), element: <BlogPage /> },
+      {
+        path: 'blog/how-parents-can-better-understand-teenagers',
+        element: <Navigate to="/blog/what-15-years-of-parent-teen-counseling-taught-me" replace />,
+      },
+      {
+        path: 'blog/how-students-can-build-confidence-after-failure',
+        element: <Navigate to="/blog/what-i-learned-from-talking-to-500-students-about-failure" replace />,
+      },
       { path: `${routePaths.blog.slice(1)}/:slug`, element: <ArticlePage /> },
       { path: routePaths.videos.slice(1), element: <VideosPage /> },
       { path: routePaths.resources.slice(1), element: <ResourcesPage /> },
@@ -51,7 +62,6 @@ export const router = createBrowserRouter([
       { path: 'sign-up/*', element: <SignUpPage /> },
       { path: 'sso-callback/*', element: <SSOCallbackPage /> },
 
-
       { path: '1908/admin', element: <AdminPortalPage /> },
       { path: 'admin-portal-v1908', element: <AdminPortalPage /> },
       { path: 'admin-1908', element: <AdminPortalPage /> },
@@ -59,6 +69,7 @@ export const router = createBrowserRouter([
       { path: 'ebooks', element: <Navigate to={routePaths.resources} replace /> },
       { path: 'programs', element: <Navigate to={routePaths.resources} replace /> },
       { path: 'book-manish', element: <Navigate to={routePaths.contact} replace /> },
+      { path: 'book', element: <Navigate to={routePaths.contact} replace /> },
       { path: routePaths.contact.slice(1), element: <ContactPage /> },
       { path: routePaths.studentGuide.slice(1), element: <ResourceLandingPage /> },
       { path: routePaths.studentGuideThanks.slice(1), element: <ResourceThankYouPage /> },

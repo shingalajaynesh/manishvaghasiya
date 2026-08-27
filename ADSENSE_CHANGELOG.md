@@ -144,3 +144,26 @@ All modifications made during the AdSense Pre-Approval Audit and Technical Remed
   * **Policy Category**: Editorial Integrity & Transparency.
   * **Test Result**: Passed.
 
+---
+
+## 8. August 27, 2026 Audit Remediation: Static Soft-404 Elimination, Speaking History Archive & Evidence
+
+* **Files Changed**: `frontend/scripts/prerender.mjs`, `frontend/vercel.json`, `vercel.json`
+  * **Previous Problem**: Missing pre-rendered static redirect files for legacy URLs (`/blog/how-parents-can-better-understand-teenagers`, etc.) caused crawlers requesting un-prerendered URLs to hit `dist/index.html` (the homepage) as a 200 OK soft 404.
+  * **Change Made**: Added `writeStaticRedirect()` in `prerender.mjs` creating dedicated static HTML meta-refresh redirect files for all legacy aliases directly pointing to canonical URLs with `<meta name="robots" content="noindex, follow">`. Generated `dist/404.html` with explicit `<meta name="robots" content="noindex, nofollow">` and full semantic 404 layout.
+  * **Policy Category**: Crawl/Index Hygiene & Soft-404 Elimination.
+  * **Test Result**: Passed. Verified static files in `dist/`.
+
+* **Files Changed**: `frontend/src/pages/about/SpeakingHistoryPage.tsx` [NEW], `routes.ts`, `router.tsx`, `HomePage.tsx`, `AboutPage.tsx`, `Footer.tsx`, `sitemap.xml`
+  * **Previous Problem**: Big public claims (4,500+ seminars, 150K+ live attendees, 20+ years, 1.5M+ social community) lacked a dedicated, transparent evidence and institutional speaking archive.
+  * **Change Made**: Created comprehensive `SpeakingHistoryPage.tsx` registered at `/speaking-history` (with `/evidence` alias) detailing chronological event timeline (2004–2026), institutional hosts (SVNIT Surat, Saurashtra High School Rajkot, Ahmedabad Town Hall, Vadodara, Bhavnagar, Mumbai), audience numbers, published book registrations, and media gallery links.
+  * **Policy Category**: E-E-A-T, Documented Authority & Public Transparency.
+  * **Test Result**: Passed. Pre-rendered to `dist/speaking-history/index.html`.
+
+* **Files Changed**: `frontend/src/content/editorial.ts`
+  * **Previous Problem**: Residual medical/somatic terminology (e.g. "somatic decompression", "somatic grounding") and ungrounded claims.
+  * **Change Made**: Updated all terminology to grounded practical mentorship phrases ("Emotional Decompression", "deep calming breathing"), and explicitly labeled the Rajkot 12th board student counseling story as an illustrative anonymized case study with realistic transformation results.
+  * **Policy Category**: Content Quality & Authenticity.
+  * **Test Result**: Passed.
+
+

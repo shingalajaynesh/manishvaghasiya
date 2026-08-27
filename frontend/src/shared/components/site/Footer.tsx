@@ -20,6 +20,7 @@ const footerSections = {
     { label: 'E-Books Store', href: routePaths.resources },
     { label: 'Blog & Articles', href: routePaths.blog },
     { label: 'About Manish', href: routePaths.about },
+    { label: 'Speaking History', href: '/speaking-history' },
     { label: 'Photos', href: routePaths.photos },
     { label: 'Videos', href: routePaths.videos },
     { label: 'My Library', href: routePaths.dashboard },
@@ -27,6 +28,7 @@ const footerSections = {
   resources: [
     { label: 'Master E-Books PDF', href: routePaths.resources },
     { label: 'Student Guide PDF', href: routePaths.studentGuide },
+    { label: 'Speaking History & Archive', href: '/speaking-history' },
     { label: 'Video Seminars', href: routePaths.videos },
     { label: 'Contact & Booking', href: routePaths.contact },
   ],

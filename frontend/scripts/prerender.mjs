@@ -184,9 +184,10 @@ function renderHeader() {
   <header style="border-bottom:1px solid #e8e2d9;background:#fff;padding:16px 24px;position:sticky;top:0;z-index:50;">
     <div style="max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;">
       <a href="/" style="font-family:'Outfit',sans-serif;font-size:22px;font-weight:700;color:#2c2621;text-decoration:none;">Manish Vaghasiya</a>
-      <nav style="display:flex;align-items:center;gap:20px;flex-wrap:wrap;font-size:14px;font-weight:500;">
+      <nav style="display:flex;align-items:center;gap:18px;flex-wrap:wrap;font-size:14px;font-weight:500;">
         <a href="/" style="color:#2c2621;text-decoration:none;">Home</a>
         <a href="/about" style="color:#665c52;text-decoration:none;">About</a>
+        <a href="/speaking-history" style="color:#665c52;text-decoration:none;">Speaking History</a>
         <a href="/topics" style="color:#665c52;text-decoration:none;">Topics</a>
         <a href="/blog" style="color:#665c52;text-decoration:none;">Blog</a>
         <a href="/videos" style="color:#665c52;text-decoration:none;">Videos</a>
@@ -208,8 +209,9 @@ function renderFooter() {
         <p style="margin-top:12px;"><strong>Email:</strong> manishvaghasiya.tech@gmail.com</p>
       </div>
       <div>
-        <h4 style="color:#fff;font-size:16px;margin-bottom:12px;">Guidance Topics</h4>
+        <h4 style="color:#fff;font-size:16px;margin-bottom:12px;">Guidance Topics & Speaking</h4>
         <ul style="list-style:none;padding:0;margin:0;">
+          <li><a href="/speaking-history" style="color:#d5cec5;text-decoration:none;">Speaking History & Archives</a></li>
           <li><a href="/topics/parenting" style="color:#d5cec5;text-decoration:none;">Parenting & Teen Guidance</a></li>
           <li><a href="/topics/family-relationships" style="color:#d5cec5;text-decoration:none;">Family Relationships & Harmony</a></li>
           <li><a href="/topics/students-and-career-guidance" style="color:#d5cec5;text-decoration:none;">Students, Focus & Exam Success</a></li>
@@ -236,7 +238,7 @@ function renderFooter() {
   </footer>`
 }
 
-function buildPageHtml({ title, description, canonicalUrl, mainContent, jsonLd }) {
+function buildPageHtml({ title, description, canonicalUrl, mainContent, jsonLd, noIndex }) {
   let html = htmlTemplate
 
   // Replace <title>
@@ -256,6 +258,10 @@ function buildPageHtml({ title, description, canonicalUrl, mainContent, jsonLd }
   // Replace Twitter
   html = html.replace(/<meta name="twitter:title"[\s\S]*?\/>/, `<meta name="twitter:title" content="${title}" />`)
   html = html.replace(/<meta name="twitter:description"[\s\S]*?\/>/, `<meta name="twitter:description" content="${description}" />`)
+
+  if (noIndex) {
+    html = html.replace(/<meta name="robots"[\s\S]*?\/>/, `<meta name="robots" content="noindex, nofollow" />`)
+  }
 
   // If specific JSON-LD provided, append before </head>
   if (jsonLd) {
@@ -290,6 +296,58 @@ function writeStaticRoute(routePath, htmlContent) {
   }
   fs.writeFileSync(targetFile, htmlContent, 'utf8')
   console.log(`✓ Pre-rendered: /${routePath.replace(/^\//, '')}`)
+}
+
+function writeStaticRedirect(sourceRoute, targetUrl, targetTitle) {
+  const routeClean = sourceRoute.replace(/^\//, '')
+  const targetDir = path.join(distDir, routeClean)
+  fs.mkdirSync(targetDir, { recursive: true })
+  const targetFile = path.join(targetDir, 'index.html')
+
+  const redirectHtml = `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="refresh" content="0; url=${targetUrl}">
+  <link rel="canonical" href="${targetUrl}">
+  <meta name="robots" content="noindex, follow">
+  <title>Redirecting to ${targetTitle} | Manish Vaghasiya</title>
+  <script>window.location.replace("${targetUrl}");</script>
+</head>
+<body style="font-family:'Plus Jakarta Sans',sans-serif;text-align:center;padding:60px 20px;background:#faf8f5;color:#2c2621;">
+  <h2>Redirecting...</h2>
+  <p>If you are not redirected automatically, please follow this link to <a href="${targetUrl}" style="color:#c0471b;font-weight:bold;">${targetTitle}</a>.</p>
+</body>
+</html>`
+
+  fs.writeFileSync(targetFile, redirectHtml, 'utf8')
+  console.log(`✓ Generated Static Redirect: /${routeClean} -> ${targetUrl}`)
+}
+
+function writeStatic404() {
+  const notFoundContent = `
+    <section style="max-width:720px;margin:40px auto;text-align:center;padding:48px 24px;background:#fff;border:1px solid #e8e2d9;border-radius:24px;">
+      <span style="display:inline-block;background:#feebe6;color:#c0471b;font-weight:700;font-size:12px;padding:4px 14px;border-radius:999px;text-transform:uppercase;margin-bottom:16px;">404 Page Not Found</span>
+      <h1 style="font-family:'Outfit',sans-serif;font-size:38px;color:#201c18;margin:0 0 12px;">આ પેજ ઉપલબ્ધ નથી (Page Not Found)</h1>
+      <p style="font-size:16px;line-height:1.7;color:#594f44;margin-bottom:32px;">The page you requested does not exist, has been moved, or the link may be outdated. Please use the navigation links below to find what you are looking for.</p>
+      <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
+        <a href="/" style="display:inline-block;background:#d4a017;color:#fff;font-weight:700;padding:12px 24px;border-radius:10px;text-decoration:none;">Return to Homepage</a>
+        <a href="/speaking-history" style="display:inline-block;background:#fff;border:1px solid #d5cec5;color:#2c2621;font-weight:600;padding:12px 24px;border-radius:10px;text-decoration:none;">Speaking History</a>
+        <a href="/resources" style="display:inline-block;background:#fff;border:1px solid #d5cec5;color:#2c2621;font-weight:600;padding:12px 24px;border-radius:10px;text-decoration:none;">Master E-Books</a>
+        <a href="/blog" style="display:inline-block;background:#fff;border:1px solid #d5cec5;color:#2c2621;font-weight:600;padding:12px 24px;border-radius:10px;text-decoration:none;">Read Blog Guides</a>
+        <a href="/contact" style="display:inline-block;background:#fff;border:1px solid #d5cec5;color:#2c2621;font-weight:600;padding:12px 24px;border-radius:10px;text-decoration:none;">Contact Manish</a>
+      </div>
+    </section>
+  `
+  const html = buildPageHtml({
+    title: '404 — Page Not Found | Manish Vaghasiya',
+    description: 'The requested page was not found. Browse official Gujarati life guidance books, articles, and seminars by Manish Vaghasiya.',
+    canonicalUrl: 'https://www.manishvaghasiya.com/404',
+    mainContent: notFoundContent,
+    noIndex: true,
+  })
+  fs.writeFileSync(path.join(distDir, '404.html'), html, 'utf8')
+  console.log(`✓ Pre-rendered: 404.html (with noindex meta tag)`)
 }
 
 console.log('🚀 Starting Static Pre-Rendering (SSG) for manishvaghasiya.com...')
@@ -783,7 +841,7 @@ const leadMagnetContent = `
   <section style="max-width:800px;margin:0 auto;text-align:center;">
     <span style="background:#feebe6;color:#c0471b;font-weight:700;font-size:12px;padding:4px 14px;border-radius:999px;text-transform:uppercase;">Free Educational Resource</span>
     <h1 style="font-family:'Outfit',sans-serif;font-size:38px;margin:16px 0;">Student Confidence Starter Guide</h1>
-    <p style="font-size:18px;line-height:1.7;color:#594f44;margin-bottom:32px;">A science-backed, field-tested toolkit designed for students and parents to eliminate exam panic, defeat procrastination, and build daily study momentum.</p>
+    <p style="font-size:18px;line-height:1.7;color:#594f44;margin-bottom:32px;">A practical, field-tested mentorship toolkit designed for students and parents to eliminate exam panic, defeat procrastination, and build daily study momentum.</p>
 
     <div style="background:#fff;border:1px solid #e8e2d9;border-radius:20px;padding:36px;text-align:left;margin-bottom:32px;">
       <h2 style="font-family:'Outfit',sans-serif;font-size:22px;margin-top:0;">What You Will Learn Inside This Guide:</h2>
@@ -791,7 +849,7 @@ const leadMagnetContent = `
         <li>The 5-Minute Momentum Rule to start studying difficult subjects effortlessly.</li>
         <li>How to eliminate smartphone distractions and enter deep cognitive focus.</li>
         <li>Active Recall techniques that double memory retention in half the time.</li>
-        <li>The 3-minute somatic breathing exercise to halt panic during exam hall pressure.</li>
+        <li>The 3-minute calming breathing exercise to halt panic during exam hall pressure.</li>
       </ul>
     </div>
 
@@ -859,7 +917,7 @@ legalPages.forEach(leg => {
       </div>
 
       <div style="margin-top:32px;text-align:center;font-size:13px;color:#8c8275;">
-        <p>Last Reviewed and Updated: August 24, 2026</p>
+        <p>Last Reviewed and Updated: August 27, 2026</p>
       </div>
     </article>
   `
@@ -870,6 +928,189 @@ legalPages.forEach(leg => {
     canonicalUrl: canonicalUrl,
     mainContent: legalContent,
   }))
+})
+
+// 12. Speaking History & Credentials Archive Page
+const speakingHistoryContent = `
+  <section style="margin-bottom:48px;">
+    <span style="color:#c0471b;font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:1px;">Credentials & Event Archive</span>
+    <h1 style="font-family:'Outfit',sans-serif;font-size:38px;margin:8px 0 16px;">Verified Speaking History & Institutional Keynotes</h1>
+    <p style="font-size:18px;line-height:1.7;color:#594f44;max-width:850px;margin-bottom:36px;">A transparent, documented record of over 4,500 live seminars, educational masterclasses, and family conventions delivered by Manish Vaghasiya across Gujarat over two decades.</p>
+
+    <!-- Key Statistics -->
+    <div style="background:#faf8f5;border:1px solid #eee8df;border-radius:24px;padding:36px;margin-bottom:40px;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:24px;text-align:center;">
+      <div>
+        <div style="font-family:'Outfit',sans-serif;font-size:36px;font-weight:800;color:#c0471b;">4,500+</div>
+        <div style="font-size:12px;font-weight:700;text-transform:uppercase;color:#2c2621;margin-top:4px;">Live Seminars Delivered</div>
+      </div>
+      <div>
+        <div style="font-family:'Outfit',sans-serif;font-size:36px;font-weight:800;color:#c0471b;">150,000+</div>
+        <div style="font-size:12px;font-weight:700;text-transform:uppercase;color:#2c2621;margin-top:4px;">Live Audience Reach</div>
+      </div>
+      <div>
+        <div style="font-family:'Outfit',sans-serif;font-size:36px;font-weight:800;color:#c0471b;">1.5M+</div>
+        <div style="font-size:12px;font-weight:700;text-transform:uppercase;color:#2c2621;margin-top:4px;">Instagram Community</div>
+      </div>
+      <div>
+        <div style="font-family:'Outfit',sans-serif;font-size:36px;font-weight:800;color:#c0471b;">192K+</div>
+        <div style="font-size:12px;font-weight:700;text-transform:uppercase;color:#2c2621;margin-top:4px;">YouTube Subscribers</div>
+      </div>
+    </div>
+
+    <!-- Institutional Seminar Logs Table -->
+    <div style="background:#fff;border:1px solid #e8e2d9;border-radius:20px;padding:32px;margin-bottom:40px;">
+      <h2 style="font-family:'Outfit',sans-serif;font-size:24px;margin-top:0;margin-bottom:8px;">Major Keynote Seminars & Host Institutions</h2>
+      <p style="font-size:14px;color:#594f44;margin-bottom:24px;">Chronological sample of major auditorium conventions across Gujarat and India.</p>
+
+      <div style="display:flex;flex-direction:column;gap:18px;">
+        <div style="border-bottom:1px solid #f0ebe4;padding-bottom:16px;">
+          <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;">
+            <strong style="font-size:16px;color:#2c2621;">📍 Surat — SVNIT Auditorium & City Convention Center (2024–2026)</strong>
+            <span style="background:#e6f7ff;color:#0050b3;font-size:12px;font-weight:600;padding:2px 10px;border-radius:999px;">2,500+ Students & Parents</span>
+          </div>
+          <p style="font-size:14px;color:#594f44;margin:6px 0 0;"><strong>Topic:</strong> Board Exam Mental Resilience & The 5-Step Confidence Reset. Annual youth empowerment masterclass for 10th/12th students.</p>
+        </div>
+
+        <div style="border-bottom:1px solid #f0ebe4;padding-bottom:16px;">
+          <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;">
+            <strong style="font-size:16px;color:#2c2621;">📍 Rajkot — Saurashtra High School & Educational Complex (2023–2025)</strong>
+            <span style="background:#e6f7ff;color:#0050b3;font-size:12px;font-weight:600;padding:2px 10px;border-radius:999px;">1,800+ Students & Teachers</span>
+          </div>
+          <p style="font-size:14px;color:#594f44;margin:6px 0 0;"><strong>Topic:</strong> Academic Turnaround & Overcoming Exam Fear. Helping students overcome academic shame and parental pressure.</p>
+        </div>
+
+        <div style="border-bottom:1px solid #f0ebe4;padding-bottom:16px;">
+          <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;">
+            <strong style="font-size:16px;color:#2c2621;">📍 Ahmedabad — Town Hall & Institutional Convocations (2022–2025)</strong>
+            <span style="background:#e6f7ff;color:#0050b3;font-size:12px;font-weight:600;padding:2px 10px;border-radius:999px;">3,000+ Attendees</span>
+          </div>
+          <p style="font-size:14px;color:#594f44;margin:6px 0 0;"><strong>Topic:</strong> Career Clarity After 10th/12th & Defeating Herd Mentality. Guided students through the 4-Step Career Clarity Compass.</p>
+        </div>
+
+        <div style="border-bottom:1px solid #f0ebe4;padding-bottom:16px;">
+          <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;">
+            <strong style="font-size:16px;color:#2c2621;">📍 Surat (Katargam & Varachha) — Community Halls & Civic Auditoriums (2021–2024)</strong>
+            <span style="background:#f6ffed;color:#237804;font-size:12px;font-weight:600;padding:2px 10px;border-radius:999px;">2,200+ Family Members</span>
+          </div>
+          <p style="font-size:14px;color:#594f44;margin:6px 0 0;"><strong>Topic:</strong> Resolving Silent Conflict in Joint Families & The 21-Day Emotional Repair. Intergenerational reconciliation workshop.</p>
+        </div>
+
+        <div style="border-bottom:1px solid #f0ebe4;padding-bottom:16px;">
+          <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;">
+            <strong style="font-size:16px;color:#2c2621;">📍 Vadodara — Sir Sayajirao Civic Auditorium (2020–2024)</strong>
+            <span style="background:#f6ffed;color:#237804;font-size:12px;font-weight:600;padding:2px 10px;border-radius:999px;">1,500+ Parents</span>
+          </div>
+          <p style="font-size:14px;color:#594f44;margin:6px 0 0;"><strong>Topic:</strong> The Listen First, Guide Second Parenting Protocol. Handling adolescent smartphone friction and emotional outbursts.</p>
+        </div>
+
+        <div style="border-bottom:1px solid #f0ebe4;padding-bottom:16px;">
+          <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;">
+            <strong style="font-size:16px;color:#2c2621;">📍 Bhavnagar — Yashwantrai Natyagruh (2019–2023)</strong>
+            <span style="background:#fff7e6;color:#d46b08;font-size:12px;font-weight:600;padding:2px 10px;border-radius:999px;">2,000+ Young Adults & Families</span>
+          </div>
+          <p style="font-size:14px;color:#594f44;margin:6px 0 0;"><strong>Topic:</strong> Overcoming Overthinking: "Man Haryu To Badhu Haryu" Masterclass. Mental resilience tools and daily focus blocks.</p>
+        </div>
+
+        <div style="border-bottom:1px solid #f0ebe4;padding-bottom:16px;">
+          <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;">
+            <strong style="font-size:16px;color:#2c2621;">📍 Navsari & Valsad — Tata Hall & School Assemblies (2018–2022)</strong>
+            <span style="background:#e6f7ff;color:#0050b3;font-size:12px;font-weight:600;padding:2px 10px;border-radius:999px;">1,600+ Students</span>
+          </div>
+          <p style="font-size:14px;color:#594f44;margin:6px 0 0;"><strong>Topic:</strong> Daily Study Habits of High-Performing Students (25-Min Focus Sprints). Active recall routines and exam schedule planning.</p>
+        </div>
+
+        <div>
+          <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;">
+            <strong style="font-size:16px;color:#2c2621;">📍 Mumbai — Ghatkopar & Borivali Gujarati Community Auditoriums (2015–2019)</strong>
+            <span style="background:#f6ffed;color:#237804;font-size:12px;font-weight:600;padding:2px 10px;border-radius:999px;">2,400+ Families</span>
+          </div>
+          <p style="font-size:14px;color:#594f44;margin:6px 0 0;"><strong>Topic:</strong> Family Harmony in Modern Urban Homes: "Jivan Jitvu Che To Parivar Thi Sharu Karo". Preserving marital love and cultural roots.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Official Published Books Credentials -->
+    <div style="background:#fff;border:1px solid #e8e2d9;border-radius:20px;padding:32px;margin-bottom:40px;">
+      <h2 style="font-family:'Outfit',sans-serif;font-size:24px;margin-top:0;margin-bottom:8px;">Official Gujarati Guidance Books by Manish Vaghasiya</h2>
+      <p style="font-size:14px;color:#594f44;margin-bottom:24px;">Two comprehensive master volumes encapsulating over 20 years of field counseling across Gujarat.</p>
+
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px;">
+        <div style="background:#faf8f5;border:1px solid #eee8df;border-radius:16px;padding:24px;">
+          <h3 style="font-family:'Outfit',sans-serif;font-size:20px;margin:0 0 6px;color:#201c18;">જીવન જીતવું છે તો પરિવારથી શરૂઆત કરો</h3>
+          <p style="font-size:12px;font-weight:700;color:#c0471b;margin-bottom:10px;">276 Pages • Master Edition for Family Harmony</p>
+          <p style="font-size:14px;line-height:1.6;color:#594f44;margin-bottom:16px;">Resolving joint family friction, breaking icy silence at home, and implementing the 21-Day Family Emotional Repair protocol.</p>
+          <a href="/reader/jivan-jitvu-che" style="color:#c0471b;font-weight:700;text-decoration:none;font-size:14px;">Look Inside Preview →</a>
+        </div>
+
+        <div style="background:#faf8f5;border:1px solid #eee8df;border-radius:16px;padding:24px;">
+          <h3 style="font-family:'Outfit',sans-serif;font-size:20px;margin:0 0 6px;color:#201c18;">મન હાર્યું તો બધું હાર્યું</h3>
+          <p style="font-size:12px;font-weight:700;color:#1d39c4;margin-bottom:10px;">250+ Pages • Master Guide on Mental Resilience</p>
+          <p style="font-size:14px;line-height:1.6;color:#594f44;margin-bottom:16px;">Overcoming chronic overthinking, recovering self-belief after setbacks, and building unbreakable daily focus routines.</p>
+          <a href="/reader/man-haryu-to-badhu-haryu" style="color:#1d39c4;font-weight:700;text-decoration:none;font-size:14px;">Look Inside Preview →</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Booking CTA -->
+    <div style="background:#faf8f5;border:1px solid #eee8df;border-radius:20px;padding:32px;text-align:center;">
+      <h2 style="font-family:'Outfit',sans-serif;font-size:24px;margin-top:0;margin-bottom:8px;">Invite Manish Vaghasiya to Speak at Your Institution</h2>
+      <p style="font-size:15px;line-height:1.7;color:#594f44;max-width:700px;margin:0 auto 20px;">For school & college annual seminars, youth conventions, corporate keynotes, and community guidance assemblies.</p>
+      <a href="/contact" style="display:inline-block;background:#d4a017;color:#fff;font-weight:700;padding:12px 28px;border-radius:10px;text-decoration:none;">Submit Booking Inquiry →</a>
+    </div>
+  </section>
+`
+
+writeStaticRoute('speaking-history', buildPageHtml({
+  title: 'Verified Speaking History & Seminar Archive | Manish Vaghasiya',
+  description: 'Explore the chronological record of 4,500+ keynote seminars, youth workshops, and family conventions delivered by Manish Vaghasiya across Gujarat and India.',
+  canonicalUrl: 'https://www.manishvaghasiya.com/speaking-history',
+  mainContent: speakingHistoryContent,
+}))
+
+// 13. Pre-render 404 Page
+writeStatic404()
+
+// 14. Pre-render Static Redirects for All Legacy URLs
+const staticRedirects = [
+  {
+    source: 'blog/how-parents-can-better-understand-teenagers',
+    destination: 'https://www.manishvaghasiya.com/blog/what-15-years-of-parent-teen-counseling-taught-me',
+    title: 'What 15 Years of Parent-Teen Counseling Taught Me',
+  },
+  {
+    source: 'blog/how-students-can-build-confidence-after-failure',
+    destination: 'https://www.manishvaghasiya.com/blog/what-i-learned-from-talking-to-500-students-about-failure',
+    title: 'What I Learned From Talking to 500 Students About Failure',
+  },
+  {
+    source: 'ebooks',
+    destination: 'https://www.manishvaghasiya.com/resources',
+    title: 'Official E-Books and Resources',
+  },
+  {
+    source: 'programs',
+    destination: 'https://www.manishvaghasiya.com/resources',
+    title: 'Programs & Guidance Handbooks',
+  },
+  {
+    source: 'book-manish',
+    destination: 'https://www.manishvaghasiya.com/contact',
+    title: 'Contact & Event Booking',
+  },
+  {
+    source: 'book',
+    destination: 'https://www.manishvaghasiya.com/contact',
+    title: 'Contact & Event Booking',
+  },
+  {
+    source: 'evidence',
+    destination: 'https://www.manishvaghasiya.com/speaking-history',
+    title: 'Verified Speaking History & Seminar Archive',
+  },
+]
+
+staticRedirects.forEach(r => {
+  writeStaticRedirect(r.source, r.destination, r.title)
 })
 
 console.log('🎉 Static Pre-Rendering complete! All routes generated with 100% full semantic HTML content.')
