@@ -1,5 +1,5 @@
 import { EnvironmentOutlined, MailOutlined } from '@ant-design/icons'
-import { Button, Input, Typography } from 'antd'
+import { Alert, Button, Input, Typography } from 'antd'
 import { useState } from 'react'
 import { siteDictionary, translate } from '../../content/i18n'
 import { ContentCard } from '../../shared/components/site/ContentCard'
@@ -7,6 +7,7 @@ import { PageHero } from '../../shared/components/site/PageHero'
 import { PageSection } from '../../shared/components/site/PageSection'
 import { SeoHead } from '../../shared/components/site/SeoHead'
 import { useLanguage } from '../../shared/lib/language'
+import { API_URL } from '../../shared/lib/api'
 
 const { Paragraph, Title } = Typography
 const { TextArea } = Input
@@ -15,15 +16,39 @@ export function ContactPage() {
   const { language } = useLanguage()
   const [submitted, setSubmitted] = useState(false)
   const [loading, setLoading] = useState(false)
-  const [contactData, setContactData] = useState({ name: '', email: '', subject: '', message: '' })
+  const [errorMsg, setErrorMsg] = useState<string | null>(null)
+  const [contactData, setContactData] = useState({
+    name: '',
+    email: '',
+    phone: '',
+    subject: '',
+    message: '',
+  })
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
     setLoading(true)
-    setTimeout(() => {
-      setLoading(false)
+    setErrorMsg(null)
+
+    try {
+      const res = await fetch(`${API_URL}/api/contact`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(contactData),
+      })
+
+      const data = await res.json()
+
+      if (!res.ok || !data.success) {
+        throw new Error(data.error || 'Failed to submit contact message. Please try again.')
+      }
+
       setSubmitted(true)
-    }, 500)
+    } catch (err: any) {
+      setErrorMsg(err.message || 'Unable to submit your message at this time. Please email us directly at manishvaghasiya.tech@gmail.com.')
+    } finally {
+      setLoading(false)
+    }
   }
 
   return (
@@ -49,7 +74,7 @@ export function ContactPage() {
           />
           <ContentCard
             title="Official Office Base"
-            description="Surat, Gujarat 395006, India"
+            description="Surat, Gujarat, India"
             icon={<EnvironmentOutlined />}
             tone="warm"
           />
@@ -61,23 +86,45 @@ export function ContactPage() {
           />
         </div>
 
-
         <div className="max-w-3xl mx-auto rounded-2xl border border-[var(--line-soft)] bg-white p-8 shadow-editorial">
           <Title level={3} className="font-playfair !mb-2">Send Us a Message</Title>
           <Paragraph className="!mb-6 !text-sm !text-[var(--text-soft)]">
             Have a question regarding articles, educational resources, or speaking events? Fill out the form below.
           </Paragraph>
 
+          {errorMsg && (
+            <div className="mb-6">
+              <Alert
+                type="error"
+                showIcon
+                message="Submission Error"
+                description={errorMsg}
+                closable
+                onClose={() => setErrorMsg(null)}
+              />
+            </div>
+          )}
+
           {submitted ? (
             <div className="rounded-xl bg-green-50 p-6 text-center text-green-700">
               <Title level={4} className="!text-green-800 !mb-1">Message Sent!</Title>
-              <p className="text-sm">Thank you for reaching out. We will respond to your message promptly.</p>
+              <p className="text-sm">Thank you for reaching out. Your message has been received, and our team will get back to you promptly.</p>
+              <Button
+                type="default"
+                className="mt-4 !rounded-xl"
+                onClick={() => {
+                  setSubmitted(false)
+                  setContactData({ name: '', email: '', phone: '', subject: '', message: '' })
+                }}
+              >
+                Send Another Message
+              </Button>
             </div>
           ) : (
             <form onSubmit={handleSubmit} className="space-y-4">
               <div className="grid gap-4 sm:grid-cols-2">
                 <div>
-                  <label className="block text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)] mb-1">Your Name</label>
+                  <label className="block text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)] mb-1">Your Name *</label>
                   <Input
                     required
                     placeholder="Enter your name"
@@ -86,7 +133,7 @@ export function ContactPage() {
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)] mb-1">Email Address</label>
+                  <label className="block text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)] mb-1">Email Address *</label>
                   <Input
                     type="email"
                     required
@@ -96,21 +143,31 @@ export function ContactPage() {
                   />
                 </div>
               </div>
-              <div>
-                <label className="block text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)] mb-1">Subject</label>
-                <Input
-                  required
-                  placeholder="e.g. Question about Parenting Guide"
-                  value={contactData.subject}
-                  onChange={(e) => setContactData({ ...contactData, subject: e.target.value })}
-                />
+              <div className="grid gap-4 sm:grid-cols-2">
+                <div>
+                  <label className="block text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)] mb-1">Phone Number (Optional)</label>
+                  <Input
+                    placeholder="+91 98765 43210"
+                    value={contactData.phone}
+                    onChange={(e) => setContactData({ ...contactData, phone: e.target.value })}
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)] mb-1">Subject *</label>
+                  <Input
+                    required
+                    placeholder="e.g. Inquiry regarding Student Guidance"
+                    value={contactData.subject}
+                    onChange={(e) => setContactData({ ...contactData, subject: e.target.value })}
+                  />
+                </div>
               </div>
               <div>
-                <label className="block text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)] mb-1">Message</label>
+                <label className="block text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)] mb-1">Message *</label>
                 <TextArea
                   rows={4}
                   required
-                  placeholder="Write your message here..."
+                  placeholder="Write your message here (minimum 10 characters)..."
                   value={contactData.message}
                   onChange={(e) => setContactData({ ...contactData, message: e.target.value })}
                 />

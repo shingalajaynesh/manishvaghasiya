@@ -38,8 +38,18 @@
       "permanent": true
     },
     {
+      "source": "/blog/parent-teen-communication-rules",
+      "destination": "/blog/what-15-years-of-parent-teen-counseling-taught-me",
+      "permanent": true
+    },
+    {
       "source": "/blog/how-students-can-build-confidence-after-failure",
       "destination": "/blog/what-i-learned-from-talking-to-500-students-about-failure",
+      "permanent": true
+    },
+    {
+      "source": "/blog/self-discipline-habits-for-students",
+      "destination": "/blog/daily-habits-of-highly-focused-students",
       "permanent": true
     },
     {
@@ -81,6 +91,16 @@
     }
   ],
   "rewrites": [
-    { "source": "/(.*)", "destination": "/index.html" }
+    { "source": "/reader/:path*", "destination": "/index.html" },
+    { "source": "/dashboard", "destination": "/index.html" },
+    { "source": "/sign-in", "destination": "/index.html" },
+    { "source": "/sign-in/:path*", "destination": "/index.html" },
+    { "source": "/sign-up", "destination": "/index.html" },
+    { "source": "/sign-up/:path*", "destination": "/index.html" },
+    { "source": "/sso-callback", "destination": "/index.html" },
+    { "source": "/sso-callback/:path*", "destination": "/index.html" },
+    { "source": "/1908/admin", "destination": "/index.html" },
+    { "source": "/admin-portal-v1908", "destination": "/index.html" },
+    { "source": "/admin-1908", "destination": "/index.html" }
   ]
 }

@@ -64,7 +64,8 @@ export function ArticlePage() {
       sameAs: [
         'https://instagram.com/manishvaghasiya01',
         'https://facebook.com/manish.vaghasiya.984',
-        'https://www.youtube.com/channel/UC0VYCKxHEqllDtI3A_tqxCw',
+        'https://www.youtube.com/channel/UCeu67v8x5d5Em3P0Wy1xG5A',
+        'https://in.linkedin.com/in/manish-vaghasiya',
       ],
     },
     publisher: {
@@ -85,6 +86,7 @@ export function ArticlePage() {
         description={article.excerpt}
         canonicalUrl={canonicalUrl}
         jsonLd={articleJsonLd}
+        noIndex={article.noIndex}
       />
       <PageHero
         eyebrow={article.topic}
@@ -107,7 +109,7 @@ export function ArticlePage() {
               </div>
               <span className="flex items-center gap-1 text-xs text-emerald-800 bg-emerald-50 px-3 py-1 rounded-full border border-emerald-200 font-semibold">
                 <SafetyCertificateOutlined />
-                <span>Original Field Experience (4,500+ Seminars)</span>
+                <span>Original Field Experience (20+ Years Mentorship)</span>
               </span>
             </div>
 
@@ -372,6 +374,17 @@ export function ArticlePage() {
               </div>
             ) : null}
 
+            {/* Standardized Non-Clinical Educational Guidance Notice */}
+            <div className="mt-8 rounded-2xl border border-slate-200/90 bg-slate-50/80 p-5 text-xs leading-relaxed text-slate-600">
+              <div className="flex items-center gap-2 mb-2 font-bold text-slate-800">
+                <SafetyCertificateOutlined className="text-slate-600 text-sm" />
+                <span>Educational & Mentorship Guidance Notice</span>
+              </div>
+              <p className="m-0 text-slate-600">
+                This article reflects Manish Vaghasiya's educational mentorship and family guidance experience. It is provided for informational and self-development purposes only, and is not a substitute for clinical psychological diagnosis, psychiatric evaluation, or medical therapy. If you or a family member are facing severe psychological distress or mental health crises, please seek guidance from a licensed clinical healthcare practitioner.
+              </p>
+            </div>
+
             {/* Author E-E-A-T Bio Box */}
             <div className="mt-10 rounded-2xl border border-amber-200 bg-gradient-to-r from-amber-50/70 to-orange-50/50 p-6">
               <div className="flex flex-col sm:flex-row items-center gap-5">
@@ -396,7 +409,7 @@ export function ArticlePage() {
                     Transformational Speaker, Author & Life Guidance Consultant • Surat, Gujarat
                   </p>
                   <p className="text-xs text-[var(--text-soft)] leading-relaxed mb-3">
-                    Manish Vaghasiya has conducted over 4,500 keynote seminars and workshops empowering students, parents, and families across Gujarat. Author of official Gujarati master handbooks <em>'જીવન જીતવું છે તો પરિવારથી શરૂઆત કરો'</em> and <em>'મન હાર્યું તો બધું હાર્યું'</em>.
+                    Manish Vaghasiya has conducted keynote seminars and workshops empowering students, parents, and families across Gujarat for over two decades. Author of official Gujarati master handbooks <em>'જીવન જીતવું છે તો પરિવારથી શરૂઆત કરો'</em> and <em>'મન હાર્યું તો બધું હાર્યું'</em>.
                   </p>
                   <div className="flex flex-wrap gap-3">
                     <Link to={routePaths.about} className="text-xs font-bold text-amber-800 hover:underline">

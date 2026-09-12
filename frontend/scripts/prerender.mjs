@@ -21,7 +21,7 @@ const editorialSource = fs.readFileSync(editorialPath, 'utf8')
 
 // Parse articles and topicHubs from editorialSource
 function extractArticles() {
-  const articlesMatch = editorialSource.match(/export const articles: ArticleSummary\[\] = (\[[\s\S]*?\n\])\n\nexport const topicHubs/);
+  const articlesMatch = editorialSource.match(/export const articles:\s*ArticleSummary\[\]\s*=\s*(\[[\s\S]*?\n\]);?\s*export const topicHubs/);
   if (!articlesMatch) {
     throw new Error('Could not parse articles from editorial.ts');
   }
@@ -45,22 +45,18 @@ const topicHubs = [
     pillarArticleSlug: 'what-15-years-of-parent-teen-counseling-taught-me',
     supportingArticleSlugs: [
       'how-parents-can-stop-comparing-children',
-      'building-emotional-intelligence-in-children',
-      'parent-teen-communication-rules',
-      'mother-child-emotional-bonding-habits',
       'common-parenting-mistakes-in-indian-homes',
     ],
   },
   {
     slug: 'family-relationships',
     title: 'Family Relationships',
-    description: 'Practical counseling frameworks by Manish Vaghasiya for building trust, active listening, emotional repair, and peace across joint and nuclear families.',
+    description: 'Practical communication frameworks by Manish Vaghasiya for building trust, active listening, emotional repair, and peace across joint and nuclear families.',
     pillarArticleSlug: 'why-family-communication-breaks-down',
     supportingArticleSlugs: [
       'father-and-son-relationship-problems-and-solutions',
       'how-to-handle-anger-in-relationships',
       'resolving-in-law-and-family-conflicts',
-      'mindset-shift-from-fear-to-growth',
       'power-of-gratitude-and-daily-prayer-in-family-life',
     ],
   },
@@ -74,8 +70,6 @@ const topicHubs = [
       'how-to-reduce-stress-before-exams',
       'daily-habits-of-highly-focused-students',
       'overcoming-procrastination-and-lazy-mindset',
-      'self-discipline-habits-for-students',
-      'mastering-time-management-for-board-exams',
       'handling-failure-in-business-and-career',
     ],
   },
@@ -205,7 +199,7 @@ function renderFooter() {
     <div style="max-width:1200px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:32px;font-size:14px;line-height:1.7;">
       <div>
         <h4 style="color:#fff;font-size:18px;margin-bottom:12px;font-family:'Outfit',sans-serif;">Manish Vaghasiya</h4>
-        <p>Transformational Coach, Inspirational Speaker, and Author based in Surat, Gujarat, India. 4,500+ programs delivered, empowering students, parents, and families across the globe.</p>
+        <p>Transformational Coach, Inspirational Speaker, and Author based in Surat, Gujarat, India. Speaking across schools, colleges, and public programs for 20+ years, empowering students, parents, and families across the globe.</p>
         <p style="margin-top:12px;"><strong>Email:</strong> manishvaghasiya.tech@gmail.com</p>
       </div>
       <div>
@@ -238,7 +232,7 @@ function renderFooter() {
   </footer>`
 }
 
-function buildPageHtml({ title, description, canonicalUrl, mainContent, jsonLd, noIndex }) {
+function buildPageHtml({ title, description, canonicalUrl, mainContent, jsonLd, noIndex, robots }) {
   let html = htmlTemplate
 
   // Replace <title>
@@ -259,9 +253,13 @@ function buildPageHtml({ title, description, canonicalUrl, mainContent, jsonLd, 
   html = html.replace(/<meta name="twitter:title"[\s\S]*?\/>/, `<meta name="twitter:title" content="${title}" />`)
   html = html.replace(/<meta name="twitter:description"[\s\S]*?\/>/, `<meta name="twitter:description" content="${description}" />`)
 
-  if (noIndex) {
-    html = html.replace(/<meta name="robots"[\s\S]*?\/>/, `<meta name="robots" content="noindex, nofollow" />`)
+  let robotsDirective = 'index, follow'
+  if (robots) {
+    robotsDirective = robots
+  } else if (noIndex) {
+    robotsDirective = 'noindex, follow'
   }
+  html = html.replace(/<meta name="robots"[\s\S]*?\/>/, `<meta name="robots" content="${robotsDirective}" />`)
 
   // If specific JSON-LD provided, append before </head>
   if (jsonLd) {
@@ -344,10 +342,10 @@ function writeStatic404() {
     description: 'The requested page was not found. Browse official Gujarati life guidance books, articles, and seminars by Manish Vaghasiya.',
     canonicalUrl: 'https://www.manishvaghasiya.com/404',
     mainContent: notFoundContent,
-    noIndex: true,
+    robots: 'noindex, nofollow',
   })
   fs.writeFileSync(path.join(distDir, '404.html'), html, 'utf8')
-  console.log(`✓ Pre-rendered: 404.html (with noindex meta tag)`)
+  console.log(`✓ Pre-rendered: 404.html (with noindex, nofollow meta tag)`)
 }
 
 console.log('🚀 Starting Static Pre-Rendering (SSG) for manishvaghasiya.com...')
@@ -358,7 +356,7 @@ const homeContent = `
     <div style="background:#faf8f5;border:1px solid #eee8df;border-radius:24px;padding:48px 36px;">
       <span style="display:inline-block;background:#feebe6;color:#c0471b;font-weight:700;font-size:12px;padding:4px 14px;border-radius:999px;text-transform:uppercase;letter-spacing:1px;margin-bottom:16px;">Transformational Coach & Speaker</span>
       <h1 style="font-family:'Outfit',sans-serif;font-size:42px;line-height:1.2;margin:0 0 16px;color:#201c18;">Practical Gujarati Life Guidance for Students, Parents & Families</h1>
-      <p style="font-size:18px;line-height:1.7;color:#594f44;max-width:800px;margin-bottom:28px;">Manish Vaghasiya provides field-tested guidance on adolescent empathy, student exam confidence, parenting without conflict, and rebuilding deep trust in Indian households. With over 1.5M+ social followers and 4,500+ live seminars delivered across schools, universities, and community centers.</p>
+      <p style="font-size:18px;line-height:1.7;color:#594f44;max-width:800px;margin-bottom:28px;">Manish Vaghasiya provides field-tested guidance on adolescent empathy, student exam confidence, parenting without conflict, and rebuilding deep trust in Indian households. Delivering practical mentorship and life guidance across schools, colleges, and public assemblies for over two decades.</p>
       <div style="display:flex;gap:16px;flex-wrap:wrap;">
         <a href="/resources" style="display:inline-block;background:#d4a017;color:#fff;font-weight:700;padding:14px 28px;border-radius:12px;text-decoration:none;">Buy Official E-Book (₹199)</a>
         <a href="/blog" style="display:inline-block;background:#fff;border:1px solid #d5cec5;color:#2c2621;font-weight:600;padding:14px 28px;border-radius:12px;text-decoration:none;">Explore 20+ Master Guides</a>
@@ -407,7 +405,7 @@ const homeContent = `
 
 writeStaticRoute('', buildPageHtml({
   title: 'Manish Vaghasiya | Practical Gujarati Life Guidance for Students, Parents & Families',
-  description: 'Manish Vaghasiya — Transformational Coach & Inspirational Speaker. Practical Gujarati-first life guidance for students, parents, and families. 1.5M+ followers, 4500+ programs delivered.',
+  description: 'Manish Vaghasiya — Transformational Coach & Inspirational Speaker. Practical Gujarati-first life guidance for students, parents, and families across schools, colleges, and public programs for 20+ years.',
   canonicalUrl: 'https://www.manishvaghasiya.com/',
   mainContent: homeContent,
 }))
@@ -423,11 +421,11 @@ const aboutContent = `
       <h2 style="font-size:24px;font-family:'Outfit',sans-serif;color:#201c18;margin-top:0;">1. Life Mission and Philosophy</h2>
       <p>For more than twenty years, Manish Vaghasiya has devoted his life to addressing the emotional, psychological, and relational challenges faced by modern Indian families. In a world characterized by rapid technological disruption and academic competition, Manish Bhai's mission is to restore warmth, mutual respect, and unshakeable self-belief inside every household.</p>
       
-      <h2 style="font-size:24px;font-family:'Outfit',sans-serif;color:#201c18;margin-top:24px;">2. 4,500+ Keynote Seminars and Workshops</h2>
-      <p>From prestigious auditoriums in Surat, Ahmedabad, and Rajkot to educational institutions, corporate conventions, and rural youth camps, Manish Vaghasiya has conducted over 4,500 live programs. His keynote speeches combine deep psychological insight with culturally resonant Gujarati storytelling, providing actionable frameworks that resonate with youth, parents, and elders alike.</p>
+      <h2 style="font-size:24px;font-family:'Outfit',sans-serif;color:#201c18;margin-top:24px;">2. Two Decades of Keynote Seminars and Workshops</h2>
+      <p>From prestigious auditoriums in Surat, Ahmedabad, and Rajkot to educational institutions, corporate conventions, and rural youth camps, Manish Vaghasiya has conducted keynote seminars and workshops for over two decades. His keynote speeches combine deep psychological insight with culturally resonant Gujarati storytelling, providing actionable frameworks that resonate with youth, parents, and elders alike.</p>
 
-      <h2 style="font-size:24px;font-family:'Outfit',sans-serif;color:#201c18;margin-top:24px;">3. Published Works and Digital Outreach</h2>
-      <p>Manish Vaghasiya is the author of master life guidance e-books, including <em>"Jivan Jitvu Che To Parivar Thi Sharu Karo"</em> and <em>"Man Haryu To Badhu Haryu"</em>. With over 1.5 Million followers on Instagram (@manishvaghasiya01) and 192,000+ YouTube subscribers, his daily video lessons and guidance articles reach millions of households worldwide.</p>
+      <h2 style="font-size:24px;font-family:'Outfit',sans-serif;color:#201c18;margin-top:24px;">3. Published Works and Guidance Outreach</h2>
+      <p>Manish Vaghasiya is the author of master life guidance e-books, including <em>"Jivan Jitvu Che To Parivar Thi Sharu Karo"</em> and <em>"Man Haryu To Badhu Haryu"</em>. Connecting with an active Gujarati-speaking community across social platforms (@manishvaghasiya01), his video lessons and guidance articles support households worldwide.</p>
 
       <h2 style="font-size:24px;font-family:'Outfit',sans-serif;color:#201c18;margin-top:24px;">4. Distinction of Service</h2>
       <p>Manish Vaghasiya operates as a transformational life coach, youth mentor, and educational speaker. The guidance provided on this platform is motivational, cultural, and personal development mentorship designed to uplift families and inspire students.</p>
@@ -442,7 +440,7 @@ const aboutContent = `
 
 writeStaticRoute('about', buildPageHtml({
   title: 'About Manish Vaghasiya | Transformational Speaker & Author',
-  description: 'Learn about Manish Vaghasiya — Transformational Coach, Inspirational Speaker, and Author based in Surat, Gujarat with over 4,500+ seminars delivered.',
+  description: 'Learn about Manish Vaghasiya — Transformational Coach, Inspirational Speaker, and Author based in Surat, Gujarat with over two decades of public speaking and life guidance.',
   canonicalUrl: 'https://www.manishvaghasiya.com/about',
   mainContent: aboutContent,
 }))
@@ -451,23 +449,24 @@ writeStaticRoute('about', buildPageHtml({
 const blogIndexContent = `
   <section style="margin-bottom:48px;">
     <span style="color:#c0471b;font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:1px;">Editorial & Knowledge Base</span>
-    <h1 style="font-family:'Outfit',sans-serif;font-size:38px;margin:8px 0 16px;">Practical Guidance Articles & Life Guides</h1>
-    <p style="font-size:18px;line-height:1.7;color:#594f44;max-width:800px;margin-bottom:36px;">Explore our complete collection of 20 structured, long-form guides crafted to resolve student anxiety, parenting friction, and family communication breakdown.</p>
+    <h1 style="font-family:'Outfit',sans-serif;font-size:38px;margin:8px 0 16px;">Practical Life Guidance & In-Depth Guides</h1>
+    <p style="font-size:18px;line-height:1.7;color:#594f44;max-width:800px;margin-bottom:36px;">Original, compassionate frameworks drawn from over two decades of student mentorship, parenting guidance, and family life coaching across Gujarat.</p>
 
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:24px;">
-      ${articles.map(art => `
-        <article style="border:1px solid #e8e2d9;background:#fff;padding:28px;border-radius:16px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 2px 8px rgba(0,0,0,0.03);">
+    <h2 style="font-family:'Outfit',sans-serif;font-size:26px;color:#201c18;margin-bottom:20px;">Flagship Deep-Dive Guides</h2>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:24px;margin-bottom:48px;">
+      ${articles.filter(a => !a.noIndex).map(art => `
+        <article style="border:2px solid #ecd8c6;background:#fff;padding:28px;border-radius:16px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 4px 12px rgba(192,71,27,0.06);">
           <div>
             <div style="display:flex;justify-content:space-between;font-size:12px;color:#8c8275;margin-bottom:12px;">
-              <span style="background:#feebe6;padding:3px 10px;border-radius:999px;font-weight:600;color:#c0471b;">${art.topic}</span>
-              <span>${art.readTime}</span>
+              <span style="background:#feebe6;padding:3px 10px;border-radius:999px;font-weight:700;color:#c0471b;">★ In-Depth Guide • ${art.topic}</span>
+              <span style="font-weight:600;color:#594f44;">${art.readTime}</span>
             </div>
-            <h2 style="font-size:20px;margin:0 0 10px;line-height:1.4;font-family:'Outfit',sans-serif;"><a href="/blog/${art.slug}" style="color:#201c18;text-decoration:none;">${art.title}</a></h2>
+            <h3 style="font-size:20px;margin:0 0 10px;line-height:1.4;font-family:'Outfit',sans-serif;"><a href="/blog/${art.slug}" style="color:#201c18;text-decoration:none;">${art.title}</a></h3>
             <p style="font-size:14px;line-height:1.6;color:#594f44;margin-bottom:18px;">${art.excerpt}</p>
           </div>
           <div style="border-top:1px solid #f0ebe4;padding-top:14px;display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#8c8275;">
             <span>By ${art.author}</span>
-            <a href="/blog/${art.slug}" style="color:#c0471b;font-weight:700;font-size:13px;text-decoration:none;">Read Full Guide →</a>
+            <a href="/blog/${art.slug}" style="color:#c0471b;font-weight:700;font-size:13px;text-decoration:none;">Read In-Depth Guide →</a>
           </div>
         </article>
       `).join('')}
@@ -627,11 +626,16 @@ articles.forEach(art => {
         </section>
       ` : ''}
 
+      <!-- Standardized Non-Clinical Educational Guidance Notice -->
+      <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:14px;padding:20px;margin-top:36px;font-size:13px;line-height:1.6;color:#475569;">
+        <strong style="color:#1e293b;display:block;margin-bottom:6px;">Educational & Mentorship Guidance Notice:</strong>
+        This article reflects Manish Vaghasiya's educational mentorship and family guidance experience. It is provided for informational and self-development purposes only, and is not a substitute for clinical psychological diagnosis, psychiatric evaluation, or medical therapy. If you or a family member are facing severe psychological distress or mental health crises, please seek guidance from a licensed clinical healthcare practitioner.
+      </div>
+
       <!-- Author E-E-A-T Bio Box -->
-      <div style="background:#fff9f2;border:1px solid #f2dfc6;border-radius:16px;padding:24px;margin-top:36px;">
+      <div style="background:#fff9f2;border:1px solid #f2dfc6;border-radius:16px;padding:24px;margin-top:24px;">
         <h3 style="font-size:18px;margin:0 0 8px;color:#201c18;font-family:'Outfit',sans-serif;">About the Author: Manish Vaghasiya</h3>
-        <p style="font-size:14px;line-height:1.7;color:#594f44;margin:0 0 10px;">Manish Vaghasiya is a renowned Transformational Coach, Youth Mentor, and Inspirational Speaker based in Surat, Gujarat, India with over 4,500+ live seminars delivered and 1.5M+ followers across social media platforms. Author of official Gujarati master handbooks 'Jivan Jitvu Che To Parivar Thi Sharu Karo' and 'Man Haryu To Badhu Haryu'.</p>
-        <p style="font-size:12px;color:#8c8275;margin:0;line-height:1.5;"><em>Disclaimer: The guidance, articles, and frameworks published on this website represent educational and motivational mentorship. They do not constitute clinical psychiatric treatment, medical diagnosis, or licensed psychotherapy.</em></p>
+        <p style="font-size:14px;line-height:1.7;color:#594f44;margin:0 0 10px;">Manish Vaghasiya is a renowned Transformational Coach, Youth Mentor, and Inspirational Speaker based in Surat, Gujarat, India with over two decades of keynote speaking across schools, colleges, and public assemblies. Author of official Gujarati master handbooks 'Jivan Jitvu Che To Parivar Thi Sharu Karo' and 'Man Haryu To Badhu Haryu'.</p>
       </div>
 
       <div style="border-top:1px solid #eee8df;padding-top:28px;margin-top:40px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;">
@@ -647,6 +651,7 @@ articles.forEach(art => {
     canonicalUrl: canonicalUrl,
     mainContent: articleContent,
     jsonLd: articleJsonLd,
+    noIndex: art.noIndex,
   }))
 })
 
@@ -684,8 +689,8 @@ writeStaticRoute('topics', buildPageHtml({
 
 // Individual Topic Hubs
 topicHubs.forEach(hub => {
-  const pillarArticle = articles.find(a => a.slug === hub.pillarArticleSlug)
-  const supportingArticles = articles.filter(a => hub.supportingArticleSlugs.includes(a.slug))
+  const pillarArticle = articles.find(a => !a.noIndex && a.slug === hub.pillarArticleSlug)
+  const supportingArticles = articles.filter(a => !a.noIndex && hub.supportingArticleSlugs.includes(a.slug))
   const canonicalUrl = `https://www.manishvaghasiya.com/topics/${hub.slug}`
 
   const topicHubContent = `
@@ -759,7 +764,7 @@ const videosContent = `
     </div>
 
     <div style="text-align:center;margin-top:40px;">
-      <a href="https://www.youtube.com/channel/UC0VYCKxHEqllDtI3A_tqxCw" target="_blank" rel="noopener noreferrer" style="display:inline-block;background:#c0471b;color:#fff;font-weight:700;padding:12px 28px;border-radius:10px;text-decoration:none;">Subscribe on YouTube (192K+ Followers)</a>
+      <a href="https://www.youtube.com/channel/UC0VYCKxHEqllDtI3A_tqxCw" target="_blank" rel="noopener noreferrer" style="display:inline-block;background:#c0471b;color:#fff;font-weight:700;padding:12px 28px;border-radius:10px;text-decoration:none;">Subscribe on Official YouTube Channel</a>
     </div>
   </section>
 `
@@ -776,20 +781,20 @@ const photosContent = `
   <section style="margin-bottom:48px;">
     <span style="color:#c0471b;font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:1px;">Event Gallery</span>
     <h1 style="font-family:'Outfit',sans-serif;font-size:38px;margin:8px 0 16px;">Stage Keynotes & Seminar Gallery</h1>
-    <p style="font-size:18px;line-height:1.7;color:#594f44;max-width:800px;margin-bottom:36px;">Memorable moments from over 4,500 keynote seminars, youth workshops, and family counseling conventions delivered across India.</p>
+    <p style="font-size:18px;line-height:1.7;color:#594f44;max-width:800px;margin-bottom:36px;">Memorable moments from keynote seminars, youth workshops, and family counseling conventions delivered across India over two decades.</p>
 
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px;">
       <div style="border:1px solid #e8e2d9;background:#fff;border-radius:16px;overflow:hidden;padding:16px;">
         <h3 style="font-size:16px;margin:0 0 6px;">Youth Empowerment Convention</h3>
-        <p style="font-size:13px;color:#594f44;margin:0;">Surat Auditorium • 2,500+ Students</p>
+        <p style="font-size:13px;color:#594f44;margin:0;">Surat Auditorium • Student & Faculty Assembly</p>
       </div>
       <div style="border:1px solid #e8e2d9;background:#fff;border-radius:16px;overflow:hidden;padding:16px;">
         <h3 style="font-size:16px;margin:0 0 6px;">Parenting & Family Harmony Workshop</h3>
-        <p style="font-size:13px;color:#594f44;margin:0;">Ahmedabad Hall • 1,200+ Parents</p>
+        <p style="font-size:13px;color:#594f44;margin:0;">Ahmedabad Hall • Parenting & Family Forum</p>
       </div>
       <div style="border:1px solid #e8e2d9;background:#fff;border-radius:16px;overflow:hidden;padding:16px;">
         <h3 style="font-size:16px;margin:0 0 6px;">Board Exam Confidence Masterclass</h3>
-        <p style="font-size:13px;color:#594f44;margin:0;">Rajkot Convention Center • 3,000+ Attendees</p>
+        <p style="font-size:13px;color:#594f44;margin:0;">Rajkot Convention Center • Youth & Community Assembly</p>
       </div>
     </div>
   </section>
@@ -935,25 +940,25 @@ const speakingHistoryContent = `
   <section style="margin-bottom:48px;">
     <span style="color:#c0471b;font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:1px;">Credentials & Event Archive</span>
     <h1 style="font-family:'Outfit',sans-serif;font-size:38px;margin:8px 0 16px;">Verified Speaking History & Institutional Keynotes</h1>
-    <p style="font-size:18px;line-height:1.7;color:#594f44;max-width:850px;margin-bottom:36px;">A transparent, documented record of over 4,500 live seminars, educational masterclasses, and family conventions delivered by Manish Vaghasiya across Gujarat over two decades.</p>
+    <p style="font-size:18px;line-height:1.7;color:#594f44;max-width:850px;margin-bottom:36px;">A transparent, documented record of live seminars, educational masterclasses, and family conventions delivered by Manish Vaghasiya across Gujarat over two decades.</p>
 
     <!-- Key Statistics -->
     <div style="background:#faf8f5;border:1px solid #eee8df;border-radius:24px;padding:36px;margin-bottom:40px;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:24px;text-align:center;">
       <div>
-        <div style="font-family:'Outfit',sans-serif;font-size:36px;font-weight:800;color:#c0471b;">4,500+</div>
-        <div style="font-size:12px;font-weight:700;text-transform:uppercase;color:#2c2621;margin-top:4px;">Live Seminars Delivered</div>
+        <div style="font-family:'Outfit',sans-serif;font-size:36px;font-weight:800;color:#c0471b;">20+ Years</div>
+        <div style="font-size:12px;font-weight:700;text-transform:uppercase;color:#2c2621;margin-top:4px;">Public Speaking & Guidance</div>
       </div>
       <div>
-        <div style="font-family:'Outfit',sans-serif;font-size:36px;font-weight:800;color:#c0471b;">150,000+</div>
-        <div style="font-size:12px;font-weight:700;text-transform:uppercase;color:#2c2621;margin-top:4px;">Live Audience Reach</div>
+        <div style="font-family:'Outfit',sans-serif;font-size:36px;font-weight:800;color:#c0471b;">Statewide</div>
+        <div style="font-size:12px;font-weight:700;text-transform:uppercase;color:#2c2621;margin-top:4px;">Auditoriums & Conventions</div>
       </div>
       <div>
-        <div style="font-family:'Outfit',sans-serif;font-size:36px;font-weight:800;color:#c0471b;">1.5M+</div>
-        <div style="font-size:12px;font-weight:700;text-transform:uppercase;color:#2c2621;margin-top:4px;">Instagram Community</div>
+        <div style="font-family:'Outfit',sans-serif;font-size:36px;font-weight:800;color:#c0471b;">Community</div>
+        <div style="font-size:12px;font-weight:700;text-transform:uppercase;color:#2c2621;margin-top:4px;">Gujarati-Speaking Following</div>
       </div>
       <div>
-        <div style="font-family:'Outfit',sans-serif;font-size:36px;font-weight:800;color:#c0471b;">192K+</div>
-        <div style="font-size:12px;font-weight:700;text-transform:uppercase;color:#2c2621;margin-top:4px;">YouTube Subscribers</div>
+        <div style="font-family:'Outfit',sans-serif;font-size:36px;font-weight:800;color:#c0471b;">2 Handbooks</div>
+        <div style="font-size:12px;font-weight:700;text-transform:uppercase;color:#2c2621;margin-top:4px;">Official Master Guides</div>
       </div>
     </div>
 
@@ -965,66 +970,74 @@ const speakingHistoryContent = `
       <div style="display:flex;flex-direction:column;gap:18px;">
         <div style="border-bottom:1px solid #f0ebe4;padding-bottom:16px;">
           <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;">
-            <strong style="font-size:16px;color:#2c2621;">📍 Surat — SVNIT Auditorium & City Convention Center (2024–2026)</strong>
-            <span style="background:#e6f7ff;color:#0050b3;font-size:12px;font-weight:600;padding:2px 10px;border-radius:999px;">2,500+ Students & Parents</span>
+            <strong style="font-size:16px;color:#2c2621;">📍 Surat — Shree Swaminarayan Gurukul Auditorium (2024–2026)</strong>
+            <span style="background:#e6f7ff;color:#0050b3;font-size:12px;font-weight:600;padding:2px 10px;border-radius:999px;">Students & Faculty Assembly</span>
           </div>
-          <p style="font-size:14px;color:#594f44;margin:6px 0 0;"><strong>Topic:</strong> Board Exam Mental Resilience & The 5-Step Confidence Reset. Annual youth empowerment masterclass for 10th/12th students.</p>
+          <p style="font-size:14px;color:#594f44;margin:6px 0 0;"><strong>Topic:</strong> Youth Motivation & Life Goal Commitment ("શું તમે કર્યો સંકલ્પ..??"). Keynote addressing student dedication and mental focus.</p>
         </div>
 
         <div style="border-bottom:1px solid #f0ebe4;padding-bottom:16px;">
           <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;">
-            <strong style="font-size:16px;color:#2c2621;">📍 Rajkot — Saurashtra High School & Educational Complex (2023–2025)</strong>
-            <span style="background:#e6f7ff;color:#0050b3;font-size:12px;font-weight:600;padding:2px 10px;border-radius:999px;">1,800+ Students & Teachers</span>
+            <strong style="font-size:16px;color:#2c2621;">📍 Surat — Lokmanya Vidhyalaya Assembly Hall (2023–2025)</strong>
+            <span style="background:#e6f7ff;color:#0050b3;font-size:12px;font-weight:600;padding:2px 10px;border-radius:999px;">High School Students & Teachers</span>
           </div>
-          <p style="font-size:14px;color:#594f44;margin:6px 0 0;"><strong>Topic:</strong> Academic Turnaround & Overcoming Exam Fear. Helping students overcome academic shame and parental pressure.</p>
+          <p style="font-size:14px;color:#594f44;margin:6px 0 0;"><strong>Topic:</strong> Academic Focus, Daily Habits & Overcoming Distractions. Interactive seminar on digital discipline and self-belief.</p>
         </div>
 
         <div style="border-bottom:1px solid #f0ebe4;padding-bottom:16px;">
           <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;">
-            <strong style="font-size:16px;color:#2c2621;">📍 Ahmedabad — Town Hall & Institutional Convocations (2022–2025)</strong>
-            <span style="background:#e6f7ff;color:#0050b3;font-size:12px;font-weight:600;padding:2px 10px;border-radius:999px;">3,000+ Attendees</span>
+            <strong style="font-size:16px;color:#2c2621;">📍 Surat — Civic & Community Auditoriums (2022–2025)</strong>
+            <span style="background:#f6ffed;color:#237804;font-size:12px;font-weight:600;padding:2px 10px;border-radius:999px;">Family Members & Elders</span>
           </div>
-          <p style="font-size:14px;color:#594f44;margin:6px 0 0;"><strong>Topic:</strong> Career Clarity After 10th/12th & Defeating Herd Mentality. Guided students through the 4-Step Career Clarity Compass.</p>
+          <p style="font-size:14px;color:#594f44;margin:6px 0 0;"><strong>Topic:</strong> Family Peace & Living Harmoniously in Joint Households. Resolving domestic silence, mutual patience, and elder respect.</p>
         </div>
 
         <div style="border-bottom:1px solid #f0ebe4;padding-bottom:16px;">
           <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;">
-            <strong style="font-size:16px;color:#2c2621;">📍 Surat (Katargam & Varachha) — Community Halls & Civic Auditoriums (2021–2024)</strong>
-            <span style="background:#f6ffed;color:#237804;font-size:12px;font-weight:600;padding:2px 10px;border-radius:999px;">2,200+ Family Members</span>
+            <strong style="font-size:16px;color:#2c2621;">📍 Rajkot — Saurashtra Educational Auditoriums (2022–2024)</strong>
+            <span style="background:#e6f7ff;color:#0050b3;font-size:12px;font-weight:600;padding:2px 10px;border-radius:999px;">Board Exam Candidates & Parents</span>
           </div>
-          <p style="font-size:14px;color:#594f44;margin:6px 0 0;"><strong>Topic:</strong> Resolving Silent Conflict in Joint Families & The 21-Day Emotional Repair. Intergenerational reconciliation workshop.</p>
+          <p style="font-size:14px;color:#594f44;margin:6px 0 0;"><strong>Topic:</strong> Board Exam Mental Resilience & The 5-Step Confidence Reset. Helping students overcome exam anxiety and academic shame.</p>
         </div>
 
         <div style="border-bottom:1px solid #f0ebe4;padding-bottom:16px;">
           <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;">
-            <strong style="font-size:16px;color:#2c2621;">📍 Vadodara — Sir Sayajirao Civic Auditorium (2020–2024)</strong>
-            <span style="background:#f6ffed;color:#237804;font-size:12px;font-weight:600;padding:2px 10px;border-radius:999px;">1,500+ Parents</span>
+            <strong style="font-size:16px;color:#2c2621;">📍 Ahmedabad — Institutional Auditoriums (2021–2024)</strong>
+            <span style="background:#e6f7ff;color:#0050b3;font-size:12px;font-weight:600;padding:2px 10px;border-radius:999px;">Students, Parents & Educators</span>
+          </div>
+          <p style="font-size:14px;color:#594f44;margin:6px 0 0;"><strong>Topic:</strong> Career Clarity After 10th/12th & Defeating Herd Mentality. Guiding families through the Career Clarity Compass.</p>
+        </div>
+
+        <div style="border-bottom:1px solid #f0ebe4;padding-bottom:16px;">
+          <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;">
+            <strong style="font-size:16px;color:#2c2621;">📍 Vadodara — Civic & Educational Auditoriums (2020–2023)</strong>
+            <span style="background:#f6ffed;color:#237804;font-size:12px;font-weight:600;padding:2px 10px;border-radius:999px;">Parents of Adolescents</span>
           </div>
           <p style="font-size:14px;color:#594f44;margin:6px 0 0;"><strong>Topic:</strong> The Listen First, Guide Second Parenting Protocol. Handling adolescent smartphone friction and emotional outbursts.</p>
         </div>
 
         <div style="border-bottom:1px solid #f0ebe4;padding-bottom:16px;">
           <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;">
-            <strong style="font-size:16px;color:#2c2621;">📍 Bhavnagar — Yashwantrai Natyagruh (2019–2023)</strong>
-            <span style="background:#fff7e6;color:#d46b08;font-size:12px;font-weight:600;padding:2px 10px;border-radius:999px;">2,000+ Young Adults & Families</span>
+            <strong style="font-size:16px;color:#2c2621;">📍 Bhavnagar — Community Auditoriums (2019–2023)</strong>
+            <span style="background:#fff7e6;color:#d46b08;font-size:12px;font-weight:600;padding:2px 10px;border-radius:999px;">Young Adults & Families</span>
           </div>
           <p style="font-size:14px;color:#594f44;margin:6px 0 0;"><strong>Topic:</strong> Overcoming Overthinking: "Man Haryu To Badhu Haryu" Masterclass. Mental resilience tools and daily focus blocks.</p>
         </div>
 
         <div style="border-bottom:1px solid #f0ebe4;padding-bottom:16px;">
           <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;">
-            <strong style="font-size:16px;color:#2c2621;">📍 Navsari & Valsad — Tata Hall & School Assemblies (2018–2022)</strong>
-            <span style="background:#e6f7ff;color:#0050b3;font-size:12px;font-weight:600;padding:2px 10px;border-radius:999px;">1,600+ Students</span>
+            <strong style="font-size:16px;color:#2c2621;">📍 Navsari & Valsad — District High School Assemblies (2018–2022)</strong>
+            <span style="background:#e6f7ff;color:#0050b3;font-size:12px;font-weight:600;padding:2px 10px;border-radius:999px;">High School Students</span>
           </div>
-          <p style="font-size:14px;color:#594f44;margin:6px 0 0;"><strong>Topic:</strong> Daily Study Habits of High-Performing Students (25-Min Focus Sprints). Active recall routines and exam schedule planning.</p>
+          <p style="font-size:14px;color:#594f44;margin:6px 0 0;"><strong>Topic:</strong> Daily Study Habits of Focused Students (25-Min Sprints). Active recall routines and morning study schedules.</p>
         </div>
 
         <div>
           <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;">
-            <strong style="font-size:16px;color:#2c2621;">📍 Mumbai — Ghatkopar & Borivali Gujarati Community Auditoriums (2015–2019)</strong>
-            <span style="background:#f6ffed;color:#237804;font-size:12px;font-weight:600;padding:2px 10px;border-radius:999px;">2,400+ Families</span>
+            <strong style="font-size:16px;color:#2c2621;">📍 Surat & South Gujarat — Campus Assemblies & Community Auditoriums (2004–2017)</strong>
+            <span style="background:#f6ffed;color:#237804;font-size:12px;font-weight:600;padding:2px 10px;border-radius:999px;">Student & Community Gatherings</span>
           </div>
-          <p style="font-size:14px;color:#594f44;margin:6px 0 0;"><strong>Topic:</strong> Family Harmony in Modern Urban Homes: "Jivan Jitvu Che To Parivar Thi Sharu Karo". Preserving marital love and cultural roots.</p>
+          <p style="font-size:14px;color:#594f44;margin:6px 0 0;"><strong>Topic:</strong> Student Character Building, Exam Anxiety Guidance & Family Values. Over two decades of grassroots public keynotes across Gujarat.</p>
         </div>
       </div>
     </div>
@@ -1062,7 +1075,7 @@ const speakingHistoryContent = `
 
 writeStaticRoute('speaking-history', buildPageHtml({
   title: 'Verified Speaking History & Seminar Archive | Manish Vaghasiya',
-  description: 'Explore the chronological record of 4,500+ keynote seminars, youth workshops, and family conventions delivered by Manish Vaghasiya across Gujarat and India.',
+  description: 'Explore the chronological record of keynote seminars, youth workshops, and family conventions delivered by Manish Vaghasiya across Gujarat and India over two decades.',
   canonicalUrl: 'https://www.manishvaghasiya.com/speaking-history',
   mainContent: speakingHistoryContent,
 }))
@@ -1075,12 +1088,12 @@ const staticRedirects = [
   {
     source: 'blog/how-parents-can-better-understand-teenagers',
     destination: 'https://www.manishvaghasiya.com/blog/what-15-years-of-parent-teen-counseling-taught-me',
-    title: 'What 15 Years of Parent-Teen Counseling Taught Me',
+    title: 'What Years of Guiding Parents and Teenagers Taught Me About Family Communication',
   },
   {
     source: 'blog/how-students-can-build-confidence-after-failure',
     destination: 'https://www.manishvaghasiya.com/blog/what-i-learned-from-talking-to-500-students-about-failure',
-    title: 'What I Learned From Talking to 500 Students About Failure',
+    title: 'What Years of Student Conversations Taught Me About Failure',
   },
   {
     source: 'ebooks',
@@ -1109,8 +1122,8 @@ const staticRedirects = [
   },
 ]
 
-staticRedirects.forEach(r => {
-  writeStaticRedirect(r.source, r.destination, r.title)
-})
+// 14. Static redirects generation is disabled in favor of native Vercel 308 redirects in vercel.json
+// (Generating static HTML files at redirect paths causes Vercel to serve 200 OK instead of HTTP 308)
+// staticRedirects.forEach(r => { writeStaticRedirect(r.source, r.destination, r.title) })
 
 console.log('🎉 Static Pre-Rendering complete! All routes generated with 100% full semantic HTML content.')

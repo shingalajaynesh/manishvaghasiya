@@ -21,7 +21,7 @@ export function ResourceLandingPage() {
 
       <PageSection
         title="What you will learn in this guide"
-        description="Core practical techniques developed across 4,500+ student seminars."
+        description="Core practical techniques developed across two decades of student guidance seminars."
       >
         <div className="grid gap-5 md:grid-cols-3">
           {[

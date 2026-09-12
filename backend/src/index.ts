@@ -6,6 +6,7 @@ import dotenv from 'dotenv'
 import { subscribeRouter } from './routes/subscribe'
 import { paymentRouter } from './routes/payment'
 import { adminRouter } from './routes/admin'
+import { contactRouter } from './routes/contact'
 
 import { rateLimiter } from './middleware/rateLimiter'
 
@@ -23,16 +24,31 @@ try {
 const app = express()
 const PORT = process.env.PORT || 4000
 
+const allowedOrigins = [
+  'https://manishvaghasiya.com',
+  'https://www.manishvaghasiya.com',
+  'https://manishvaghasiya.in',
+  'https://www.manishvaghasiya.in',
+  'https://manishvaghasiya.onrender.com',
+  'http://localhost:5173',
+  'http://localhost:5174',
+  'http://localhost:3000',
+  'http://localhost:4173',
+  'http://127.0.0.1:5173',
+]
+
 app.use(cors({
-  origin: [
-    'https://manishvaghasiya.com',
-    'https://www.manishvaghasiya.com',
-    'https://manishvaghasiya.in',
-    'https://www.manishvaghasiya.in',
-    'https://manishvaghasiya.onrender.com',
-    'http://localhost:5173',  // dev
-  ],
-  methods: ['GET', 'POST'],
+  origin: (origin, callback) => {
+    // Allow requests with no origin (e.g. server-to-server or curl)
+    if (!origin || allowedOrigins.includes(origin)) {
+      callback(null, true)
+    } else {
+      callback(new Error(`Origin ${origin} not allowed by CORS`))
+    }
+  },
+  methods: ['GET', 'POST', 'OPTIONS'],
+  allowedHeaders: ['Content-Type', 'Authorization'],
+  credentials: true,
 }))
 
 app.use(express.json())
@@ -40,6 +56,7 @@ app.use('/api', rateLimiter)
 app.use('/api', subscribeRouter)
 app.use('/api', paymentRouter)
 app.use('/api', adminRouter)
+app.use('/api', contactRouter)
 
 
 

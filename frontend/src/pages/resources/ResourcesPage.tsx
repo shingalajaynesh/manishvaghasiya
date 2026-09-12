@@ -19,6 +19,7 @@ import { PageSection } from '../../shared/components/site/PageSection'
 import { SeoHead } from '../../shared/components/site/SeoHead'
 import { RazorpayCheckout } from '../../shared/components/payment/RazorpayCheckout'
 import { syncUserPurchasesFromBackend, isBookOwned as checkIsBookOwned } from '../../shared/lib/userPurchases'
+import { API_URL } from '../../shared/lib/api'
 
 const { Paragraph, Title } = Typography
 
@@ -50,7 +51,7 @@ const BOOKS: Record<string, EbookDetail> = {
     discountTag: '60% OFF',
     image: '/books/images/Jivan-Jitvu-Che-To-Parivar-Thi-Sharu-Karo_Gujarati.png',
     pdf: '/books/pdf/Jivan-Jitvu-Che-To-Parivar-Thi-Sharu-Karo_Gujarati_Master.pdf',
-    badge: 'PARIVAR & PARENTING BESTSELLER',
+    badge: 'OFFICIAL GUJARATI EDITION',
     highlights: [
       'પરિવારનું સાચું મૂલ્ય અને આપણી જવાબદારી',
       'મોબાઇલ વ્યસનમાંથી મુક્તિ અને કૌટુંબિક સંવાદ',
@@ -205,7 +206,7 @@ export function ResourcesPage() {
     setLookupLoading(true)
     try {
       const res = await fetch(
-        `https://manishvaghasiya.onrender.com/api/payment/my-purchased-books?email=${encodeURIComponent(
+        `${API_URL}/api/payment/my-purchased-books?email=${encodeURIComponent(
           lookupEmail.trim()
         )}`
       )
@@ -289,7 +290,7 @@ export function ResourcesPage() {
             <div>
               <div className="mb-4 flex items-center justify-between">
                 <Tag color="gold" className="!rounded-md !px-2.5 !py-0.5 !text-xs !font-bold">
-                  BOOK 1 • BESTSELLER
+                  BOOK 1 • OFFICIAL EDITION
                 </Tag>
                 {hasPurchasedBook1 && (
                   <Tag color="green" className="!rounded-md !px-2.5 !py-0.5 !text-xs !font-bold">

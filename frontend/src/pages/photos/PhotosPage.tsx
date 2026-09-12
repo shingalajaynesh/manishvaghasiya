@@ -67,7 +67,7 @@ export function PhotosPage() {
                   Live Keynote Gallery
                 </Tag>
                 <Title level={3} className="font-playfair !m-0 !text-2xl !leading-tight !text-[var(--text-strong)]">
-                  Capturing Over 4,500 Inspiring Live Programs
+                  Capturing Two Decades of Inspiring Live Programs
                 </Title>
                 <Paragraph className="!mb-0 !text-base !leading-8 !text-[var(--text-soft)]">
                   Explore authentic photographs from auditoriums, school assemblies, youth conventions, and family workshops conducted across Gujarat and India.

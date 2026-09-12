@@ -31,7 +31,7 @@ export const EBOOKS_DATA: Record<string, EbookFullData> = {
     author: 'મનીષ વાઘાણિયા (Manish Vaghasiya)',
     totalPages: 276,
     coverImage: '/books/images/Jivan-Jitvu-Che-To-Parivar-Thi-Sharu-Karo_Gujarati.png',
-    badge: 'PARIVAR & PARENTING BESTSELLER',
+    badge: 'OFFICIAL GUJARATI EDITION',
     description: 'વિદ્યાર્થી, માતા-પિતા અને દરેક પરિવાર માટે જીવન બદલતા ૧૨ પાઠ. A 276-page master handbook.',
     chapters: [
       {

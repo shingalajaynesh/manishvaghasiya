@@ -31,19 +31,20 @@ export function AboutPage() {
     '@type': 'Person',
     name: 'Manish Vaghasiya',
     jobTitle: 'Transformational Speaker, Author & Life Guidance Consultant',
-    description: 'Surat-based Gujarati author and transformational speaker with over 4,500 keynote sessions delivered across Gujarat and India, specializing in student confidence, parenting empathy, and family reconciliation.',
+    description: 'Surat-based Gujarati author and transformational speaker with over two decades of public seminars delivered across Gujarat and India, specializing in student confidence, parenting empathy, and family reconciliation.',
     url: 'https://www.manishvaghasiya.com/about',
     sameAs: [
       'https://instagram.com/manishvaghasiya01',
       'https://facebook.com/manish.vaghasiya.984',
-      'https://www.youtube.com/channel/UC0VYCKxHEqllDtI3A_tqxCw',
+      'https://www.youtube.com/channel/UCeu67v8x5d5Em3P0Wy1xG5A',
+      'https://in.linkedin.com/in/manish-vaghasiya',
     ],
     knowsAbout: [
       'Student Academic Confidence & Exam Stress Recovery',
       'Adolescent Psychology & Empathetic Parenting Protocols',
       'Family Conflict De-escalation & Emotional Repair',
-      'Public Keynote Speaking & Motivational Leadership',
-      'Gujarati Literature & Practical Self-Help Publishing',
+      'Career Clarity Decision Frameworks',
+      'Gujarati Family Value Systems & Cultural Harmony',
     ],
     address: {
       '@type': 'PostalAddress',
@@ -58,25 +59,25 @@ export function AboutPage() {
       city: 'Surat',
       venue: 'Sardar Vallabhbhai National Institute & City Auditoriums',
       focus: 'Youth Mental Resilience & Board Exam Stress Decompression',
-      attendees: '2,500+ Students & Parents per session',
+      attendees: 'Students & Parents Assembly',
     },
     {
       city: 'Rajkot',
       venue: 'Saurashtra High School & Community Convention Centers',
       focus: 'Parent-Teen Communication & Academic Recovery Protocols',
-      attendees: '1,800+ Attendees',
+      attendees: 'High School & Community Assembly',
     },
     {
       city: 'Ahmedabad',
       venue: 'Town Hall & Educational Institution Convocations',
       focus: 'Career Clarity After 10th & 12th / Overcoming Peer Pressure',
-      attendees: '3,000+ Students & Educators',
+      attendees: 'Students & Educators Assembly',
     },
     {
       city: 'Vadodara & Bhavnagar',
       venue: 'District Educational Complexes & Civic Halls',
       focus: 'Family Harmony in Joint Households & Anger Management',
-      attendees: '1,500+ Families',
+      attendees: 'Families & Community Members',
     },
   ]
 
@@ -84,7 +85,7 @@ export function AboutPage() {
     <>
       <SeoHead
         title="About Manish Vaghasiya | Transformational Speaker, Author & Coach"
-        description="Discover Manish Vaghasiya's 20+ year journey, 4,500+ live keynote seminars, official Gujarati master handbooks, and mission to empower youth and families."
+        description="Discover Manish Vaghasiya's 20+ year journey, documented keynote seminars, official Gujarati master handbooks, and mission to empower youth and families."
         canonicalUrl="https://www.manishvaghasiya.com/about"
         jsonLd={personJsonLd}
       />
@@ -119,7 +120,7 @@ export function AboutPage() {
                 A mission rooted in empathy, discipline, and emotional clarity
               </Title>
               <Paragraph className="!mb-0 !text-base !leading-8 !text-[var(--text-soft)]">
-                Based in Surat, Gujarat, Manish Vaghasiya has dedicated over two decades to youth counseling, family reconciliation, and motivational leadership. Through more than 4,500 live keynote talks across schools, universities, community conventions, and corporate institutions, his practical, culturally grounded insights have transformed hundreds of thousands of lives.
+                Based in Surat, Gujarat, Manish Vaghasiya has dedicated over two decades to youth guidance, family reconciliation, and motivational leadership. Through keynote talks across schools, universities, community conventions, and corporate institutions over 20+ years, his practical, culturally grounded insights have guided students and families across Gujarat.
               </Paragraph>
               <Paragraph className="!mb-0 !text-base !leading-8 !text-[var(--text-soft)]">
                 His mission addresses the critical emotional challenges of our time: helping students overcome academic failure and exam anxiety, guiding parents in establishing deep emotional bonds with teenagers, and providing families with actionable tools for conflict resolution.
@@ -136,24 +137,24 @@ export function AboutPage() {
           </div>
         </div>
 
-        {/* Impact Statistics */}
+        {/* Impact Highlights */}
         <div className="mb-12 rounded-3xl border border-amber-200 bg-gradient-to-r from-amber-50 via-orange-50/50 to-amber-50 p-8 shadow-editorial">
           <Row gutter={[24, 24]} className="text-center">
             <Col xs={12} md={6}>
-              <div className="font-playfair text-3xl sm:text-4xl font-extrabold text-[var(--accent-earth)]">4,500+</div>
-              <div className="mt-1 text-xs font-bold text-[var(--text-strong)] uppercase tracking-wider">Live Seminars Delivered</div>
-            </Col>
-            <Col xs={12} md={6}>
-              <div className="font-playfair text-3xl sm:text-4xl font-extrabold text-[var(--accent-earth)]">150,000+</div>
-              <div className="mt-1 text-xs font-bold text-[var(--text-strong)] uppercase tracking-wider">Students & Parents Reached</div>
-            </Col>
-            <Col xs={12} md={6}>
               <div className="font-playfair text-3xl sm:text-4xl font-extrabold text-[var(--accent-earth)]">20+ Years</div>
-              <div className="mt-1 text-xs font-bold text-[var(--text-strong)] uppercase tracking-wider">Field Counseling Experience</div>
+              <div className="mt-1 text-xs font-bold text-[var(--text-strong)] uppercase tracking-wider">Public Speaking & Guidance</div>
             </Col>
             <Col xs={12} md={6}>
-              <div className="font-playfair text-3xl sm:text-4xl font-extrabold text-[var(--accent-earth)]">2 Bestsellers</div>
-              <div className="mt-1 text-xs font-bold text-[var(--text-strong)] uppercase tracking-wider">Official Master E-Books</div>
+              <div className="font-playfair text-3xl sm:text-4xl font-extrabold text-[var(--accent-earth)]">Statewide</div>
+              <div className="mt-1 text-xs font-bold text-[var(--text-strong)] uppercase tracking-wider">Auditoriums & Conventions</div>
+            </Col>
+            <Col xs={12} md={6}>
+              <div className="font-playfair text-3xl sm:text-4xl font-extrabold text-[var(--accent-earth)]">Community</div>
+              <div className="mt-1 text-xs font-bold text-[var(--text-strong)] uppercase tracking-wider">Gujarati-Speaking Following</div>
+            </Col>
+            <Col xs={12} md={6}>
+              <div className="font-playfair text-3xl sm:text-4xl font-extrabold text-[var(--accent-earth)]">2 Handbooks</div>
+              <div className="mt-1 text-xs font-bold text-[var(--text-strong)] uppercase tracking-wider">Published Master Editions</div>
             </Col>
           </Row>
         </div>
@@ -228,7 +229,7 @@ export function AboutPage() {
               </span>
             </div>
             <Link to="/speaking-history" className="text-xs font-bold text-amber-800 hover:underline">
-              View Full 4,500+ Seminar Archive & Credentials →
+              View Full Documented Speaking History & Institutional Records →
             </Link>
           </div>
           <Title level={3} className="font-playfair !mb-3 !text-2xl !text-[var(--text-strong)]">
@@ -407,16 +408,16 @@ export function AboutPage() {
                 Building Unshakeable Student Confidence After Failure
               </h4>
               <Paragraph className="!mb-0 text-xs leading-relaxed text-[var(--text-soft)]">
-                Delivered before an audience of over 2,000 10th and 12th board examination students and parents in Gujarat, this session breaks down the exact psychological principles required to bounce back from academic setbacks.
+                Delivered for 10th and 12th board examination students and parents in Gujarat, this session breaks down the exact psychological principles required to bounce back from academic setbacks.
               </Paragraph>
               <Button
                 type="default"
                 icon={<YoutubeOutlined />}
-                href="https://www.youtube.com/channel/UC0VYCKxHEqllDtI3A_tqxCw"
+                href="https://www.youtube.com/channel/UCeu67v8x5d5Em3P0Wy1xG5A"
                 target="_blank"
                 className="!rounded-xl !mt-2"
               >
-                Subscribe on YouTube
+                Watch on YouTube
               </Button>
             </div>
           </div>
@@ -444,15 +445,15 @@ export function AboutPage() {
               <div className="font-playfair text-xl font-bold text-[var(--accent-earth)] mb-1">2011–2018</div>
               <div className="text-sm font-bold text-[var(--text-strong)] mb-2">Statewide Keynote Seminars</div>
               <p className="text-xs text-[var(--text-soft)] leading-relaxed">
-                Expanded across major Gujarat cities (Ahmedabad, Rajkot, Vadodara, Bhavnagar), addressing over 2,500 auditoriums and community conventions.
+                Expanded across major Gujarat cities (Ahmedabad, Rajkot, Vadodara, Bhavnagar), delivering motivational lectures in auditoriums, schools, and community conventions.
               </p>
             </div>
 
             <div className="rounded-2xl border border-[var(--line-soft)] bg-[var(--panel-soft)] p-5">
               <div className="font-playfair text-xl font-bold text-[var(--accent-earth)] mb-1">2019–2023</div>
-              <div className="text-sm font-bold text-[var(--text-strong)] mb-2">Bestselling Author & Video Reach</div>
+              <div className="text-sm font-bold text-[var(--text-strong)] mb-2">Master Handbooks & Digital Guidance</div>
               <p className="text-xs text-[var(--text-soft)] leading-relaxed">
-                Authored official master handbooks <em>\'જીવન જીતવું છે તો પરિવારથી શરૂઆત કરો\'</em> and <em>\'મન હાર્યું તો બધું હાર્યું\'</em>; crossed 1.5M digital community reach.
+                Authored official master handbooks <em>\'જીવન જીતવું છે તો પરિવારથી શરૂઆત કરો\'</em> and <em>\'મન હાર્યું તો બધું હાર્યું\'</em>; building an active Gujarati-speaking readership.
               </p>
             </div>
 

@@ -81,6 +81,16 @@
     }
   ],
   "rewrites": [
-    { "source": "/(.*)", "destination": "/index.html" }
+    { "source": "/reader/:path*", "destination": "/index.html" },
+    { "source": "/dashboard", "destination": "/index.html" },
+    { "source": "/sign-in", "destination": "/index.html" },
+    { "source": "/sign-in/:path*", "destination": "/index.html" },
+    { "source": "/sign-up", "destination": "/index.html" },
+    { "source": "/sign-up/:path*", "destination": "/index.html" },
+    { "source": "/sso-callback", "destination": "/index.html" },
+    { "source": "/sso-callback/:path*", "destination": "/index.html" },
+    { "source": "/1908/admin", "destination": "/index.html" },
+    { "source": "/admin-portal-v1908", "destination": "/index.html" },
+    { "source": "/admin-1908", "destination": "/index.html" }
   ]
 }

@@ -43,121 +43,121 @@ export const speakingEventsData: SpeakingEvent[] = [
     key: '1',
     year: '2024–2026',
     city: 'Surat',
-    venue: 'SVNIT Auditorium & City Convention Center',
-    hostInstitution: 'South Gujarat Educational & Youth Development Forum',
-    topic: 'Board Exam Mental Resilience & The 5-Step Confidence Reset',
+    venue: 'Shree Swaminarayan Gurukul Auditorium',
+    hostInstitution: 'Shree Swaminarayan Gurukul, Surat',
+    topic: 'Youth Motivation & Life Goal Commitment ("શું તમે કર્યો સંકલ્પ..??")',
     category: 'Students',
-    attendees: '2,500+ Students & Parents',
-    highlights: 'Annual youth empowerment masterclass addressing 10th & 12th board students before state examinations.',
-    mediaProof: 'Featured Keynote Recording on YouTube',
+    attendees: 'Students & Faculty Assembly',
+    highlights: 'Live institutional keynote on student focus, academic determination, and personal commitment.',
+    mediaProof: 'Live Keynote Recording on YouTube (Surat Gurukul)',
   },
   {
     key: '2',
     year: '2023–2025',
-    city: 'Rajkot',
-    venue: 'Saurashtra High School & Educational Complex Auditorium',
-    hostInstitution: 'Saurashtra Education Trust & Youth Council',
-    topic: 'Academic Turnaround & Overcoming Exam Fear',
+    city: 'Surat',
+    venue: 'Lokmanya Vidhyalaya Assembly Hall',
+    hostInstitution: 'Lokmanya Vidhyalaya',
+    topic: 'Academic Focus, Daily Habits & Overcoming Distractions',
     category: 'Students',
-    attendees: '1,800+ Students & Teachers',
-    highlights: 'One-on-one and mass diagnostic sessions helping students overcome academic shame and parental pressure.',
-    mediaProof: 'Live photo record in Photo Gallery',
+    attendees: 'High School Students & Teachers',
+    highlights: 'Interactive student keynote addressing mobile phone distraction, morning study habits, and self-belief.',
+    mediaProof: 'Documented Seminar Recording',
   },
   {
     key: '3',
     year: '2022–2025',
-    city: 'Ahmedabad',
-    venue: 'Town Hall & Institutional Convocations',
-    hostInstitution: 'Gujarat Youth Welfare & Career Guidance Consortium',
-    topic: 'Career Clarity After 10th/12th & Defeating Herd Mentality',
-    category: 'Keynote',
-    attendees: '3,000+ Attendees',
-    highlights: 'Guided students and parents through 4-Step Career Clarity Compass to align aptitude with real-world opportunities.',
-    mediaProof: 'Live Keynote Video Available',
+    city: 'Surat',
+    venue: 'Civic & Community Auditoriums',
+    hostInstitution: 'Regional Community & Family Forums',
+    topic: 'Family Peace & Living Harmoniously in Joint Households',
+    category: 'Family',
+    attendees: 'Family Members & Elders',
+    highlights: 'In-depth guidance session on mutual patience, intergenerational communication, and resolving domestic silence.',
+    mediaProof: 'Public Talk Video Archive',
   },
   {
     key: '4',
-    year: '2021–2024',
-    city: 'Surat (Varachha & Katargam)',
-    venue: 'Katargam Community Hall & Civic Auditoriums',
-    hostInstitution: 'Patidar Community & Family Counseling Foundation',
-    topic: 'Resolving Silent Conflict in Joint Families & The 21-Day Emotional Repair',
-    category: 'Family',
-    attendees: '2,200+ Family Members',
-    highlights: 'Interactive relationship workshop addressing intergenerational communication barriers between elders and modern youth.',
-    mediaProof: 'Photo proof documented in Gallery',
+    year: '2022–2024',
+    city: 'Rajkot',
+    venue: 'Saurashtra Educational Auditoriums',
+    hostInstitution: 'Regional High School & Youth Assemblies',
+    topic: 'Board Exam Mental Resilience & The 5-Step Confidence Reset',
+    category: 'Students',
+    attendees: 'Board Exam Candidates & Parents',
+    highlights: 'Helping 10th and 12th board students decompress exam fear, eliminate comparative shame, and organize revision blocks.',
+    mediaProof: 'Seminar Interaction Archive',
   },
   {
     key: '5',
-    year: '2020–2024',
-    city: 'Vadodara',
-    venue: 'Sir Sayajirao Civic Auditorium',
-    hostInstitution: 'Central Gujarat Parents & Teachers Association',
-    topic: 'The Listen First, Guide Second Parenting Protocol',
-    category: 'Parenting',
-    attendees: '1,500+ Parents',
-    highlights: 'Empathetic communication techniques for handling teenage smartphone friction, emotional outbursts, and peer issues.',
-    mediaProof: 'Keynote Summary & Video Archive',
+    year: '2021–2024',
+    city: 'Ahmedabad',
+    venue: 'Institutional Auditoriums & Youth Assemblies',
+    hostInstitution: 'Youth Guidance & Career Forums',
+    topic: 'Career Clarity After 10th/12th & Defeating Herd Mentality',
+    category: 'Keynote',
+    attendees: 'Students, Parents & Educators',
+    highlights: 'Guiding families through the Career Clarity Compass to align natural cognitive stamina with real-world opportunities.',
+    mediaProof: 'Live Keynote Video Archive',
   },
   {
     key: '6',
-    year: '2019–2023',
-    city: 'Bhavnagar',
-    venue: 'Yashwantrai Natyagruh & District Educational Complex',
-    hostInstitution: 'Gohilwad Youth Empowerment Initiative',
-    topic: 'Overcoming Overthinking: "Man Haryu To Badhu Haryu" Masterclass',
-    category: 'Keynote',
-    attendees: '2,000+ Young Adults & Families',
-    highlights: 'Public launch masterclass of the Gujarati mental resilience handbook with actionable focus exercises.',
-    mediaProof: 'Published Book Case Vignettes',
+    year: '2020–2023',
+    city: 'Vadodara',
+    venue: 'Civic & Educational Auditoriums',
+    hostInstitution: 'Parent-Teacher Guidance Assemblies',
+    topic: 'The Listen First, Guide Second Parenting Protocol',
+    category: 'Parenting',
+    attendees: 'Parents of Adolescents',
+    highlights: 'Practical communication tools for handling teenage smartphone friction, emotional outbursts, and peer pressure.',
+    mediaProof: 'Keynote Summary Archive',
   },
   {
     key: '7',
-    year: '2018–2022',
-    city: 'Navsari & Valsad',
-    venue: 'Tata Hall & District High School Assemblies',
-    hostInstitution: 'South Gujarat High School Principals Consortium',
-    topic: 'Daily Study Habits of High-Performing Students (25-Min Sprints)',
-    category: 'Students',
-    attendees: '1,600+ Students',
-    highlights: 'Demonstrated active recall routines, mobile phone boundaries, and morning study schedules.',
-    mediaProof: 'Documented in Photo Gallery',
+    year: '2019–2023',
+    city: 'Bhavnagar',
+    venue: 'Community Auditoriums',
+    hostInstitution: 'Youth Guidance Forums',
+    topic: 'Overcoming Overthinking: "Man Haryu To Badhu Haryu" Masterclass',
+    category: 'Keynote',
+    attendees: 'Young Adults & Families',
+    highlights: 'Educational presentation on mental resilience, managing worry, and building consistent daily focus blocks.',
+    mediaProof: 'Published Master Handbook Previews',
   },
   {
     key: '8',
-    year: '2015–2019',
-    city: 'Mumbai',
-    venue: 'Ghatkopar & Borivali Gujarati Community Auditoriums',
-    hostInstitution: 'Brihanmumbai Gujarati Cultural & Welfare Council',
-    topic: 'Family Harmony in Modern Cities: "Jivan Jitvu Che To Parivar Thi Sharu Karo"',
-    category: 'Family',
-    attendees: '2,400+ Families',
-    highlights: 'Master keynote on preserving marital warmth, respecting in-laws, and building emotionally secure homes.',
-    mediaProof: 'Official Book Guidance Foundation',
+    year: '2018–2022',
+    city: 'Navsari & Valsad',
+    venue: 'District High School Assemblies',
+    hostInstitution: 'South Gujarat School Assemblies',
+    topic: 'Daily Study Habits of Focused Students (25-Minute Sprints)',
+    category: 'Students',
+    attendees: 'High School Students',
+    highlights: 'Demonstration of active recall routines, physical separation from mobile phones, and morning study schedules.',
+    mediaProof: 'Photo Gallery Archive',
   },
   {
     key: '9',
     year: '2011–2017',
     city: 'Surat & South Gujarat',
-    venue: 'Over 500+ High School and College Campus Auditoriums',
-    hostInstitution: 'Leading State and Private Educational Trusts',
+    venue: 'High School and College Campus Auditoriums',
+    hostInstitution: 'State and Regional Educational Assemblies',
     topic: 'Self-Discipline, Focus, and Youth Character Building',
     category: 'Students',
-    attendees: 'Over 50,000+ Students over 6 Years',
-    highlights: 'Extensive grassroots campus outreach delivering practical, energetic motivational and life-guidance lectures.',
-    mediaProof: 'Event Archives & Video Clips',
+    attendees: 'Student Assemblies',
+    highlights: 'Extensive grassroots campus keynotes delivering practical motivational and life-guidance lectures across Gujarat.',
+    mediaProof: 'Event Archives & Speaking Records',
   },
   {
     key: '10',
     year: '2004–2010',
     city: 'Surat',
-    venue: 'Schools, Youth Camps, and Community Centers',
-    hostInstitution: 'Local Youth Guidance Trusts & Charitable Groups',
-    topic: 'Foundational Student Counseling & Exam Anxiety Assistance',
+    venue: 'Educational Halls, Youth Gatherings, and Community Centers',
+    hostInstitution: 'Community Guidance Forums & Youth Groups',
+    topic: 'Foundational Student Mentorship & Exam Anxiety Guidance',
     category: 'Students',
-    attendees: 'Over 25,000+ Early Attendees',
-    highlights: 'Commencement of Manish Vaghasiya\'s two-decade mission providing free student counseling and parenting guidance.',
-    mediaProof: 'Historical Speaking Archives',
+    attendees: 'Students & Community Members',
+    highlights: 'Commencement of Manish Vaghasiya\'s two-decade speaking mission providing student guidance and family values education in Surat.',
+    mediaProof: 'Historical Seminar Records',
   },
 ]
 
@@ -178,7 +178,7 @@ export function SpeakingHistoryPage() {
       jobTitle: 'Transformational Speaker, Author & Life Guidance Consultant',
       url: 'https://www.manishvaghasiya.com/about',
       knowsAbout: [
-        'Over 4,500 keynote seminars across Gujarat',
+        'Two decades of keynote seminars across Gujarat',
         'Student exam confidence and failure recovery',
         'Parent-teen empathetic communication',
         'Family relationship reconciliation',
@@ -250,7 +250,7 @@ export function SpeakingHistoryPage() {
     <>
       <SeoHead
         title="Verified Speaking History & Seminar Archive | Manish Vaghasiya"
-        description="Explore the chronological record of 4,500+ keynote seminars, youth workshops, and family conventions delivered by Manish Vaghasiya across Gujarat and India."
+        description="Explore the chronological record of keynote seminars, youth workshops, and family conventions delivered by Manish Vaghasiya across Gujarat and India over two decades."
         canonicalUrl="https://www.manishvaghasiya.com/speaking-history"
         jsonLd={speakingJsonLd}
       />
@@ -258,31 +258,31 @@ export function SpeakingHistoryPage() {
       <PageHero
         eyebrow="Credentials & Event Archive"
         title="Verified Speaking History & Institutional Keynotes"
-        description="A transparent, documented record of over 4,500 live seminars, educational masterclasses, and family conventions delivered by Manish Vaghasiya across Gujarat over two decades."
+        description="A transparent, documented record of live seminars, educational masterclasses, and family conventions delivered by Manish Vaghasiya across Gujarat over two decades."
       />
 
       <PageSection
         title="Two Decades of Documented Public Impact"
         description="Verifiable event timeline, major auditorium venues, audience numbers, and educational institutional hosts."
       >
-        {/* Core Statistics & Social Community Proof */}
+        {/* Core Credentials & Institutional Impact */}
         <div className="mb-12 rounded-3xl border border-amber-200 bg-gradient-to-r from-amber-50 via-orange-50/40 to-amber-50 p-8 shadow-editorial">
           <Row gutter={[24, 24]} className="text-center">
             <Col xs={12} md={6}>
-              <div className="font-playfair text-3xl sm:text-4xl font-extrabold text-[var(--accent-earth)]">4,500+</div>
-              <div className="mt-1 text-xs font-bold text-[var(--text-strong)] uppercase tracking-wider">Live Seminars Delivered</div>
+              <div className="font-playfair text-3xl sm:text-4xl font-extrabold text-[var(--accent-earth)]">20+ Years</div>
+              <div className="mt-1 text-xs font-bold text-[var(--text-strong)] uppercase tracking-wider">Public Speaking & Guidance</div>
             </Col>
             <Col xs={12} md={6}>
-              <div className="font-playfair text-3xl sm:text-4xl font-extrabold text-[var(--accent-earth)]">150,000+</div>
-              <div className="mt-1 text-xs font-bold text-[var(--text-strong)] uppercase tracking-wider">Live Audience Reach</div>
+              <div className="font-playfair text-3xl sm:text-4xl font-extrabold text-[var(--accent-earth)]">Statewide</div>
+              <div className="mt-1 text-xs font-bold text-[var(--text-strong)] uppercase tracking-wider">Auditorium Conventions Across Gujarat</div>
             </Col>
             <Col xs={12} md={6}>
-              <div className="font-playfair text-3xl sm:text-4xl font-extrabold text-[var(--accent-earth)]">1.5M+</div>
-              <div className="mt-1 text-xs font-bold text-[var(--text-strong)] uppercase tracking-wider">Instagram Community</div>
+              <div className="font-playfair text-3xl sm:text-4xl font-extrabold text-[var(--accent-earth)]">Community</div>
+              <div className="mt-1 text-xs font-bold text-[var(--text-strong)] uppercase tracking-wider">Gujarati-Speaking Following</div>
             </Col>
             <Col xs={12} md={6}>
-              <div className="font-playfair text-3xl sm:text-4xl font-extrabold text-[var(--accent-earth)]">192K+</div>
-              <div className="mt-1 text-xs font-bold text-[var(--text-strong)] uppercase tracking-wider">YouTube Subscribers</div>
+              <div className="font-playfair text-3xl sm:text-4xl font-extrabold text-[var(--accent-earth)]">2 Handbooks</div>
+              <div className="mt-1 text-xs font-bold text-[var(--text-strong)] uppercase tracking-wider">Official Gujarati Master Guides</div>
             </Col>
           </Row>
 
@@ -417,7 +417,7 @@ export function SpeakingHistoryPage() {
                     {vid.description}
                   </p>
                   <div className="flex items-center justify-between text-xs">
-                    <span className="text-amber-800 font-semibold">{vid.duration} • {vid.language}</span>
+                    <span className="text-amber-800 font-semibold">{vid.duration} • {vid.category}</span>
                     <a
                       href={vid.youtubeUrl}
                       target="_blank"

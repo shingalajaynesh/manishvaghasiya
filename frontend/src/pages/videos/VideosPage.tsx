@@ -78,14 +78,14 @@ export function VideosPage() {
             Subscribe for new video releases
           </Title>
           <Paragraph className="!mx-auto !max-w-xl !text-sm !leading-7 !text-[var(--text-soft)]">
-            New video lectures, student Q&A sessions, and parenting seminars are published regularly on Manish Vaghasiya's official YouTube channel.
+            New video lectures, student Q&A sessions, and family seminars are published regularly on Manish Vaghasiya's official YouTube channel, The Manish Vaghasiya Show.
           </Paragraph>
           <div className="mt-6 flex justify-center">
             <Button
               type="primary"
               size="large"
               icon={<YoutubeOutlined />}
-              href="https://www.youtube.com/channel/UC0VYCKxHEqllDtI3A_tqxCw"
+              href="https://www.youtube.com/channel/UCeu67v8x5d5Em3P0Wy1xG5A"
               target="_blank"
               className="!rounded-xl !bg-[#ff0000] hover:!bg-[#cc0000]"
             >

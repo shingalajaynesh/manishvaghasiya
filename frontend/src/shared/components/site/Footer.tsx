@@ -164,7 +164,7 @@ export function Footer() {
           </div>
           
           <div className="mt-8 border-t border-[var(--line-soft)] pt-6 text-center text-xs text-[var(--text-muted)]">
-            © {new Date().getFullYear()} Manish Vaghasiya. All rights reserved. Registered under Ministry of MSME / Indian Copyright Regulations.
+            © {new Date().getFullYear()} Manish Vaghasiya. All rights reserved. Content on this platform is for educational and life guidance purposes.
           </div>
         </div>
       </div>

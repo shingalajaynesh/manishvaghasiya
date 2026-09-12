@@ -37,12 +37,12 @@ export function TopicsPage() {
       return <NotFoundPage />
     }
 
-    const pillarArticle = articles.find((a) => a.slug === hub.pillarArticleSlug)
-    const supportingArticles = articles.filter((a) =>
-      hub.supportingArticleSlugs.includes(a.slug)
+    const pillarArticle = articles.find((a) => !a.noIndex && a.slug === hub.pillarArticleSlug)
+    const supportingArticles = articles.filter(
+      (a) => !a.noIndex && hub.supportingArticleSlugs.includes(a.slug)
     )
     const topicArticles = articles.filter(
-      (a) => a.topic.toLowerCase().replace(/\s+/g, '-') === hub.slug || a.topic === hub.title
+      (a) => !a.noIndex && (a.topic.toLowerCase().replace(/\s+/g, '-') === hub.slug || a.topic === hub.title)
     )
 
     const canonicalUrl = `https://www.manishvaghasiya.com/topics/${hub.slug}`

@@ -25,6 +25,7 @@ export function BlogPage() {
 
   const filteredArticles = useMemo(() => {
     return articles.filter((article) => {
+      if (article.noIndex) return false
       const matchesTopic = selectedTopic === 'All' || article.topic === selectedTopic
       const matchesQuery =
         !searchQuery.trim() ||
@@ -45,12 +46,12 @@ export function BlogPage() {
       <PageHero
         eyebrow="Editorial & Knowledge Base"
         title="Practical Guidance for Families, Parents & Students"
-        description="In-depth, field-tested articles crafted from over 4,500 keynote seminars and 20+ years of youth counseling experience."
+        description="Practical, field-tested insights and mentorship frameworks drawn from over 20 years of keynote seminars and life guidance experience across Gujarat."
       />
 
       <PageSection
         title="Browse Articles & Life Guides"
-        description="Explore our complete collection of structured, long-form guides designed to resolve real family and student challenges."
+        description="Explore our collection of original guides and life frameworks designed to address student confidence, parent-teen communication, and family harmony."
       >
         {/* Filter & Search Bar */}
         <div className="mb-8 flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
@@ -106,21 +107,25 @@ export function BlogPage() {
             {filteredArticles.map((article) => (
               <article
                 key={article.slug}
-                className="flex flex-col justify-between rounded-2xl border border-[var(--line-soft)] bg-white p-6 shadow-editorial transition-all duration-300 hover:-translate-y-1 hover:shadow-lg"
+                className={`flex flex-col justify-between rounded-2xl border bg-white p-6 shadow-editorial transition-all duration-300 hover:-translate-y-1 hover:shadow-lg ${
+                  !article.noIndex ? 'border-[var(--accent-earth)] ring-1 ring-[var(--accent-earth)]/20' : 'border-[var(--line-soft)]'
+                }`}
               >
                 <div>
                   <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
                     <Tag
                       color={
-                        article.topic === 'Parenting'
+                        !article.noIndex
                           ? 'volcano'
+                          : article.topic === 'Parenting'
+                          ? 'orange'
                           : article.topic === 'Family Relationships'
                           ? 'gold'
                           : 'blue'
                       }
                       className="!rounded-full !px-3 !py-0.5 !text-xs font-semibold"
                     >
-                      {article.topic}
+                      {!article.noIndex ? `★ Flagship Guide • ${article.topic}` : article.topic}
                     </Tag>
                     <span className="flex items-center gap-1 text-xs text-[var(--text-muted)]">
                       <ClockCircleOutlined />
@@ -154,7 +159,7 @@ export function BlogPage() {
                       onClick={() => navigate(`${routePaths.blog}/${article.slug}`)}
                       className="!p-0 !text-xs !font-bold !text-[var(--accent-earth)]"
                     >
-                      Read Guide
+                      {!article.noIndex ? 'Read Full Guide' : 'Read Topic'}
                     </Button>
                   </div>
                 </div>

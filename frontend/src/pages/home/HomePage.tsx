@@ -54,7 +54,7 @@ export function HomePage() {
     <>
       <SeoHead
         title="Manish Vaghasiya | Practical Life Guidance for Students, Parents & Families"
-        description="Transformational Coach & Inspirational Speaker. Practical Gujarati-first life guidance for students, parents, and families. 1.5M+ followers, 4500+ programs delivered."
+        description="Transformational Coach & Inspirational Speaker. Practical Gujarati-first life guidance for students, parents, and families across schools, colleges, and public programs for 20+ years."
         canonicalUrl="https://www.manishvaghasiya.com/"
       />
       <section className="editorial-container px-1 pb-6 pt-6 sm:px-2 sm:pb-8 sm:pt-8 lg:pt-12">
@@ -120,7 +120,7 @@ export function HomePage() {
                     Watch Manish Vaghasiya share practical wisdom on stronger families, student confidence,
                     and everyday life direction through public programs and talks.
                   </Paragraph>
-                  <Button type="default" icon={<PlayCircleOutlined />} href="https://www.youtube.com/channel/UC0VYCKxHEqllDtI3A_tqxCw" target="_blank" className="!w-fit" style={{ borderColor: 'var(--line-strong)' }}>
+                  <Button type="default" icon={<PlayCircleOutlined />} href="https://www.youtube.com/channel/UCeu67v8x5d5Em3P0Wy1xG5A" target="_blank" className="!w-fit" style={{ borderColor: 'var(--line-strong)' }}>
                     Watch on YouTube
                   </Button>
                 </Space>
@@ -157,7 +157,7 @@ export function HomePage() {
                 onClick={() => navigate('/speaking-history')}
                 className="!text-xs !font-bold !text-amber-800 hover:!underline"
               >
-                View Verified Speaking History & Institutional Keynote Records (4,500+ Seminars) →
+                View Documented Speaking History & Institutional Keynote Records →
               </Button>
             </div>
           </MotionSection>
@@ -196,7 +196,7 @@ export function HomePage() {
             <div className="flex h-full flex-col justify-between rounded-3xl border border-[var(--line-soft)] bg-white p-6 shadow-editorial transition-all hover:shadow-xl lg:p-8">
               <div>
                 <Tag color="gold" className="!mb-3 !rounded-full !px-3 !py-1 !text-xs !font-bold !uppercase">
-                  PARIVAR & PARENTING BESTSELLER
+                  PARIVAR & PARENTING MASTER HANDBOOK
                 </Tag>
                 <div className="flex gap-4">
                   <div className="shrink-0 overflow-hidden rounded-xl shadow-md transition-transform duration-300 hover:scale-105" style={{ width: '110px' }}>
@@ -401,7 +401,7 @@ export function HomePage() {
                 />
                 <div className="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent p-4 text-white">
                   <div className="font-playfair text-lg font-bold">Manish Vaghasiya</div>
-                  <div className="text-xs text-amber-300 font-semibold">20+ Years Experience • 4,500+ Seminars</div>
+                  <div className="text-xs text-amber-300 font-semibold">20+ Years Experience • Youth & Family Mentorship</div>
                 </div>
               </div>
             </Col>
@@ -493,7 +493,7 @@ export function HomePage() {
                 </Title>
                 <Paragraph className="!mb-0 !text-sm !leading-7 !text-[var(--text-soft)]">
                   A practical PDF for students facing self-doubt, exam pressure, or career confusion.
-                  The first step in building an owned audience and lead capture funnel.
+                  Clear, structured exercises to reset confidence and approach studies with focus.
                 </Paragraph>
                 <EmailCaptureForm
                   successHref={routePaths.studentGuideThanks}

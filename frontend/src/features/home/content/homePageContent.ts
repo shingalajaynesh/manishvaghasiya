@@ -16,9 +16,9 @@ export const homeHero = {
 }
 
 export const socialProof = [
-  { value: '1.5M+', label: 'Instagram followers' },
-  { value: '192K+', label: 'YouTube subscribers' },
-  { value: '4500+', label: 'Keynote Seminars' },
+  { value: '20+ Years', label: 'Public Speaking & Guidance' },
+  { value: 'Statewide', label: 'Conventions Across Gujarat' },
+  { value: 'Community', label: 'Large Gujarati-Speaking Following' },
   { value: 'Surat', label: 'Primary public base' },
 ]
 
@@ -54,9 +54,9 @@ export const audiencePaths = [
 ] as const
 
 export const featuredLessons = [
-  'What I Learned From Talking to 500 Students About Failure',
-  'What 15 Years of Parent-Teen Counseling Taught Me',
-  'Why 80% of Family Arguments Break Down in Silence',
+  'What Years of Student Conversations Taught Me About Failure',
+  'What Years of Guiding Parents and Teenagers Taught Me About Family Communication',
+  'Why Family Communication Breaks Down in Indian Households',
 ]
 
 export const homeResources = [
@@ -108,7 +108,7 @@ export const testimonials = [
   },
   {
     quote:
-      'His keynote session for our school was extraordinary. Over 1,500 students and parents left the auditorium deeply inspired and united.',
+      'His keynote session for our school was extraordinary. Students, faculty, and parents left the auditorium deeply inspired and united.',
     source: 'Dr. N. K. Mehta — School Principal & Educational Director',
   },
 ] as const
