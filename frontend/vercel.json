@@ -38,8 +38,18 @@
       "permanent": true
     },
     {
+      "source": "/blog/parent-teen-communication-rules",
+      "destination": "/blog/what-15-years-of-parent-teen-counseling-taught-me",
+      "permanent": true
+    },
+    {
       "source": "/blog/how-students-can-build-confidence-after-failure",
       "destination": "/blog/what-i-learned-from-talking-to-500-students-about-failure",
+      "permanent": true
+    },
+    {
+      "source": "/blog/self-discipline-habits-for-students",
+      "destination": "/blog/daily-habits-of-highly-focused-students",
       "permanent": true
     },
     {
