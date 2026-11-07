@@ -171,7 +171,7 @@ export function AboutPage() {
             Manish Vaghasiya\'s Core Teaching Frameworks
           </Title>
           <Paragraph className="!mb-6 !text-sm !leading-7 !text-[var(--text-soft)]">
-            Developed and refined across 20+ years of counseling in Gujarati households, these proprietary frameworks form the basis of all our keynotes, books, and articles.
+            Developed and refined across 20+ years of youth mentorship and family guidance across Gujarat, these practical frameworks form the basis of all our keynotes, books, and articles.
           </Paragraph>
 
           <Row gutter={[24, 24]}>
@@ -197,7 +197,7 @@ export function AboutPage() {
                 <p className="text-xs text-[var(--text-soft)] leading-relaxed mb-3">
                   An empathetic parenting methodology that eliminates interrogations: Low-Pressure Dialogue Windows → Reflective Validation → Separating Correction from Vulnerability → Digital Household Covenants.
                 </p>
-                <Link to="/blog/what-15-years-of-parent-teen-counseling-taught-me" className="text-xs font-bold text-amber-800 hover:underline">
+                <Link to="/blog/what-years-of-guiding-parents-and-teenagers-taught-me" className="text-xs font-bold text-amber-800 hover:underline">
                   Read Parenting Guide →
                 </Link>
               </div>
@@ -316,7 +316,7 @@ export function AboutPage() {
             Official Master Gujarati Handbooks by Manish Vaghasiya
           </Title>
           <Paragraph className="!mb-6 !text-sm !leading-7 !text-[var(--text-soft)]">
-            Written in accessible, practical Gujarati, these two comprehensive handbooks encapsulate two decades of field research and counseling insights for students and families.
+            Written in accessible, practical Gujarati, these two comprehensive handbooks encapsulate two decades of seminar guidance and mentorship insights for students and families.
           </Paragraph>
 
           <Row gutter={[24, 24]}>
@@ -361,7 +361,7 @@ export function AboutPage() {
                   <h4 className="font-playfair font-bold text-base text-[var(--text-strong)]">
                     મન હાર્યું તો બધું હાર્યું
                   </h4>
-                  <p className="text-xs text-[var(--accent-earth)] font-semibold mt-0.5">250+ Pages • Master Edition</p>
+                  <p className="text-xs text-[var(--accent-earth)] font-semibold mt-0.5">150 Pages • Master Edition</p>
                   <p className="text-xs text-[var(--text-soft)] mt-1 line-clamp-2">
                     ઓવરથિંકિંગમાંથી મુક્તિ, આત્મવિશ્વાસનું પુનઃનિર્માણ અને માનસિક મજબૂતીનું ગાઇડ.
                   </p>
@@ -435,7 +435,7 @@ export function AboutPage() {
           <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
             <div className="rounded-2xl border border-[var(--line-soft)] bg-[var(--panel-soft)] p-5">
               <div className="font-playfair text-xl font-bold text-[var(--accent-earth)] mb-1">2004–2010</div>
-              <div className="text-sm font-bold text-[var(--text-strong)] mb-2">Early Youth Counseling</div>
+              <div className="text-sm font-bold text-[var(--text-strong)] mb-2">Early Youth Guidance</div>
               <p className="text-xs text-[var(--text-soft)] leading-relaxed">
                 Began conducting free student confidence workshops and exam anxiety recovery sessions in schools across Surat and South Gujarat.
               </p>
@@ -495,7 +495,7 @@ export function AboutPage() {
             Invite Manish Vaghasiya to Speak at Your Institution or Event
           </Title>
           <Paragraph className="mx-auto max-w-2xl !text-sm !leading-7 !text-[var(--text-soft)] mb-6">
-            Available for school & college annual seminars, youth conventions, corporate motivational keynotes, and family counseling workshops across India and internationally.
+            Available for school & college annual seminars, youth conventions, corporate motivational keynotes, and family guidance workshops across India and internationally.
           </Paragraph>
           <div className="flex flex-wrap items-center justify-center gap-4">
             <Button

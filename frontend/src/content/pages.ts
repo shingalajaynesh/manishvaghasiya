@@ -31,7 +31,7 @@ export const articlePreviewCards = [
 ]
 
 export const resourceCards = [
-  'Student Confidence Starter Guide',
+  'Student Mentorship & Confidence Guide',
   '21 Family Communication Tips',
   'Parenting Mistakes Gujarati Families Should Avoid',
   '30-Day Positive Habit Tracker',

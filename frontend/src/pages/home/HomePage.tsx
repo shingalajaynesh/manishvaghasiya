@@ -21,11 +21,9 @@ import {
   audiencePaths,
   homeResources,
   socialProof,
-  testimonials,
 } from '../../features/home/content/homePageContent'
 
 import { ContentCard } from '../../shared/components/site/ContentCard'
-import { EmailCaptureForm } from '../../shared/components/site/EmailCaptureForm'
 import { MotionSection } from '../../shared/components/site/MotionSection'
 import { PageSection } from '../../shared/components/site/PageSection'
 import { SocialLinks } from '../../shared/components/site/SocialLinks'
@@ -33,7 +31,6 @@ import { useNavigate } from 'react-router-dom'
 import { SeoHead } from '../../shared/components/site/SeoHead'
 import { useLanguage } from '../../shared/lib/language'
 import { EventPhotoCarousel } from '../../features/home/components/EventPhotoCarousel'
-
 
 const { Paragraph, Text, Title } = Typography
 
@@ -46,7 +43,7 @@ const audienceIcons = {
 
 export function HomePage() {
   const navigate = useNavigate()
-  const featuredArticles = articles.slice(0, 3)
+  const featuredArticles = articles.slice(0, 4)
   const featuredResources = homeResources.slice(0, 2)
   const { language } = useLanguage()
 
@@ -82,7 +79,6 @@ export function HomePage() {
                     View Photos
                   </Button>
                 </div>
-
 
                 <SocialLinks />
               </Space>
@@ -189,7 +185,7 @@ export function HomePage() {
         </Row>
       </PageSection>
 
-      <PageSection title="Official Master Gujarati E-Books" description="Get instant access to Manish Vaghasiya's official life-changing Gujarati master handbooks. Read online or download PDF." tone="forest">
+      <PageSection title="Official Master Gujarati E-Books" description="Get instant access to Manish Vaghasiya's official life-guidance Gujarati master handbooks. Read online or download PDF." tone="forest">
         <Row gutter={[24, 24]}>
           {/* Book 1 Card */}
           <Col xs={24} lg={12}>
@@ -225,8 +221,7 @@ export function HomePage() {
               </div>
               <div className="mt-6 flex flex-wrap items-center justify-between border-t border-[var(--line-soft)] pt-4 gap-2">
                 <div className="text-xl font-extrabold text-[var(--accent-earth)]">
-                  ₹199 <span className="text-xs font-normal text-[var(--text-muted)] line-through">₹499</span>
-                  <span className="ml-2 rounded bg-green-100 px-1.5 py-0.5 text-[10px] font-bold text-green-700">60% OFF</span>
+                  ₹199
                 </div>
                 <div className="flex items-center gap-2">
                   <Button
@@ -239,7 +234,7 @@ export function HomePage() {
                   <Button
                     type="primary"
                     icon={<ShoppingOutlined />}
-                    onClick={() => navigate(`${routePaths.resources}?book=jivan-jitvu-che`)}
+                    onClick={() => navigate('/books/jivan-jitvu-che')}
                     className="!rounded-xl !bg-[#D4A017] !text-xs !font-bold hover:!bg-[#b88910]"
                   >
                     Buy (₹199)
@@ -254,7 +249,7 @@ export function HomePage() {
             <div className="flex h-full flex-col justify-between rounded-3xl border border-[var(--line-soft)] bg-white p-6 shadow-editorial transition-all hover:shadow-xl lg:p-8">
               <div>
                 <Tag color="blue" className="!mb-3 !rounded-full !px-3 !py-1 !text-xs !font-bold !uppercase">
-                  NEW RELEASE • MINDSET MASTER
+                  MINDSET & CONFIDENCE MASTER
                 </Tag>
                 <div className="flex gap-4">
                   <div className="shrink-0 overflow-hidden rounded-xl shadow-md transition-transform duration-300 hover:scale-105" style={{ width: '110px' }}>
@@ -273,7 +268,7 @@ export function HomePage() {
                       મન હાર્યું તો બધું હાર્યું
                     </Title>
                     <div className="mb-2 text-xs font-bold text-[var(--accent-earth)]">
-                      250+ Pages • Master Edition PDF
+                      150 Pages • Master Edition PDF
                     </div>
                     <Paragraph className="!mb-0 !text-xs !leading-6 !text-[var(--text-soft)]">
                       માનસિક મજબૂતી, ઓવરથિંકિંગમાંથી મુક્તિ, આત્મવિશ્વાસનું પુનઃનિર્માણ અને પડકારો સામે હિંમત રાખવાનું શક્તિશાળી માર્ગદર્શન.
@@ -283,8 +278,7 @@ export function HomePage() {
               </div>
               <div className="mt-6 flex flex-wrap items-center justify-between border-t border-[var(--line-soft)] pt-4 gap-2">
                 <div className="text-xl font-extrabold text-[var(--accent-earth)]">
-                  ₹199 <span className="text-xs font-normal text-[var(--text-muted)] line-through">₹499</span>
-                  <span className="ml-2 rounded bg-green-100 px-1.5 py-0.5 text-[10px] font-bold text-green-700">60% OFF</span>
+                  ₹199
                 </div>
                 <div className="flex items-center gap-2">
                   <Button
@@ -297,7 +291,7 @@ export function HomePage() {
                   <Button
                     type="primary"
                     icon={<ShoppingOutlined />}
-                    onClick={() => navigate(`${routePaths.resources}?book=man-haryu-to-badhu-haryu`)}
+                    onClick={() => navigate('/books/man-haryu-to-badhu-haryu')}
                     className="!rounded-xl !bg-[#D4A017] !text-xs !font-bold hover:!bg-[#b88910]"
                   >
                     Buy (₹199)
@@ -312,20 +306,20 @@ export function HomePage() {
         <div className="mt-6 rounded-3xl border border-amber-300 bg-gradient-to-r from-amber-50 via-orange-50 to-amber-100 p-6 shadow-editorial text-center sm:p-8">
           <div className="inline-flex items-center gap-1.5 rounded-full bg-[#D4A017] px-4 py-1 text-xs font-extrabold uppercase tracking-wider text-white mb-2 shadow-sm">
             <FireOutlined />
-            <span>SPECIAL COMBO BUNDLE OFFER • SAVE 65%</span>
+            <span>OFFICIAL 2-BOOK PACK • 426 TOTAL PAGES</span>
           </div>
           <Title level={3} className="font-playfair !mb-2 !text-2xl !text-[var(--text-strong)]">
             બંને માસ્ટર પુસ્તકો બંડલ (Get Both Master E-Books)
           </Title>
           <p className="mx-auto max-w-2xl text-xs text-[var(--text-soft)] mb-4">
-            'જીવન જીતવું છે તો પરિવારથી શરૂઆત કરો' + 'મન હાર્યું તો બધું હાર્યું' બંને માસ્ટર ઈ-બુક કમ્પ્લીટ લાઈબ્રેરી મેળવો માત્ર ₹349 માં!
+            'જીવન જીતવું છે તો પરિવારથી શરૂઆત કરો' (૨૭૬ પૃષ્ઠો) + 'મન હાર્યું તો બધું હાર્યું' (૧૫૦ પૃષ્ઠો) બંને માસ્ટર ઈ-બુક કમ્પ્લીટ લાઈબ્રેરી મેળવો માત્ર ₹349 માં.
           </p>
           <div className="flex flex-wrap items-center justify-center gap-4">
             <Button
               type="primary"
               size="large"
               icon={<ThunderboltOutlined />}
-              onClick={() => navigate(`${routePaths.resources}?book=combo-bundle`)}
+              onClick={() => navigate('/books/combo-bundle')}
               className="!h-13 !rounded-xl !bg-[#D4A017] !px-8 !text-base !font-bold hover:!bg-[#b88910] shadow-md"
             >
               Get Master Combo Pack for ₹349
@@ -340,10 +334,9 @@ export function HomePage() {
 
       <PageSection
         title="Featured articles and resources"
-        description="Read practical guidance and insights to complement your E-Book journey."
+        description="Read practical guidance and insights to complement your journey."
         tone="warm"
       >
-
         <Row gutter={[24, 24]}>
           {featuredArticles.map((article) => (
             <Col xs={24} lg={12} key={article.slug}>
@@ -367,22 +360,18 @@ export function HomePage() {
                 <ContentCard
                   title={resource.title}
                   description={resource.description}
-                  meta="Free guide"
-                  icon={<DownloadOutlined />}
+                  meta="Guidance Hub"
+                  icon={<BookOutlined />}
                   tone="forest"
                 />
                 <Button type="link" icon={<ArrowRightOutlined />} href={resource.to} className="!self-start !px-1 !text-[var(--accent-earth)] hover:!text-[var(--accent-earth-deep)]">
-                  Download guide
+                  Explore hub
                 </Button>
               </div>
             </Col>
           ))}
         </Row>
       </PageSection>
-
-
-
-
 
       {/* About Manish Vaghasiya Section */}
       <PageSection
@@ -415,10 +404,10 @@ export function HomePage() {
                   Dedicated to Empowering Youth & Rebuilding Family Trust
                 </Title>
                 <Paragraph className="!mb-0 !text-sm !leading-7 !text-[var(--text-soft)] sm:!text-base sm:!leading-8">
-                  For over two decades, Manish Vaghasiya has traveled across Gujarat and India delivering life-altering seminars in schools, universities, and community auditoriums. His unique, compassionate Gujarati-first approach equips students to bounce back from failure and empowers parents to communicate with deep emotional empathy.
+                  For over two decades, Manish Vaghasiya has traveled across Gujarat and India delivering practical mentorship seminars in schools, universities, and community auditoriums. His unique, compassionate Gujarati-first approach equips students to bounce back from failure and empowers parents to communicate with deep emotional empathy.
                 </Paragraph>
                 <Paragraph className="!mb-0 !text-sm !leading-7 !text-[var(--text-soft)]">
-                  Author of two official master handbooks—<em>'જીવન જીતવું છે તો પરિવારથી શરૂઆત કરો'</em> and <em>'મન હાર્યું તો બધું હાર્યું'</em>—Manish Vaghasiya combines psychological clarity with practical, everyday action steps that any family can adopt immediately.
+                  Author of two official master handbooks—<em>'જીવન જીતવું છે તો પરિવારથી શરૂઆત કરો'</em> and <em>'મન હાર્યું તો બધું હાર્યું'</em>—Manish Vaghasiya combines deep personal insight with practical, everyday action steps that any family can adopt immediately.
                 </Paragraph>
                 <div className="pt-2 flex flex-wrap gap-3">
                   <Button
@@ -452,57 +441,37 @@ export function HomePage() {
         <EventPhotoCarousel />
       </PageSection>
 
-
       <PageSection
-        title="Trusted guidance for students, parents, and families"
-        description="What this platform is built on - clarity, respect, and practical next steps."
+        title="Connect for Seminars & Life Guidance"
+        description="Invite Manish Vaghasiya to your school, college, or community convention, or reach out directly."
         tone="forest"
       >
-
-        <Row gutter={[24, 24]}>
-          <Col xs={24} lg={14}>
-            <Row gutter={[24, 24]}>
-              {testimonials.map((item) => (
-                <Col xs={24} key={item.quote}>
-                  <div className="rounded-2xl bg-white px-6 py-5 shadow-editorial" style={{ border: '1px solid var(--line-soft)' }}>
-                    <Space orientation="vertical" size={10}>
-                      <Tag variant="filled" color="volcano" className="!w-fit !rounded-full !px-3 !py-1 !text-xs !font-semibold !uppercase !tracking-[0.15em]">
-                        Platform principle
-                      </Tag>
-                      <Paragraph className="!mb-0 !text-base !leading-7 !text-[var(--text-soft)]">
-                        {item.quote}
-                      </Paragraph>
-                      <Text className="!text-sm !font-semibold !text-[var(--text-strong)]">
-                        {item.source}
-                      </Text>
-                    </Space>
-                  </div>
-                </Col>
-              ))}
-            </Row>
-          </Col>
-
-          <Col xs={24} lg={10}>
-            <div className="rounded-2xl bg-white p-6 shadow-editorial lg:p-8" style={{ border: '1px solid var(--line-soft)' }}>
-              <Space orientation="vertical" size={14} className="w-full">
-                <Tag variant="filled" color="green" className="!w-fit !rounded-full !px-3 !py-1 !text-xs !font-semibold !uppercase !tracking-[0.15em]">
-                  Free guide
-                </Tag>
-                <Title level={3} className="font-playfair !m-0 !text-2xl !leading-tight !text-[var(--text-strong)] lg:!text-3xl">
-                  Start with the Student Confidence Starter Guide
-                </Title>
-                <Paragraph className="!mb-0 !text-sm !leading-7 !text-[var(--text-soft)]">
-                  A practical PDF for students facing self-doubt, exam pressure, or career confusion.
-                  Clear, structured exercises to reset confidence and approach studies with focus.
-                </Paragraph>
-                <EmailCaptureForm
-                  successHref={routePaths.studentGuideThanks}
-                  successLabel="View thank-you page"
-                />
-              </Space>
-            </div>
-          </Col>
-        </Row>
+        <div className="rounded-3xl border border-[var(--line-soft)] bg-white p-8 text-center shadow-editorial">
+          <Title level={3} className="font-playfair !mb-3 !text-2xl !text-[var(--text-strong)]">
+            Bring Practical Guidance to Your Institution
+          </Title>
+          <Paragraph className="mx-auto !mb-6 !max-w-xl !text-sm !leading-7 !text-[var(--text-soft)]">
+            Over two decades of documented speaking programs across Gujarat. Explore keynote session formats, institutional outcomes, and direct availability for your upcoming program.
+          </Paragraph>
+          <div className="flex flex-wrap justify-center gap-4">
+            <Button
+              type="primary"
+              size="large"
+              icon={<ArrowRightOutlined />}
+              onClick={() => navigate(routePaths.contact)}
+              className="!rounded-xl !bg-[#D4A017] !font-bold hover:!bg-[#b88910]"
+            >
+              Contact / Booking Inquiry
+            </Button>
+            <Button
+              size="large"
+              onClick={() => navigate(routePaths.speakingHistory)}
+              className="!rounded-xl !font-semibold"
+            >
+              View Documented Speaking History
+            </Button>
+          </div>
+        </div>
       </PageSection>
     </>
   )

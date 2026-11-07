@@ -361,12 +361,11 @@ export function DashboardPage() {
                           {translate({ en: 'Master E-Book Combo Pack', hi: 'मास्टर ई-बुक कॉम्बो पैक', gu: 'બંને માસ્ટર ઈ-બુક કોમ્બો બંડલ' }, language)}
                         </h4>
                         <p className="mt-2 text-xs text-[var(--text-soft)]">
-                          {translate({ en: 'Both bestselling books (525+ pages complete collection).', hi: 'दोनों बेस्टसेलिंग बुक्स (525+ पेज संग्रह)।', gu: 'જીવન જીતવું છે તો... + મન હાર્યું તો બધું હાર્યું (૫૨૫+ પેજ સંગ્રહ).' }, language)}
+                          {translate({ en: 'Both bestselling books (426 pages complete collection).', hi: 'दोनों बेस्टसेलिंग बुक्स (426 पेज संग्रह)।', gu: 'જીવન જીતવું છે તો... + મન હાર્યું તો બધું હાર્યું (૪૨૬ પેજ સંગ્રહ).' }, language)}
                         </p>
                         <div className="mt-6 flex items-baseline gap-2">
                           <span className="text-2xl font-extrabold text-[var(--accent-earth)]">₹349</span>
-                          <span className="text-xs text-gray-400 line-through">₹998</span>
-                          <Tag color="green" className="!rounded-md !text-[10px] !font-bold">SAVE 65%</Tag>
+                          <span className="text-xs text-[var(--text-muted)]">(Complete 2-Book Pack)</span>
                         </div>
                         <div className="mt-6">
                           {purchasedBookIds.includes('combo-bundle') ? (
@@ -423,7 +422,7 @@ export function DashboardPage() {
                           <ReadOutlined className="text-xl" />
                         </div>
                         <div className="text-3xl font-extrabold text-[var(--text-strong)]">
-                          526
+                          426
                         </div>
                         <div className="mt-1 text-xs font-semibold text-[var(--text-soft)]">
                           {translate(siteDictionary.dashboard.statTotalPages, language)}

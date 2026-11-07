@@ -85,14 +85,14 @@ export const articles: ArticleSummary[] = [
     "topic": "Students and Career Guidance",
     "audience": "Students & Parents",
     "readTime": "7 min read",
-    "leadMagnet": "Student Confidence Starter Guide",
+    "leadMagnet": "Student Mentorship & Confidence Guide",
     "publishedAt": "2026-07-13",
     "updatedAt": "2026-09-13",
     "author": "Manish Vaghasiya",
     "manishPerspective": "In over two decades of addressing high school and college assemblies across Gujarat, the single most consistent pattern I witness after board exam results is that academic failure is rarely a failure of intelligence. It is almost always an issue of unmanaged pressure and paralyzing fear of parental disappointment. When we separate a young person's human dignity from a numeric score, authentic courage returns.",
     "originalFramework": {
       "name": "The 5-Step Confidence Reset",
-      "tagline": "A field-tested mental turnaround methodology taught across live student seminars.",
+      "tagline": "A practical turnaround methodology synthesized from Manish Vaghasiya's live student seminars.",
       "steps": [
         {
           "stepNumber": 1,
@@ -217,7 +217,7 @@ export const articles: ArticleSummary[] = [
     ]
   },
   {
-    "slug": "what-15-years-of-parent-teen-counseling-taught-me",
+    "slug": "what-years-of-guiding-parents-and-teenagers-taught-me",
     "title": "What Years of Guiding Parents & Teenagers Taught Me About Family Communication — Manish Vaghasiya",
     "excerpt": "Manish Vaghasiya details the core reasons parent-teen relationships break down in modern Indian homes and introduces the 4 Golden Rules and Listen First Protocol to rebuild deep family trust.",
     "topic": "Parenting",
@@ -229,8 +229,8 @@ export const articles: ArticleSummary[] = [
     "author": "Manish Vaghasiya",
     "manishPerspective": "In my parenting seminars across Gujarat, whenever parents approach me complaining that their 16-year-old child has turned rebellious and stopped talking, nine times out of ten the teenager has not stopped communicating. They have simply stopped communicating with their parents because every conversation was turning into an audit, an interrogation, or a lecture.",
     "originalFramework": {
-      "name": "The 4-Step 'Listen First, Guide Second' Protocol",
-      "tagline": "A conversational methodology for cultivating authentic trust with adolescents.",
+      "name": "The 4-Step 'Listen First, Guide Second' Approach",
+      "tagline": "A conversational approach for cultivating authentic trust and dialogue with adolescents.",
       "steps": [
         {
           "stepNumber": 1,
@@ -359,7 +359,7 @@ export const articles: ArticleSummary[] = [
     "manishPerspective": "In my family guidance seminars across Gujarat, the most strained households are not necessarily the ones with loud disagreements. They are the ones engulfed in icy, polite silence. When family members share meals and bank accounts but have stopped sharing their thoughts, domestic peace slowly erodes.",
     "originalFramework": {
       "name": "The 21-Day Family Emotional Repair Blueprint",
-      "tagline": "A systematic 3-week protocol for eliminating defensiveness and restoring household warmth.",
+      "tagline": "A systematic 3-week routine adapted from Manish Vaghasiya's Gujarati book 'જીવન જીતવું છે તો પરિવારથી શરૂઆત કરો' for restoring household warmth.",
       "steps": [
         {
           "stepNumber": 1,
@@ -431,7 +431,7 @@ export const articles: ArticleSummary[] = [
   {
     "slug": "father-and-son-relationship-problems-and-solutions",
     "title": "Father & Son Emotional Distance: Unspoken Truths & Practical Solutions — Manish Vaghasiya",
-    "excerpt": "Examining the deep ego clashes, suppressed affection, and career friction between Indian fathers and sons, with Manish Vaghasiya's Mutual Respect Reconciliation Matrix for healing lifelong bonds.",
+    "excerpt": "Examining the deep ego clashes, suppressed affection, and career friction between Indian fathers and sons, with practical steps from Manish Vaghasiya for rebuilding mutual respect and family dialogue.",
     "topic": "Family Relationships",
     "audience": "Fathers & Adult Sons",
     "readTime": "5 min read",
@@ -441,8 +441,8 @@ export const articles: ArticleSummary[] = [
     "author": "Manish Vaghasiya",
     "manishPerspective": "In our culture, fathers often express immense love through silent financial toil and personal sacrifice, while sons carry a deep hunger for explicit verbal affirmation: 'I am proud of the man you are becoming.' When pride prevents both men from speaking openly, decades of emotional distance can pass in silence.",
     "originalFramework": {
-      "name": "The Mutual Respect Reconciliation Matrix",
-      "tagline": "A protocol for shifting from authority-based parenting to peer-level mentorship.",
+      "name": "Practical Steps for Rebuilding Father-Son Dialogue",
+      "tagline": "Core principles on shifting from authority-based friction to mutual respect, featured in Manish Vaghasiya's family guidance seminars.",
       "steps": [
         {
           "stepNumber": 1,
@@ -513,8 +513,8 @@ export const articles: ArticleSummary[] = [
     "author": "Manish Vaghasiya",
     "manishPerspective": "Whenever a parent remarks, 'Look at Sharmaji's son who scored 98%,' they believe they are sparking healthy ambition. In my educational seminars across Gujarat, I repeatedly caution parents: social comparison does not inspire. It extinguishes natural curiosity and communicates a devastating message: 'We value an idealized stranger more than you.'",
     "originalFramework": {
-      "name": "The No-Comparison Emotional Protection Shield",
-      "tagline": "Guiding young learners against their own baseline rather than external peers.",
+      "name": "Breaking the Comparison Habit in Parenting",
+      "tagline": "Key reflections from Manish Vaghasiya's book 'જીવન જીતવું છે તો પરિવારથી શરૂઆત કરો' on nurturing individual potential without marks-based shame.",
       "steps": [
         {
           "stepNumber": 1,
@@ -651,19 +651,19 @@ export const articles: ArticleSummary[] = [
   },
   {
     "slug": "career-confusion-after-10th-and-12th",
-    "title": "Career Confusion After 10th & 12th: The 4-Step Clarity Compass — Manish Vaghasiya",
+    "title": "Career Confusion After 10th & 12th: Practical Decision Guidance — Manish Vaghasiya",
     "excerpt": "A practical decision-making roadmap for students and parents navigating stream selection dilemmas, overcoming herd mentality, and building sustainable career confidence after board exams.",
     "topic": "Students and Career Guidance",
     "audience": "Students & Parents",
     "readTime": "7 min read",
-    "leadMagnet": "Student Confidence Starter Guide",
+    "leadMagnet": "Student Mentorship & Confidence Guide",
     "publishedAt": "2026-07-16",
     "updatedAt": "2026-09-13",
     "author": "Manish Vaghasiya",
     "manishPerspective": "Every year following board exam announcements in Gujarat, thousands of families enter an acute panic. A massive percentage of students pick Science, Commerce, or Arts purely because of neighbor prestige or peer herds. Choosing a career to impress relatives is the quickest route to career burnout by age twenty-five.",
     "originalFramework": {
-      "name": "The 4-Step Career Clarity Compass",
-      "tagline": "Aligning natural aptitude, market reality, and personal stamina.",
+      "name": "Four Key Reflections for Career Decision Making",
+      "tagline": "A structured evaluation process taught across Manish Vaghasiya's youth guidance seminars to align aptitude with real-world stamina.",
       "steps": [
         {
           "stepNumber": 1,
@@ -750,12 +750,12 @@ export const articles: ArticleSummary[] = [
   },
   {
     "slug": "how-to-reduce-stress-before-exams",
-    "title": "How to Reduce Stress Before Exams: The 72-Hour Pre-Board Protocol — Manish Vaghasiya",
+    "title": "How to Reduce Stress Before Exams: A Practical 3-Day Preparation Approach — Manish Vaghasiya",
     "excerpt": "Immediate, actionable anxiety management for students facing board and competitive exams: physical grounding techniques, the 72-hour revision countdown, and sleep protection routines.",
     "topic": "Students and Career Guidance",
     "audience": "Students & Parents",
     "readTime": "6 min read",
-    "leadMagnet": "Student Confidence Starter Guide",
+    "leadMagnet": "Student Mentorship & Confidence Guide",
     "publishedAt": "2026-07-17",
     "updatedAt": "2026-09-13",
     "author": "Manish Vaghasiya",
@@ -811,12 +811,12 @@ export const articles: ArticleSummary[] = [
   },
   {
     "slug": "daily-habits-of-highly-focused-students",
-    "title": "Daily Habits of Highly Focused Students: The Consistency Playbook — Manish Vaghasiya",
+    "title": "Daily Habits of Highly Focused Students: Practical Routines for Study Focus — Manish Vaghasiya",
     "excerpt": "Practical systems for building unbreakable student focus: the 25-minute sprint methodology, eliminating digital friction, active recall routines, and cultivating daily discipline.",
     "topic": "Students and Career Guidance",
     "audience": "High School & College Students",
     "readTime": "6 min read",
-    "leadMagnet": "Student Confidence Starter Guide",
+    "leadMagnet": "Student Mentorship & Confidence Guide",
     "publishedAt": "2026-07-18",
     "updatedAt": "2026-09-13",
     "author": "Manish Vaghasiya",
@@ -885,7 +885,7 @@ export const articles: ArticleSummary[] = [
     "topic": "Students and Career Guidance",
     "audience": "Students & Young Adults",
     "readTime": "6 min read",
-    "leadMagnet": "Student Confidence Starter Guide",
+    "leadMagnet": "Student Mentorship & Confidence Guide",
     "publishedAt": "2026-07-19",
     "updatedAt": "2026-09-13",
     "author": "Manish Vaghasiya",
@@ -948,12 +948,12 @@ export const articles: ArticleSummary[] = [
   },
   {
     "slug": "handling-failure-in-business-and-career",
-    "title": "Handling Failure in Business and Career: The Bounce-Back Mindset — Manish Vaghasiya",
+    "title": "Handling Failure in Business and Career: Lessons on Resilience — Manish Vaghasiya",
     "excerpt": "Practical resilience for entrepreneurs, professionals, and business families navigating commercial setbacks: damage containment, preserving mental integrity, and rebuilding credibility.",
     "topic": "Students and Career Guidance",
     "audience": "Young Professionals & Entrepreneurs",
     "readTime": "6 min read",
-    "leadMagnet": "Student Confidence Starter Guide",
+    "leadMagnet": "Student Mentorship & Confidence Guide",
     "publishedAt": "2026-07-22",
     "updatedAt": "2026-09-13",
     "author": "Manish Vaghasiya",
@@ -1010,7 +1010,7 @@ export const articles: ArticleSummary[] = [
   },
   {
     "slug": "how-to-handle-anger-in-relationships",
-    "title": "How to Handle Anger in Relationships: The 3-Minute Circuit Breaker — Manish Vaghasiya",
+    "title": "How to Handle Anger in Relationships: Practical Steps to De-escalate Conflict — Manish Vaghasiya",
     "excerpt": "De-escalating domestic temper and reactive outbursts: the 3-minute physiological circuit breaker, avoiding destructive words, and transitioning from blame to calm communication.",
     "topic": "Family Relationships",
     "audience": "Couples & Families",
@@ -1194,118 +1194,6 @@ export const articles: ArticleSummary[] = [
         ]
       }
     ]
-  },
-  {
-    "slug": "building-emotional-intelligence-in-children",
-    "title": "Raising Emotionally Resilient Children in a High-Pressure World — Manish Vaghasiya",
-    "excerpt": "An introductory overview on understanding children's emotional states, encouraging healthy communication, and supporting resilience in everyday family life.",
-    "topic": "Parenting",
-    "audience": "Parents",
-    "readTime": "2 min read",
-    "leadMagnet": "Parenting Mistakes Gujarati Families Should Avoid",
-    "publishedAt": "2026-07-14",
-    "updatedAt": "2026-09-13",
-    "author": "Manish Vaghasiya",
-    "noIndex": true,
-    "manishPerspective": "Emotional resilience in children is nurtured when parents listen to feelings with patience rather than immediately scolding tears or frustration.",
-    "sections": [
-      {
-        "heading": "1. Emotional Regulation in Everyday Life",
-        "paragraphs": [
-          "Children experience intense emotional states without the adult vocabulary to express them. When parents offer calm validation, children learn to navigate stress with confidence."
-        ]
-      }
-    ],
-    "faqs": [
-      {
-        "question": "How do I respond when my child has a temper tantrum?",
-        "answer": "Stay calm and avoid shouting. Ensure their safety, wait for the emotional peak to subside, and then speak gently about what upset them."
-      }
-    ]
-  },
-  {
-    "slug": "mother-child-emotional-bonding-habits",
-    "title": "Mother & Child Emotional Bonding: The Evening Connection — Manish Vaghasiya",
-    "excerpt": "Short daily rituals for mothers to maintain warmth and open communication with children amid busy school and family routines.",
-    "topic": "Parenting",
-    "audience": "Mothers & Parents",
-    "readTime": "2 min read",
-    "leadMagnet": "Parenting Mistakes Gujarati Families Should Avoid",
-    "publishedAt": "2026-07-20",
-    "updatedAt": "2026-09-13",
-    "author": "Manish Vaghasiya",
-    "noIndex": true,
-    "manishPerspective": "Ten minutes of dedicated, unhurried listening before bedtime provides children with the emotional security they need to navigate school challenges.",
-    "sections": [
-      {
-        "heading": "1. Nurturing Daily Warmth",
-        "paragraphs": [
-          "Simple habits like reading together or sharing tea without devices create lifelong memories of safety and affection."
-        ]
-      }
-    ],
-    "faqs": [
-      {
-        "question": "How can working mothers maintain bonding with limited time?",
-        "answer": "Consistency matters more than hours. Ten minutes of completely focused, distraction-free connection every evening fosters deep trust."
-      }
-    ]
-  },
-  {
-    "slug": "mastering-time-management-for-board-exams",
-    "title": "Board Exam Time Mastery: The 3-Block Schedule — Manish Vaghasiya",
-    "excerpt": "A structured revision schedule framework for 10th and 12th board exam students balancing coaching, school, and self-study.",
-    "topic": "Students and Career Guidance",
-    "audience": "Students",
-    "readTime": "2 min read",
-    "leadMagnet": "Student Confidence Starter Guide",
-    "publishedAt": "2026-07-21",
-    "updatedAt": "2026-09-13",
-    "author": "Manish Vaghasiya",
-    "noIndex": true,
-    "manishPerspective": "Managing exam time is not about studying 16 hours a day; it is about allocating your highest-energy hours to your most challenging subjects.",
-    "sections": [
-      {
-        "heading": "1. The 3-Block Daily System",
-        "paragraphs": [
-          "Divide your revision into Morning Conceptual Mastery, Afternoon Problem Solving, and Evening Recall to prevent cognitive fatigue."
-        ]
-      }
-    ],
-    "faqs": [
-      {
-        "question": "What is the best time for revising difficult subjects?",
-        "answer": "Early morning hours when cognitive energy is fresh and environmental distractions are minimal."
-      }
-    ]
-  },
-  {
-    "slug": "mindset-shift-from-fear-to-growth",
-    "title": "Transforming Fear into Growth: Mental Grounding Principles — Manish Vaghasiya",
-    "excerpt": "A brief guide on reframing uncertainty, moving past fear of failure, and adopting constructive perspective in family and career decisions.",
-    "topic": "Family Relationships",
-    "audience": "General Readers",
-    "readTime": "2 min read",
-    "leadMagnet": "21 Family Communication Tips",
-    "publishedAt": "2026-07-26",
-    "updatedAt": "2026-09-13",
-    "author": "Manish Vaghasiya",
-    "noIndex": true,
-    "manishPerspective": "When we view challenges as opportunities to develop character rather than personal threats, anxiety transforms into constructive action.",
-    "sections": [
-      {
-        "heading": "1. Reframing Everyday Obstacles",
-        "paragraphs": [
-          "Shifting mental focus from what could go wrong to what practical step can be taken today restores peace and purpose."
-        ]
-      }
-    ],
-    "faqs": [
-      {
-        "question": "How do I stop overthinking small decisions?",
-        "answer": "Set a 10-minute decision limit, gather essential facts, and take a practical step. Clarity comes from action, not endless rumination."
-      }
-    ]
   }
 ];
 
@@ -1314,7 +1202,7 @@ export const topicHubs: TopicHub[] = [
     "slug": "parenting",
     "title": "Parenting",
     "description": "Supportive, practical guidance from Manish Vaghasiya on understanding children, positive discipline, managing screens, and communication at home.",
-    "pillarArticleSlug": "what-15-years-of-parent-teen-counseling-taught-me",
+    "pillarArticleSlug": "what-years-of-guiding-parents-and-teenagers-taught-me",
     "resourceTitle": "Parenting Mistakes Gujarati Families Should Avoid",
     "conversionTitle": "Parenting Workshop",
     "supportingArticleSlugs": [
@@ -1341,7 +1229,7 @@ export const topicHubs: TopicHub[] = [
     "title": "Students and Career Guidance",
     "description": "Confidence reset frameworks, career clarity compass, exam stress decompression, and self-discipline strategies developed by Manish Vaghasiya.",
     "pillarArticleSlug": "what-i-learned-from-talking-to-500-students-about-failure",
-    "resourceTitle": "Student Confidence Starter Guide",
+    "resourceTitle": "Student Mentorship & Confidence Guide",
     "conversionTitle": "Student Seminar Program",
     "supportingArticleSlugs": [
       "career-confusion-after-10th-and-12th",
@@ -1356,10 +1244,15 @@ export const topicHubs: TopicHub[] = [
 export function getArticleBySlug(slug: string) {
   // Backward compatibility & permanent merged redirects/matches
   const slugAliases: Record<string, string> = {
-    'how-parents-can-better-understand-teenagers': 'what-15-years-of-parent-teen-counseling-taught-me',
+    'what-15-years-of-parent-teen-counseling-taught-me': 'what-years-of-guiding-parents-and-teenagers-taught-me',
+    'how-parents-can-better-understand-teenagers': 'what-years-of-guiding-parents-and-teenagers-taught-me',
+    'parent-teen-communication-rules': 'what-years-of-guiding-parents-and-teenagers-taught-me',
+    'mother-child-emotional-bonding-habits': 'what-years-of-guiding-parents-and-teenagers-taught-me',
     'how-students-can-build-confidence-after-failure': 'what-i-learned-from-talking-to-500-students-about-failure',
-    'parent-teen-communication-rules': 'what-15-years-of-parent-teen-counseling-taught-me',
     'self-discipline-habits-for-students': 'daily-habits-of-highly-focused-students',
+    'mastering-time-management-for-board-exams': 'daily-habits-of-highly-focused-students',
+    'building-emotional-intelligence-in-children': 'common-parenting-mistakes-in-indian-homes',
+    'mindset-shift-from-fear-to-growth': 'handling-failure-in-business-and-career',
   }
   const resolvedSlug = slugAliases[slug] || slug
   return articles.find((article) => article.slug === resolvedSlug)

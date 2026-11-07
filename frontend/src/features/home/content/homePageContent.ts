@@ -4,14 +4,14 @@ export const homeHero = {
   eyebrow: 'Gujarati-first life guidance platform',
   title: 'Practical guidance for students, parents, and families from Manish Vaghasiya.',
   description:
-    "Built from Manish Vaghasiya's 20+ years of public counseling authority, this platform brings together original frameworks, seminar case studies, free PDF worksheets, and booking pathways in one trusted place.",
+    "Built from Manish Vaghasiya's 20+ years of public speaking, student mentorship, and family guidance, this platform brings together his published Gujarati books, authentic keynote talks, practical articles, and direct seminar booking pathways.",
   primaryCta: {
     label: 'Explore Topics',
     to: routePaths.topics,
   },
   secondaryCta: {
-    label: 'Get Free Resources',
-    to: routePaths.studentGuide,
+    label: 'Explore Student Guidance',
+    to: '/topics/students-and-career-guidance',
   },
 }
 
@@ -26,7 +26,7 @@ export const audiencePaths = [
   {
     title: 'For Students',
     description:
-      'Confidence reset frameworks, exam anxiety elimination, deep focus habits, and career clarity for teenagers and young adults.',
+      'Confidence reset frameworks, handling exam stress, building deep focus habits, and career clarity for teenagers and young adults.',
     cta: 'Explore student guidance',
     to: '/topics/students-and-career-guidance',
   },
@@ -40,7 +40,7 @@ export const audiencePaths = [
   {
     title: 'For Families',
     description:
-      'Relationship repair protocols around mutual respect, conflict de-escalation, marital harmony, and joint family peace.',
+      'Practical perspectives on mutual respect, conflict de-escalation, marital harmony, and joint family peace.',
     cta: 'View family hub',
     to: '/topics/family-relationships',
   },
@@ -61,19 +61,19 @@ export const featuredLessons = [
 
 export const homeResources = [
   {
-    title: 'Student Confidence Starter Guide',
-    description: 'A practical free guide for students facing self-doubt, exam pressure, or study stagnation.',
-    to: routePaths.studentGuide,
+    title: 'Student & Career Guidance Hub',
+    description: 'A practical guidance hub for students facing self-doubt, exam pressure, or study stagnation.',
+    to: '/topics/students-and-career-guidance',
   },
   {
-    title: '21 Family Communication Tips',
-    description: 'A practical framework designed to resolve misunderstandings and build everyday warmth at home.',
-    to: routePaths.resources,
+    title: 'Parenting Guidance Hub',
+    description: 'Actionable guidance helping parents understand modern youth and communicate without shouting.',
+    to: '/topics/parenting',
   },
   {
-    title: 'Parenting Mistakes Gujarati Families Should Avoid',
-    description: 'An empathetic, actionable guide helping parents understand modern youth and communicate without shouting.',
-    to: routePaths.resources,
+    title: 'Family Guidance Hub',
+    description: 'Perspectives on resolving misunderstandings and building everyday warmth at home.',
+    to: '/topics/family-relationships',
   },
 ] as const
 
@@ -81,34 +81,16 @@ export const programHighlights = [
   {
     title: 'Student Seminars',
     description:
-      'Keynote programs focused on confidence reset, self-discipline, exam stress elimination, direction, and personal responsibility.',
+      'Keynote programs focused on confidence reset, self-discipline, handling exam stress, direction, and personal responsibility.',
   },
   {
     title: 'Parenting Workshops',
     description:
-      'Transformational sessions that teach the Listen First, Guide Second protocol, reduce conflict, and support teenagers with emotional safety.',
+      'Mentorship sessions that teach listening first, guidance second, reducing conflict, and supporting teenagers with emotional safety.',
   },
   {
     title: 'Family Guidance Programs',
     description:
-      'Practical counseling sessions on trust, mutual respect, anger de-escalation, and healthier multi-generational family culture.',
-  },
-] as const
-
-export const testimonials = [
-  {
-    quote:
-      'Manish Bhai’s seminar in Surat completely changed how I talk to my teenage son. The shouting stopped, and genuine friendship began.',
-    source: 'Bhavna Patel — Parent, Surat',
-  },
-  {
-    quote:
-      'After failing my entrance test, I was depressed and hopeless. Reading Manish Sir’s 5-Step Confidence Reset gave me the courage to bounce back stronger.',
-    source: 'Keval Shah — Engineering Student, Ahmedabad',
-  },
-  {
-    quote:
-      'His keynote session for our school was extraordinary. Students, faculty, and parents left the auditorium deeply inspired and united.',
-    source: 'Dr. N. K. Mehta — School Principal & Educational Director',
+      'Practical guidance sessions on trust, mutual respect, anger de-escalation, and healthier multi-generational family culture.',
   },
 ] as const

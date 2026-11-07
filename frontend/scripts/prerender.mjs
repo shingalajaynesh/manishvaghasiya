@@ -42,7 +42,7 @@ const topicHubs = [
     slug: 'parenting',
     title: 'Parenting',
     description: 'Supportive, practical guidance from Manish Vaghasiya on understanding children, positive discipline, managing screens, and communication at home.',
-    pillarArticleSlug: 'what-15-years-of-parent-teen-counseling-taught-me',
+    pillarArticleSlug: 'what-years-of-guiding-parents-and-teenagers-taught-me',
     supportingArticleSlugs: [
       'how-parents-can-stop-comparing-children',
       'common-parenting-mistakes-in-indian-homes',
@@ -134,7 +134,7 @@ const legalPages = [
     description: 'Learn how our articles, guides, and educational materials are researched, written, and verified for quality.',
     sections: [
       { heading: '1. Editorial Mission & E-E-A-T Standards', body: 'Our platform publishes high-value, practical life guidance for students, parents, and families. Every piece of content is created to address genuine audience questions surrounding youth confidence, family harmony, parenting dynamics, and personal development.' },
-      { heading: '2. Originality and Integrity', body: 'We strictly reject mass-produced AI content, scraped materials, and repetitive keyword-stuffed articles. Content is authored and thoroughly reviewed to ensure cultural resonance, emotional responsibility, and practical utility.' },
+      { heading: '2. Content Authorship & Editorial Workflow', body: 'Articles and educational guides draw directly upon Manish Vaghasiya\'s Gujarati seminar teachings, book insights, and real-world mentorship notes. Because the original discourses and notes are in Gujarati, content is translated and structured into English using editorial and AI-assisted drafting tools, followed by rigorous human review for factual accuracy, cultural resonance, and practical life utility.' },
       { heading: '3. Content Review and Revision Cycle', body: 'Articles and topic hubs undergo periodic editorial review to reflect current guidance, updated study methodologies, and audience feedback. Publication and last-updated timestamps are displayed on all articles to ensure transparency.' },
       { heading: '4. Editorial Independence', body: 'Our editorial advice is formulated independently of commercial partnerships. Educational recommendations are based entirely on merit, practical value, and relevance to reader well-being.' },
     ],
@@ -145,7 +145,7 @@ const legalPages = [
     title: 'Accountability and procedures for content accuracy.',
     description: 'How we handle factual corrections, update article timestamps, and review reader reports.',
     sections: [
-      { heading: '1. Commitment to Accuracy', body: 'We strive for meticulous accuracy in all published articles, statistical references, psychological frameworks, and educational advice.' },
+      { heading: '1. Commitment to Accuracy', body: 'We strive for meticulous accuracy in all published articles, practical guidance frameworks, and educational advice.' },
       { heading: '2. Correction Reporting Process', body: 'If you identify any factual error, broken link, or outdated information in our content, please notify us at manishvaghasiya.tech@gmail.com with the subject line "Editorial Correction Report". Our editorial team investigates and updates verified discrepancies within 48 hours.' },
       { heading: '3. Transparent Changelogs and Updates', body: 'When substantive factual corrections are made to an article, the article displays an updated timestamp to reflect the revision date clearly.' },
     ],
@@ -359,7 +359,7 @@ const homeContent = `
       <p style="font-size:18px;line-height:1.7;color:#594f44;max-width:800px;margin-bottom:28px;">Manish Vaghasiya provides field-tested guidance on adolescent empathy, student exam confidence, parenting without conflict, and rebuilding deep trust in Indian households. Delivering practical mentorship and life guidance across schools, colleges, and public assemblies for over two decades.</p>
       <div style="display:flex;gap:16px;flex-wrap:wrap;">
         <a href="/resources" style="display:inline-block;background:#d4a017;color:#fff;font-weight:700;padding:14px 28px;border-radius:12px;text-decoration:none;">Buy Official E-Book (₹199)</a>
-        <a href="/blog" style="display:inline-block;background:#fff;border:1px solid #d5cec5;color:#2c2621;font-weight:600;padding:14px 28px;border-radius:12px;text-decoration:none;">Explore 20+ Master Guides</a>
+        <a href="/blog" style="display:inline-block;background:#fff;border:1px solid #d5cec5;color:#2c2621;font-weight:600;padding:14px 28px;border-radius:12px;text-decoration:none;">Explore 14 Comprehensive Guides</a>
         <a href="/about" style="display:inline-block;background:#fff;border:1px solid #d5cec5;color:#2c2621;font-weight:600;padding:14px 28px;border-radius:12px;text-decoration:none;">About Manish Vaghasiya</a>
       </div>
     </div>
@@ -398,7 +398,7 @@ const homeContent = `
       `).join('')}
     </div>
     <div style="text-align:center;margin-top:32px;">
-      <a href="/blog" style="display:inline-block;background:#2c2621;color:#fff;font-weight:700;padding:12px 24px;border-radius:10px;text-decoration:none;">View All 20 Articles in Library</a>
+      <a href="/blog" style="display:inline-block;background:#2c2621;color:#fff;font-weight:700;padding:12px 24px;border-radius:10px;text-decoration:none;">View All 14 Guides in Library</a>
     </div>
   </section>
 `
@@ -422,7 +422,7 @@ const aboutContent = `
       <p>For more than twenty years, Manish Vaghasiya has devoted his life to addressing the emotional, psychological, and relational challenges faced by modern Indian families. In a world characterized by rapid technological disruption and academic competition, Manish Bhai's mission is to restore warmth, mutual respect, and unshakeable self-belief inside every household.</p>
       
       <h2 style="font-size:24px;font-family:'Outfit',sans-serif;color:#201c18;margin-top:24px;">2. Two Decades of Keynote Seminars and Workshops</h2>
-      <p>From prestigious auditoriums in Surat, Ahmedabad, and Rajkot to educational institutions, corporate conventions, and rural youth camps, Manish Vaghasiya has conducted keynote seminars and workshops for over two decades. His keynote speeches combine deep psychological insight with culturally resonant Gujarati storytelling, providing actionable frameworks that resonate with youth, parents, and elders alike.</p>
+      <p>From prestigious auditoriums in Surat, Ahmedabad, and Rajkot to educational institutions, corporate conventions, and rural youth camps, Manish Vaghasiya has conducted keynote seminars and workshops for over two decades. His keynote speeches combine deep practical insight with culturally resonant Gujarati storytelling, providing actionable frameworks that resonate with youth, parents, and elders alike.</p>
 
       <h2 style="font-size:24px;font-family:'Outfit',sans-serif;color:#201c18;margin-top:24px;">3. Published Works and Guidance Outreach</h2>
       <p>Manish Vaghasiya is the author of master life guidance e-books, including <em>"Jivan Jitvu Che To Parivar Thi Sharu Karo"</em> and <em>"Man Haryu To Badhu Haryu"</em>. Connecting with an active Gujarati-speaking community across social platforms (@manishvaghasiya01), his video lessons and guidance articles support households worldwide.</p>
@@ -481,7 +481,7 @@ writeStaticRoute('blog', buildPageHtml({
   mainContent: blogIndexContent,
 }))
 
-// 4. All 20 Individual Blog Articles
+// 4. All 14 Individual Blog Articles
 articles.forEach(art => {
   const canonicalUrl = `https://www.manishvaghasiya.com/blog/${art.slug}`
   
@@ -781,7 +781,7 @@ const photosContent = `
   <section style="margin-bottom:48px;">
     <span style="color:#c0471b;font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:1px;">Event Gallery</span>
     <h1 style="font-family:'Outfit',sans-serif;font-size:38px;margin:8px 0 16px;">Stage Keynotes & Seminar Gallery</h1>
-    <p style="font-size:18px;line-height:1.7;color:#594f44;max-width:800px;margin-bottom:36px;">Memorable moments from keynote seminars, youth workshops, and family counseling conventions delivered across India over two decades.</p>
+    <p style="font-size:18px;line-height:1.7;color:#594f44;max-width:800px;margin-bottom:36px;">Memorable moments from keynote seminars, youth workshops, and family guidance conventions delivered across India over two decades.</p>
 
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px;">
       <div style="border:1px solid #e8e2d9;background:#fff;border-radius:16px;overflow:hidden;padding:16px;">
@@ -810,64 +810,99 @@ writeStaticRoute('photos', buildPageHtml({
 // 8. Resources / E-Book Store Page
 const resourcesContent = `
   <section style="margin-bottom:48px;">
-    <span style="color:#c0471b;font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:1px;">Official Publications</span>
-    <h1 style="font-family:'Outfit',sans-serif;font-size:38px;margin:8px 0 16px;">Official E-Books & Student Starter Guides</h1>
-    <p style="font-size:18px;line-height:1.7;color:#594f44;max-width:800px;margin-bottom:36px;">Instant digital access to Manish Vaghasiya's acclaimed Gujarati life mastery e-books, printable worksheets, and study scorecards.</p>
+    <span style="color:#c0471b;font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:1px;">Official Gujarati Master E-Books</span>
+    <h1 style="font-family:'Outfit',sans-serif;font-size:38px;margin:8px 0 16px;">Official E-Book Store & Master Editions</h1>
+    <p style="font-size:18px;line-height:1.7;color:#594f44;max-width:800px;margin-bottom:36px;">Instant digital access to Manish Vaghasiya's acclaimed Gujarati master publications with high-resolution offline PDF download and web reader access.</p>
 
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:28px;">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:28px;">
       <div style="border:1px solid #e8e2d9;background:#fff;border-radius:20px;padding:32px;box-shadow:0 2px 8px rgba(0,0,0,0.03);">
-        <span style="background:#d4a017;color:#fff;font-weight:700;font-size:11px;padding:3px 10px;border-radius:999px;text-transform:uppercase;">Official E-Book</span>
-        <h2 style="font-family:'Outfit',sans-serif;font-size:24px;margin:12px 0 8px;">Jivan Jitvu Che To Parivar Thi Sharu Karo</h2>
-        <p style="font-size:14px;line-height:1.6;color:#594f44;margin-bottom:16px;">A comprehensive, 180-page life guidance master book on resolving intergenerational family friction, fostering marital love, and anchoring domestic peace.</p>
+        <span style="background:#d4a017;color:#fff;font-weight:700;font-size:11px;padding:3px 10px;border-radius:999px;text-transform:uppercase;">Book 1 • Official Edition</span>
+        <h2 style="font-family:'Outfit',sans-serif;font-size:22px;margin:12px 0 8px;">જીવન જીતવું છે તો પરિવારથી શરૂઆત કરો</h2>
+        <p style="font-size:14px;line-height:1.6;color:#594f44;margin-bottom:16px;">A comprehensive, 276-page master handbook on family harmony, youth parenting, and emotional resilience by Manish Vaghasiya.</p>
         <p style="font-size:18px;font-weight:700;color:#201c18;margin-bottom:16px;">Price: ₹199 <span style="font-size:13px;color:#8c8275;font-weight:normal;">(Instant PDF Delivery)</span></p>
-        <a href="/contact" style="display:inline-block;background:#d4a017;color:#fff;font-weight:700;padding:10px 20px;border-radius:10px;text-decoration:none;">Buy Digital Edition →</a>
+        <a href="/resources" style="display:inline-block;background:#d4a017;color:#fff;font-weight:700;padding:10px 20px;border-radius:10px;text-decoration:none;">Buy Master E-Book (₹199) →</a>
       </div>
 
       <div style="border:1px solid #e8e2d9;background:#fff;border-radius:20px;padding:32px;box-shadow:0 2px 8px rgba(0,0,0,0.03);">
-        <span style="background:#feebe6;color:#c0471b;font-weight:700;font-size:11px;padding:3px 10px;border-radius:999px;text-transform:uppercase;">Free Starter Guide</span>
-        <h2 style="font-family:'Outfit',sans-serif;font-size:24px;margin:12px 0 8px;">Student Confidence Starter Guide</h2>
-        <p style="font-size:14px;line-height:1.6;color:#594f44;margin-bottom:16px;">A practical 5-step roadmap for students to beat procrastination, manage exam stress, and establish focused daily study momentum.</p>
-        <p style="font-size:18px;font-weight:700;color:#201c18;margin-bottom:16px;">Price: FREE <span style="font-size:13px;color:#8c8275;font-weight:normal;">(Instant Download)</span></p>
-        <a href="/resources/student-confidence-starter-guide" style="display:inline-block;background:#c0471b;color:#fff;font-weight:700;padding:10px 20px;border-radius:10px;text-decoration:none;">Download Free Guide →</a>
+        <span style="background:#1d39c4;color:#fff;font-weight:700;font-size:11px;padding:3px 10px;border-radius:999px;text-transform:uppercase;">Book 2 • Mindset Master</span>
+        <h2 style="font-family:'Outfit',sans-serif;font-size:22px;margin:12px 0 8px;">મન હાર્યું તો બધું હાર્યું</h2>
+        <p style="font-size:14px;line-height:1.6;color:#594f44;margin-bottom:16px;">A 150-page master handbook on mental toughness, conquering chronic overthinking, and building inner confidence.</p>
+        <p style="font-size:18px;font-weight:700;color:#201c18;margin-bottom:16px;">Price: ₹199 <span style="font-size:13px;color:#8c8275;font-weight:normal;">(Instant PDF Delivery)</span></p>
+        <a href="/resources" style="display:inline-block;background:#1d39c4;color:#fff;font-weight:700;padding:10px 20px;border-radius:10px;text-decoration:none;">Buy Master E-Book (₹199) →</a>
+      </div>
+
+      <div style="border:1px solid #e8e2d9;background:#fff;border-radius:20px;padding:32px;box-shadow:0 2px 8px rgba(0,0,0,0.03);">
+        <span style="background:#c0471b;color:#fff;font-weight:700;font-size:11px;padding:3px 10px;border-radius:999px;text-transform:uppercase;">Official 2-Book Pack</span>
+        <h2 style="font-family:'Outfit',sans-serif;font-size:22px;margin:12px 0 8px;">બંને માસ્ટર પુસ્તકો બંડલ</h2>
+        <p style="font-size:14px;line-height:1.6;color:#594f44;margin-bottom:16px;">Get both master editions (426 total pages) with instant PDF downloads and lifetime interactive web reader access.</p>
+        <p style="font-size:18px;font-weight:700;color:#201c18;margin-bottom:16px;">Price: ₹349 <span style="font-size:13px;color:#8c8275;font-weight:normal;">(Complete Master Library)</span></p>
+        <a href="/resources" style="display:inline-block;background:#c0471b;color:#fff;font-weight:700;padding:10px 20px;border-radius:10px;text-decoration:none;">Get Both Books (₹349) →</a>
       </div>
     </div>
   </section>
 `
 
 writeStaticRoute('resources', buildPageHtml({
-  title: 'Official E-Book Store & Student Guides | Manish Vaghasiya',
-  description: 'Purchase official digital e-books and download free student confidence starter guides by Manish Vaghasiya.',
+  title: 'Official Gujarati Master E-Books Store | Manish Vaghasiya',
+  description: 'Buy and download official Gujarati master e-books by Manish Vaghasiya: Jivan Jitvu Che To Parivar Thi Sharu Karo and Man Haryu To Badhu Haryu.',
   canonicalUrl: 'https://www.manishvaghasiya.com/resources',
   mainContent: resourcesContent,
 }))
 
-// 9. Lead Magnet Landing Page
-const leadMagnetContent = `
-  <section style="max-width:800px;margin:0 auto;text-align:center;">
-    <span style="background:#feebe6;color:#c0471b;font-weight:700;font-size:12px;padding:4px 14px;border-radius:999px;text-transform:uppercase;">Free Educational Resource</span>
-    <h1 style="font-family:'Outfit',sans-serif;font-size:38px;margin:16px 0;">Student Confidence Starter Guide</h1>
-    <p style="font-size:18px;line-height:1.7;color:#594f44;margin-bottom:32px;">A practical, field-tested mentorship toolkit designed for students and parents to eliminate exam panic, defeat procrastination, and build daily study momentum.</p>
+// 9b. Dedicated Book Landing Pages
+const bookLandingPages = [
+  {
+    slug: 'jivan-jitvu-che',
+    title: 'જીવન જીતવું છે તો પરિવારથી શરૂઆત કરો | Official Gujarati E-Book | Manish Vaghasiya',
+    description: 'Buy official Gujarati master e-book by Manish Vaghasiya: Jivan Jitvu Che To Parivar Thi Sharu Karo. 276 pages on family harmony, parenting, and youth guidance.',
+    price: 199,
+    pages: 276,
+    gujaratiTitle: 'જીવન જીતવું છે તો પરિવારથી શરૂઆત કરો',
+    subtitle: 'A 276-Page Master Handbook on Family Harmony & Parenting',
+  },
+  {
+    slug: 'man-haryu-to-badhu-haryu',
+    title: 'મન હાર્યું તો બધું હાર્યું | Official Gujarati E-Book | Manish Vaghasiya',
+    description: 'Buy official Gujarati master guide by Manish Vaghasiya: Man Haryu To Badhu Haryu. 150 pages on conquering overthinking, mental toughness, and resilience.',
+    price: 199,
+    pages: 150,
+    gujaratiTitle: 'મન હાર્યું તો બધું હાર્યું',
+    subtitle: 'A 150-Page Master Guide to Mental Toughness & Confidence',
+  },
+  {
+    slug: 'combo-bundle',
+    title: 'બંને માસ્ટર પુસ્તકો બંડલ (Complete Collection) | Manish Vaghasiya',
+    description: 'Complete 2-Book Gujarati master collection by Manish Vaghasiya: Jivan Jitvu Che + Man Haryu To Badhu Haryu. 426 pages total.',
+    price: 349,
+    pages: 426,
+    gujaratiTitle: 'બંને માસ્ટર પુસ્તકો બંડલ',
+    subtitle: 'Complete 2-Book Collection (426 Pages Total)',
+  },
+]
 
-    <div style="background:#fff;border:1px solid #e8e2d9;border-radius:20px;padding:36px;text-align:left;margin-bottom:32px;">
-      <h2 style="font-family:'Outfit',sans-serif;font-size:22px;margin-top:0;">What You Will Learn Inside This Guide:</h2>
-      <ul style="font-size:15px;line-height:1.8;color:#433c34;padding-left:20px;">
-        <li>The 5-Minute Momentum Rule to start studying difficult subjects effortlessly.</li>
-        <li>How to eliminate smartphone distractions and enter deep cognitive focus.</li>
-        <li>Active Recall techniques that double memory retention in half the time.</li>
-        <li>The 3-minute calming breathing exercise to halt panic during exam hall pressure.</li>
-      </ul>
-    </div>
-
-    <a href="/contact" style="display:inline-block;background:#c0471b;color:#fff;font-weight:700;padding:14px 32px;border-radius:12px;text-decoration:none;font-size:16px;">Request Free Copy via Email</a>
-  </section>
-`
-
-writeStaticRoute('resources/student-confidence-starter-guide', buildPageHtml({
-  title: 'Free Student Confidence Starter Guide | Manish Vaghasiya',
-  description: 'Download the free Student Confidence Starter Guide with actionable study frameworks and exam stress relief techniques.',
-  canonicalUrl: 'https://www.manishvaghasiya.com/resources/student-confidence-starter-guide',
-  mainContent: leadMagnetContent,
-}))
+bookLandingPages.forEach((b) => {
+  const content = `
+    <section style="max-width:880px;margin:0 auto;">
+      <span style="color:#c0471b;font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:1px;">Official Gujarati Master E-Book</span>
+      <h1 style="font-family:'Outfit',sans-serif;font-size:36px;margin:8px 0 16px;">${b.gujaratiTitle}</h1>
+      <p style="font-size:18px;line-height:1.7;color:#594f44;margin-bottom:24px;">${b.subtitle}</p>
+      <div style="background:#fff;border:1px solid #e8e2d9;border-radius:20px;padding:32px;box-shadow:0 2px 8px rgba(0,0,0,0.03);">
+        <p style="font-size:24px;font-weight:800;color:#c0471b;margin-bottom:12px;">Price: ₹${b.price} <span style="font-size:14px;color:#8c8275;font-weight:normal;">(Instant PDF & Web Reader Access)</span></p>
+        <p style="font-size:15px;line-height:1.7;color:#594f44;margin-bottom:24px;">${b.description}</p>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;">
+          <a href="/books/${b.slug}" style="display:inline-block;background:#c0471b;color:#fff;font-weight:700;padding:12px 24px;border-radius:10px;text-decoration:none;">Buy Official Master E-Book (₹${b.price}) →</a>
+          <a href="/reader/${b.slug}" style="display:inline-block;background:#faf8f5;border:1px solid #d4a017;color:#c0471b;font-weight:700;padding:12px 24px;border-radius:10px;text-decoration:none;">Preview First 15 Pages Free →</a>
+        </div>
+      </div>
+    </section>
+  `
+  writeStaticRoute(`books/${b.slug}`, buildPageHtml({
+    title: b.title,
+    description: b.description,
+    canonicalUrl: `https://www.manishvaghasiya.com/books/${b.slug}`,
+    mainContent: content,
+  }))
+})
 
 // 10. Contact Page
 const contactContent = `
@@ -1057,7 +1092,7 @@ const speakingHistoryContent = `
 
         <div style="background:#faf8f5;border:1px solid #eee8df;border-radius:16px;padding:24px;">
           <h3 style="font-family:'Outfit',sans-serif;font-size:20px;margin:0 0 6px;color:#201c18;">મન હાર્યું તો બધું હાર્યું</h3>
-          <p style="font-size:12px;font-weight:700;color:#1d39c4;margin-bottom:10px;">250+ Pages • Master Guide on Mental Resilience</p>
+          <p style="font-size:12px;font-weight:700;color:#1d39c4;margin-bottom:10px;">150 Pages • Master Guide on Mental Resilience</p>
           <p style="font-size:14px;line-height:1.6;color:#594f44;margin-bottom:16px;">Overcoming chronic overthinking, recovering self-belief after setbacks, and building unbreakable daily focus routines.</p>
           <a href="/reader/man-haryu-to-badhu-haryu" style="color:#1d39c4;font-weight:700;text-decoration:none;font-size:14px;">Look Inside Preview →</a>
         </div>
@@ -1087,7 +1122,7 @@ writeStatic404()
 const staticRedirects = [
   {
     source: 'blog/how-parents-can-better-understand-teenagers',
-    destination: 'https://www.manishvaghasiya.com/blog/what-15-years-of-parent-teen-counseling-taught-me',
+    destination: 'https://www.manishvaghasiya.com/blog/what-years-of-guiding-parents-and-teenagers-taught-me',
     title: 'What Years of Guiding Parents and Teenagers Taught Me About Family Communication',
   },
   {

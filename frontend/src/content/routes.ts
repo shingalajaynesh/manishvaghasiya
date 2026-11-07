@@ -7,6 +7,8 @@ export const routePaths = {
   videos: '/videos',
   resources: '/resources',
   ebooks: '/resources',
+  books: '/resources',
+  bookDetail: '/books/:slug',
   dashboard: '/dashboard',
   reader: '/reader/:bookId',
   signIn: '/sign-in',

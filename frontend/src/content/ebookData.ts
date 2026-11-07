@@ -134,7 +134,7 @@ export const EBOOKS_DATA: Record<string, EbookFullData> = {
     title: 'મન હાર્યું તો બધું હાર્યું',
     subtitle: 'Man Haryu To Badhu Haryu',
     author: 'મનીષ વાઘાણિયા (Manish Vaghasiya)',
-    totalPages: 250,
+    totalPages: 150,
     coverImage: '/books/images/Man-Haryu-To-Badhu-Haryu_Gujarati_Master.png',
     badge: 'MINDSET & CONFIDENCE MASTER',
     description: 'માનસિક મજબૂતી, આત્મવિશ્વાસ અને પડકારો સામે હિંમત રાખવાનું માસ્ટર ગાઇડ.',

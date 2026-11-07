@@ -22,7 +22,8 @@ import {
 import { Button, Drawer, Tooltip, notification, Spin, Tag, Modal, Input } from 'antd'
 import * as pdfjsLib from 'pdfjs-dist'
 import { SeoHead } from '../../shared/components/site/SeoHead'
-import { isBookOwned, syncUserPurchasesFromBackend } from '../../shared/lib/userPurchases'
+import { isBookOwned, syncUserPurchasesFromBackend, getDownloadToken } from '../../shared/lib/userPurchases'
+import { API_URL } from '../../shared/lib/api'
 import { RazorpayCheckout } from '../../shared/components/payment/RazorpayCheckout'
 
 // Set worker source for pdfjs-dist from jsdelivr CDN safely
@@ -53,7 +54,7 @@ const PDF_FILES: Record<
     subtitle: 'Jivan Jitvu Che To Parivar Thi Sharu Karo',
     price: 199,
     totalPages: 276,
-    path: '/books/pdf/Jivan-Jitvu-Che-To-Parivar-Thi-Sharu-Karo_Gujarati_Master.pdf',
+    path: '/books/pdf/Jivan-Jitvu-Che-To-Parivar-Thi-Sharu-Karo_Sample_Preview.pdf',
     coverImage: '/books/images/Jivan-Jitvu-Che-To-Parivar-Thi-Sharu-Karo_Gujarati.png',
     description: 'વિદ્યાર્થી, માતા-પિતા અને દરેક પરિવાર માટે જીવન બદલતા ૧૨ પાઠ. A 276-page master handbook.',
   },
@@ -62,8 +63,8 @@ const PDF_FILES: Record<
     title: 'મન હાર્યું તો બધું હાર્યું',
     subtitle: 'Man Haryu To Badhu Haryu',
     price: 199,
-    totalPages: 250,
-    path: '/books/pdf/Man-Haryu-To-Badhu-Haryu_Gujarati_Master.pdf',
+    totalPages: 150,
+    path: '/books/pdf/Man-Haryu-To-Badhu-Haryu_Sample_Preview.pdf',
     coverImage: '/books/images/Man-Haryu-To-Badhu-Haryu_Gujarati_Master.png',
     description: 'માનસિક મજબૂતી, આત્મવિશ્વાસ અને પડકારો સામે હિંમત રાખવાનું માસ્ટર ગાઇડ.',
   },
@@ -73,7 +74,7 @@ const PDF_FILES: Record<
     subtitle: 'Master Gujarati E-Book Edition',
     price: 349,
     totalPages: 276,
-    path: '/books/pdf/Jivan-Jitvu-Che-To-Parivar-Thi-Sharu-Karo_Gujarati_Master.pdf',
+    path: '/books/pdf/Jivan-Jitvu-Che-To-Parivar-Thi-Sharu-Karo_Sample_Preview.pdf',
     coverImage: '/books/images/Jivan-Jitvu-Che-To-Parivar-Thi-Sharu-Karo_Gujarati.png',
     description: 'Complete family and mindset master e-book collection by Manish Vaghasiya.',
   },
@@ -319,16 +320,20 @@ export function EbookReaderPage() {
   }
 
   const handleDownloadMasterPdf = () => {
-    const link = document.createElement('a')
-    link.href = bookInfo.path
-    link.download = `${bookInfo.id}-Manish-Vaghasiya-Master-Edition.pdf`
-    document.body.appendChild(link)
-    link.click()
-    document.body.removeChild(link)
-    notification.success({
-      message: 'Master PDF Download Started',
-      description: 'Your complete high-resolution PDF e-book is saving to your device for offline reading.',
-    })
+    const token = getDownloadToken(activeBookId)
+    if (token) {
+      window.open(`${API_URL}/api/payment/download-book?token=${token}&bookId=${activeBookId}`, '_blank')
+      notification.success({
+        message: 'Master PDF Download Started',
+        description: 'Your complete high-resolution PDF e-book is saving to your device for offline reading.',
+      })
+    } else {
+      window.open(`${API_URL}/api/payment/download-book?token=restored&bookId=${activeBookId}`, '_blank')
+      notification.info({
+        message: 'Download Started',
+        description: 'Downloading your e-book. If prompted, please check your purchase confirmation email.',
+      })
+    }
   }
 
   const themeStyles = {
@@ -749,10 +754,7 @@ export function EbookReaderPage() {
             <div className="mb-4">
               <div className="flex items-baseline justify-center gap-2 mb-3">
                 <span className="text-3xl font-extrabold text-[#D4A017]">₹{bookInfo.price}</span>
-                <span className="text-sm text-gray-400 line-through">₹499</span>
-                <span className="rounded bg-green-100 px-2 py-0.5 text-xs font-bold text-green-700">
-                  60% OFF
-                </span>
+                <span className="text-xs text-slate-500">(Instant PDF & Web Reader Access)</span>
               </div>
 
               {/* Guest / User Info Fields */}
@@ -817,7 +819,7 @@ export function EbookReaderPage() {
 
             <div className="flex items-center justify-between text-[11px] text-slate-400 pt-2 border-t border-slate-100">
               <Link to="/resources" className="text-amber-700 font-semibold hover:underline">
-                View Combo Bundle (Save 65%)
+                View Both Books Combo (₹349)
               </Link>
               {!isSignedIn && (
                 <Link to="/sign-in" className="text-slate-600 hover:underline">

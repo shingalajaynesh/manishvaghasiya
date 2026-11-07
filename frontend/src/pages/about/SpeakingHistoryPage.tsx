@@ -445,7 +445,7 @@ export function SpeakingHistoryPage() {
             Official Gujarati Guidance Books by Manish Vaghasiya
           </Title>
           <Paragraph className="!mb-6 !text-sm !leading-7 !text-[var(--text-soft)]">
-            These published master editions synthesize over 20 years of field counseling across Gujarat into structured, reader-friendly guidance handbooks with interactive chapter scorecards and reflection exercises.
+            These published master editions synthesize over 20 years of field guidance and seminars across Gujarat into structured, reader-friendly guidance handbooks with interactive chapter scorecards and reflection exercises.
           </Paragraph>
 
           <Row gutter={[24, 24]}>
@@ -495,7 +495,7 @@ export function SpeakingHistoryPage() {
                   <h4 className="font-playfair font-bold text-lg text-[var(--text-strong)] mb-1">
                     મન હાર્યું તો બધું હાર્યું
                   </h4>
-                  <p className="text-xs font-semibold text-blue-800 mb-2">250+ Pages • Master Guide on Mental Resilience</p>
+                  <p className="text-xs font-semibold text-blue-800 mb-2">150 Pages • Master Guide on Mental Resilience</p>
                   <p className="text-xs text-[var(--text-soft)] leading-relaxed mb-3">
                     Practical tools for overcoming chronic overthinking, recovering self-belief after severe academic/business setbacks, and mastering mental discipline.
                   </p>

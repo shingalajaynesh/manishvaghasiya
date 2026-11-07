@@ -18,7 +18,7 @@ import { PageHero } from '../../shared/components/site/PageHero'
 import { PageSection } from '../../shared/components/site/PageSection'
 import { SeoHead } from '../../shared/components/site/SeoHead'
 import { RazorpayCheckout } from '../../shared/components/payment/RazorpayCheckout'
-import { syncUserPurchasesFromBackend, isBookOwned as checkIsBookOwned } from '../../shared/lib/userPurchases'
+import { syncUserPurchasesFromBackend, isBookOwned as checkIsBookOwned, getDownloadToken } from '../../shared/lib/userPurchases'
 import { API_URL } from '../../shared/lib/api'
 
 const { Paragraph, Title } = Typography
@@ -30,8 +30,8 @@ export interface EbookDetail {
   description: string
   pages: string
   price: number
-  originalPrice: number
-  discountTag: string
+  originalPrice?: number
+  discountTag?: string
   image: string
   pdf: string
   badge: string
@@ -47,10 +47,8 @@ const BOOKS: Record<string, EbookDetail> = {
       'વિદ્યાર્થી, માતા-પિતા અને દરેક પરિવાર માટે જીવન બદલતા ૧૨ પાઠ. A 276-page master handbook on family harmony, youth parenting & emotional strength by Manish Vaghasiya.',
     pages: '276 Pages (Full Master Edition)',
     price: 199,
-    originalPrice: 499,
-    discountTag: '60% OFF',
     image: '/books/images/Jivan-Jitvu-Che-To-Parivar-Thi-Sharu-Karo_Gujarati.png',
-    pdf: '/books/pdf/Jivan-Jitvu-Che-To-Parivar-Thi-Sharu-Karo_Gujarati_Master.pdf',
+    pdf: '/books/pdf/Jivan-Jitvu-Che-To-Parivar-Thi-Sharu-Karo_Sample_Preview.pdf',
     badge: 'OFFICIAL GUJARATI EDITION',
     highlights: [
       'પરિવારનું સાચું મૂલ્ય અને આપણી જવાબદારી',
@@ -65,12 +63,10 @@ const BOOKS: Record<string, EbookDetail> = {
     subtitle: 'Man Haryu To Badhu Haryu',
     description:
       'માનસિક મજબૂતી, આત્મવિશ્વાસ અને પડકારો સામે હિંમત રાખવાનું માસ્ટર ગાઇડ. Master your thoughts, conquer overthinking & build unbreakable resilience.',
-    pages: '250+ Pages (Full Master Edition)',
+    pages: '150 Pages (Full Master Edition)',
     price: 199,
-    originalPrice: 499,
-    discountTag: '60% OFF',
     image: '/books/images/Man-Haryu-To-Badhu-Haryu_Gujarati_Master.png',
-    pdf: '/books/pdf/Man-Haryu-To-Badhu-Haryu_Gujarati_Master.pdf',
+    pdf: '/books/pdf/Man-Haryu-To-Badhu-Haryu_Sample_Preview.pdf',
     badge: 'MINDSET & CONFIDENCE MASTER',
     highlights: [
       'ઓવરથિંકિંગ અને ચિંતામાંથી કાયમી મુક્તિ',
@@ -82,21 +78,19 @@ const BOOKS: Record<string, EbookDetail> = {
   'combo-bundle': {
     id: 'combo-bundle',
     title: 'બંને માસ્ટર પુસ્તકો બંડલ (Complete Collection)',
-    subtitle: 'Get Both Master E-Books & Save 65%',
+    subtitle: 'Get Both Master E-Books',
     description:
       'જીવન જીતવું છે તો પરિવારથી શરૂઆત કરો + મન હાર્યું તો બધું હાર્યું. Complete family, youth guidance & mindset master library by Manish Vaghasiya.',
-    pages: '526+ Total Pages (2 Complete Master Editions)',
+    pages: '426 Total Pages (2 Complete Master Editions)',
     price: 349,
-    originalPrice: 998,
-    discountTag: 'SAVE 65% • BEST VALUE',
     image: '/books/images/Man-Haryu-To-Badhu-Haryu_Gujarati_Master.png',
     pdf: 'combo',
-    badge: 'MOST POPULAR • MAXIMUM SAVINGS',
+    badge: 'OFFICIAL 2-BOOK PACK',
     highlights: [
-      'બંને માસ્ટર ઈ-બુકના સંપૂર્ણ ૨૭૬ + ૨૫૦ પૃષ્ઠો',
+      'બંને માસ્ટર ઈ-બુકના સંપૂર્ણ ૨૭૬ + ૧૫૦ પૃષ્ઠો',
       'ઇન્સ્ટન્ટ PDF ડાઉનલોડ (ઓફલાઇન વાંચવા માટે)',
       'ઇન્ટરેક્ટિવ વેબ રીડરનું લાઇફટાઇમ એક્સેસ',
-      'વિદ્યાર્થી કોન્ફિડન્સ સ્ટાર્ટર ગાઇડ બોનસ સાથે',
+      'વિદ્યાર્થી અને પરિવાર માર્ગદર્શન સંકલન',
     ],
   },
 }
@@ -181,16 +175,20 @@ export function ResourcesPage() {
   const handleDownloadPdf = (bookKey: string) => {
     const target = BOOKS[bookKey]
     if (!target) return
-    const link = document.createElement('a')
-    link.href = target.pdf
-    link.download = `${target.id}-Manish-Vaghasiya-Master-Edition.pdf`
-    document.body.appendChild(link)
-    link.click()
-    document.body.removeChild(link)
-    notification.success({
-      message: 'Master PDF Download Started',
-      description: `Complete high-resolution PDF for '${target.title}' is saving to your device.`,
-    })
+    const token = getDownloadToken(bookKey)
+    if (token) {
+      window.open(`${API_URL}/api/payment/download-book?token=${token}&bookId=${bookKey}`, '_blank')
+      notification.success({
+        message: 'Master PDF Download Started',
+        description: `Complete high-resolution PDF for '${target.title}' is saving to your device.`,
+      })
+    } else {
+      window.open(`${API_URL}/api/payment/download-book?token=restored&bookId=${bookKey}`, '_blank')
+      notification.info({
+        message: 'Download Started',
+        description: `Downloading '${target.title}'. Check your email receipt for your direct download link.`,
+      })
+    }
   }
 
   // Handle Find My Purchases via Email Lookup
@@ -331,10 +329,9 @@ export function ResourcesPage() {
               <div className="mb-4 flex items-baseline justify-between">
                 <div>
                   <span className="text-2xl font-extrabold text-[var(--accent-earth)]">₹199</span>
-                  <span className="ml-2 text-xs text-gray-400 line-through">₹499</span>
                 </div>
-                <span className="rounded bg-green-100 px-2 py-0.5 text-xs font-bold text-green-700">
-                  60% OFF
+                <span className="rounded bg-amber-100 px-2.5 py-0.5 text-xs font-bold text-amber-800">
+                  Instant Access
                 </span>
               </div>
 
@@ -413,7 +410,7 @@ export function ResourcesPage() {
                 મન હાર્યું તો બધું હાર્યું
               </h3>
               <p className="mt-1 text-xs font-semibold text-[var(--accent-earth)]">
-                By Manish Vaghasiya • 250+ Pages
+                By Manish Vaghasiya • 150 Pages
               </p>
               <p className="mt-2 text-xs text-[var(--text-soft)] leading-relaxed">
                 માનસિક મજબૂતી, આત્મવિશ્વાસ અને પડકારો સામે હિંમત રાખવાનું માસ્ટર ગાઇડ.
@@ -433,10 +430,9 @@ export function ResourcesPage() {
               <div className="mb-4 flex items-baseline justify-between">
                 <div>
                   <span className="text-2xl font-extrabold text-[var(--accent-earth)]">₹199</span>
-                  <span className="ml-2 text-xs text-gray-400 line-through">₹499</span>
                 </div>
-                <span className="rounded bg-green-100 px-2 py-0.5 text-xs font-bold text-green-700">
-                  60% OFF
+                <span className="rounded bg-amber-100 px-2.5 py-0.5 text-xs font-bold text-amber-800">
+                  Instant Access
                 </span>
               </div>
 
@@ -492,7 +488,7 @@ export function ResourcesPage() {
             }`}
           >
             <div className="absolute top-0 right-0 rounded-bl-2xl bg-[#D4A017] px-3.5 py-1 text-[10px] font-extrabold uppercase tracking-wider text-white shadow">
-              SAVE 65% • BEST VALUE
+              OFFICIAL 2-BOOK PACK
             </div>
 
             <div>
@@ -519,7 +515,7 @@ export function ResourcesPage() {
                 બંને માસ્ટર પુસ્તકો કલેક્શન
               </h3>
               <p className="mt-1 text-xs font-semibold text-amber-800">
-                2 Full Master Editions • 526+ Total Pages
+                2 Full Master Editions • 426 Total Pages
               </p>
               <p className="mt-2 text-xs text-[var(--text-soft)] leading-relaxed">
                 પરિવાર સંબંધો અને માનસિક મજબૂતીનું સંપૂર્ણ માસ્ટર લાયબ્રેરી પેકેજ.
@@ -541,11 +537,16 @@ export function ResourcesPage() {
                   <span className="text-3xl font-extrabold text-amber-900">
                     ₹{effectiveComboPrice}
                   </span>
-                  <span className="ml-2 text-xs text-gray-400 line-through">₹998</span>
                 </div>
-                <span className="rounded bg-red-100 px-2 py-0.5 text-xs font-bold text-red-700">
-                  {hasPurchasedOneBook ? '₹199 CREDIT APPLIED' : 'SAVE ₹649'}
-                </span>
+                {hasPurchasedOneBook ? (
+                  <span className="rounded bg-green-100 px-2 py-0.5 text-xs font-bold text-green-700">
+                    ₹199 CREDIT APPLIED
+                  </span>
+                ) : (
+                  <span className="rounded bg-amber-100 px-2.5 py-0.5 text-xs font-bold text-amber-800">
+                    Combo Master Editions
+                  </span>
+                )}
               </div>
 
               <div className="flex flex-col gap-2">
@@ -609,24 +610,16 @@ export function ResourcesPage() {
                   {selectedBook.description}
                 </p>
 
-                <div className="mt-4 flex items-center justify-center gap-1 text-amber-500">
-                  <StarFilled />
-                  <StarFilled />
-                  <StarFilled />
-                  <StarFilled />
-                  <StarFilled />
-                  <span className="ml-2 text-xs font-bold text-slate-800">4.9 / 5 (35,000+ Readers)</span>
+                <div className="mt-4 text-xs font-semibold text-[var(--text-soft)]">
+                  Official Gujarati Master Edition by Manish Vaghasiya
                 </div>
 
                 <div className="mt-6 flex items-baseline justify-center gap-3">
                   <span className="text-3xl font-extrabold text-[var(--accent-earth)]">
                     ₹{activeCheckoutPrice}
                   </span>
-                  <span className="text-sm text-[var(--text-muted)] line-through">
-                    ₹{selectedBook.originalPrice}
-                  </span>
-                  <span className="rounded-md bg-green-100 px-2 py-0.5 text-xs font-bold text-green-700">
-                    {selectedBook.discountTag}
+                  <span className="text-xs text-[var(--text-muted)] font-medium">
+                    (One-time direct purchase)
                   </span>
                 </div>
               </div>
@@ -822,64 +815,46 @@ export function ResourcesPage() {
         </Row>
       </PageSection>
 
-      {/* Reader Testimonials Section */}
-      <PageSection title="ગુજરાતી વાચકોના સાચા પ્રતિભાવો (Reader Reviews)" tone="warm">
+      {/* Digital Edition Features Section */}
+      <PageSection title="ઓફિશિયલ ડિજિટલ એડિશન સુવિધાઓ" tone="warm">
         <Row gutter={[20, 20]}>
           <Col xs={24} md={8}>
             <div className="h-full rounded-2xl border border-amber-200 bg-white p-6 shadow-sm">
-              <div className="flex items-center gap-1 text-amber-500 mb-3">
-                <StarFilled /><StarFilled /><StarFilled /><StarFilled /><StarFilled />
+              <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-xl bg-amber-100 text-amber-700">
+                <BookOutlined className="text-lg" />
               </div>
-              <p className="text-xs text-slate-700 leading-relaxed italic mb-4">
-                "મનીષભાઈનું 'જીવન જીતવું છે તો પરિવારથી શરૂઆત કરો' પુસ્તક વાંચ્યા પછી અમારા ઘરમાં રોજ રાત્રે સાથે બેસવાનો નિયમ શરૂ થયો. પરિવારમાં એક અલગ જ પ્રેમ અનુભવાય છે."
+              <h4 className="font-playfair text-base font-bold text-slate-900 mb-1">
+                સંપૂર્ણ માસ્ટર એડિશન
+              </h4>
+              <p className="text-xs text-slate-600 leading-relaxed">
+                કોઈ ટૂંકાં પ્રકરણો કે સંક્ષિપ્ત સારાંશ નહીં. બંને પુસ્તકોની મૂળ મુદ્રિત આવૃત્તિઓના તમામ પૃષ્ઠો સંપૂર્ણપણે સામેલ છે.
               </p>
-              <div className="flex items-center gap-3 border-t border-slate-100 pt-3">
-                <div className="flex h-9 w-9 items-center justify-center rounded-full bg-amber-100 font-bold text-amber-800 text-xs">
-                  PP
-                </div>
-                <div>
-                  <div className="text-xs font-bold text-slate-900">પ્રકાશ પટેલ</div>
-                  <div className="text-[10px] text-slate-500">અમદાવાદ, ગુજરાત</div>
-                </div>
-              </div>
             </div>
           </Col>
           <Col xs={24} md={8}>
             <div className="h-full rounded-2xl border border-amber-200 bg-white p-6 shadow-sm">
-              <div className="flex items-center gap-1 text-amber-500 mb-3">
-                <StarFilled /><StarFilled /><StarFilled /><StarFilled /><StarFilled />
+              <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-100 text-emerald-700">
+                <DownloadOutlined className="text-lg" />
               </div>
-              <p className="text-xs text-slate-700 leading-relaxed italic mb-4">
-                "'મન હાર્યું તો બધું હાર્યું' એ મારી પરીક્ષાના તણાવ અને ઓવરથિંકિંગને સંપૂર્ણપણે દૂર કરી દીધું. દરેક વિદ્યાર્થી અને યુવાને આ પુસ્તક જરૂર વાંચવું જોઈએ."
+              <h4 className="font-playfair text-base font-bold text-slate-900 mb-1">
+                ઇન્સ્ટન્ટ PDF ડાઉનલોડ
+              </h4>
+              <p className="text-xs text-slate-600 leading-relaxed">
+                ખરીદી પછી તરત જ ઉચ્ચ ગુણવત્તાનું PDF તમારા ડિવાઇસ પર ડાઉનલોડ કરો અને કોઈપણ ઇન્ટરનેટ વગર ઑફલાઇન વાંચો.
               </p>
-              <div className="flex items-center gap-3 border-t border-slate-100 pt-3">
-                <div className="flex h-9 w-9 items-center justify-center rounded-full bg-blue-100 font-bold text-blue-800 text-xs">
-                  JS
-                </div>
-                <div>
-                  <div className="text-xs font-bold text-slate-900">જયેશ શાહ</div>
-                  <div className="text-[10px] text-slate-500">સુરત, ગુજરાત</div>
-                </div>
-              </div>
             </div>
           </Col>
           <Col xs={24} md={8}>
             <div className="h-full rounded-2xl border border-amber-200 bg-white p-6 shadow-sm">
-              <div className="flex items-center gap-1 text-amber-500 mb-3">
-                <StarFilled /><StarFilled /><StarFilled /><StarFilled /><StarFilled />
+              <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-xl bg-blue-100 text-blue-700">
+                <EyeOutlined className="text-lg" />
               </div>
-              <p className="text-xs text-slate-700 leading-relaxed italic mb-4">
-                "બંને પુસ્તકોનું કોમ્બો પેક લીધું અને તરત PDF ડાઉનલોડ થઈ ગયું. ફોનમાં સરળતાથી વાંચી શકાય છે અને પ્રિન્ટેડ બુક જેવી જ સુંદર ક્વોલિટી છે."
+              <h4 className="font-playfair text-base font-bold text-slate-900 mb-1">
+                ઇન્ટરેક્ટિવ વેબ રીડર
+              </h4>
+              <p className="text-xs text-slate-600 leading-relaxed">
+                મોબાઇલ, ટેબ્લેટ કે કમ્પ્યુટર બ્રાઉઝરમાં ગમે ત્યારે સીધું વાંચવા માટે ક્લીન વેબ રીડરની સુવિધા.
               </p>
-              <div className="flex items-center gap-3 border-t border-slate-100 pt-3">
-                <div className="flex h-9 w-9 items-center justify-center rounded-full bg-emerald-100 font-bold text-emerald-800 text-xs">
-                  BV
-                </div>
-                <div>
-                  <div className="text-xs font-bold text-slate-900">ભાવનાબેન વાઘેલા</div>
-                  <div className="text-[10px] text-slate-500">રાજકોટ, ગુજરાત</div>
-                </div>
-              </div>
             </div>
           </Col>
         </Row>

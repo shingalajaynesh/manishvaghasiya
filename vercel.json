@@ -33,13 +33,48 @@
   ],
   "redirects": [
     {
+      "source": "/blog/what-15-years-of-parent-teen-counseling-taught-me",
+      "destination": "/blog/what-years-of-guiding-parents-and-teenagers-taught-me",
+      "permanent": true
+    },
+    {
       "source": "/blog/how-parents-can-better-understand-teenagers",
-      "destination": "/blog/what-15-years-of-parent-teen-counseling-taught-me",
+      "destination": "/blog/what-years-of-guiding-parents-and-teenagers-taught-me",
       "permanent": true
     },
     {
       "source": "/blog/parent-teen-communication-rules",
-      "destination": "/blog/what-15-years-of-parent-teen-counseling-taught-me",
+      "destination": "/blog/what-years-of-guiding-parents-and-teenagers-taught-me",
+      "permanent": true
+    },
+    {
+      "source": "/blog/building-emotional-intelligence-in-children",
+      "destination": "/blog/common-parenting-mistakes-in-indian-homes",
+      "permanent": true
+    },
+    {
+      "source": "/blog/mother-child-emotional-bonding-habits",
+      "destination": "/blog/what-years-of-guiding-parents-and-teenagers-taught-me",
+      "permanent": true
+    },
+    {
+      "source": "/blog/mastering-time-management-for-board-exams",
+      "destination": "/blog/daily-habits-of-highly-focused-students",
+      "permanent": true
+    },
+    {
+      "source": "/blog/mindset-shift-from-fear-to-growth",
+      "destination": "/blog/handling-failure-in-business-and-career",
+      "permanent": true
+    },
+    {
+      "source": "/resources/student-confidence-starter-guide",
+      "destination": "/topics/students-and-career-guidance",
+      "permanent": true
+    },
+    {
+      "source": "/resources/student-confidence-starter-guide/thank-you",
+      "destination": "/topics/students-and-career-guidance",
       "permanent": true
     },
     {

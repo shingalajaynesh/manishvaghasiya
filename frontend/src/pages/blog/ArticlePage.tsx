@@ -5,6 +5,7 @@ import {
   CheckCircleOutlined,
   CompassOutlined,
   DownloadOutlined,
+  EyeOutlined,
   FieldTimeOutlined,
   FileTextOutlined,
   PlayCircleOutlined,
@@ -13,7 +14,7 @@ import {
   TagOutlined,
   YoutubeOutlined,
 } from '@ant-design/icons'
-import { Button, Tag, Typography } from 'antd'
+import { Button, Col, Row, Tag, Typography } from 'antd'
 import { useNavigate, useParams, Link, Navigate } from 'react-router-dom'
 import { getArticleBySlug, topicHubs } from '../../content/editorial'
 import { routePaths } from '../../content/routes'
@@ -23,6 +24,7 @@ import { EmailCaptureForm } from '../../shared/components/site/EmailCaptureForm'
 import { PageHero } from '../../shared/components/site/PageHero'
 import { PageSection } from '../../shared/components/site/PageSection'
 import { SeoHead } from '../../shared/components/site/SeoHead'
+import { RazorpayCheckout } from '../../shared/components/payment/RazorpayCheckout'
 import { NotFoundPage } from '../error/NotFoundPage'
 
 const { Paragraph, Text, Title } = Typography
@@ -44,6 +46,29 @@ export function ArticlePage() {
 
   const relatedHub = topicHubs.find((hub) => hub.title === article.topic)
   const canonicalUrl = `https://www.manishvaghasiya.com/blog/${article.slug}`
+
+  const isFamilyOrParenting = article.topic === 'Parenting' || article.topic === 'Family Relationships'
+  const recommendedBook = isFamilyOrParenting
+    ? {
+        id: 'jivan-jitvu-che',
+        title: 'જીવન જીતવું છે તો પરિવારથી શરૂઆત કરો',
+        subtitle: '276-Page Master Edition on Family Harmony & Parenting',
+        price: 199,
+        cover: '/books/images/opt/jivan-jitvu-che-cover.webp',
+        desc: 'In this official 276-page master handbook, Manish Vaghasiya details actionable frameworks, digital detox protocols, and 21-day family communication routines.',
+        link: '/books/jivan-jitvu-che',
+        previewLink: '/reader/jivan-jitvu-che',
+      }
+    : {
+        id: 'man-haryu-to-badhu-haryu',
+        title: 'મન હાર્યું તો બધું હાર્યું',
+        subtitle: '150-Page Master Guide to Mental Resilience & Confidence',
+        price: 199,
+        cover: '/books/images/opt/man-haryu-to-badhu-haryu-cover.webp',
+        desc: 'Master your thoughts, break free from chronic overthinking, and build unbreakable self-belief after failure in this 150-page master guide.',
+        link: '/books/man-haryu-to-badhu-haryu',
+        previewLink: '/reader/man-haryu-to-badhu-haryu',
+      }
 
   const articleJsonLd = {
     '@context': 'https://schema.org',
@@ -94,7 +119,7 @@ export function ArticlePage() {
         description={article.excerpt}
       />
 
-      <PageSection title="Flagship Guidance Guide" description="Original experiential insights, field methodologies, and seminar lessons by Manish Vaghasiya.">
+      <PageSection title="Editorial Guidance" description="Practical insights, field methodologies, and seminar lessons by Manish Vaghasiya.">
         <div className="grid gap-8 lg:grid-cols-[1.2fr_0.8fr]">
           <article className="rounded-2xl border border-[var(--line-soft)] bg-white p-7 shadow-editorial lg:p-10">
             {/* Meta Tags & E-E-A-T Badges */}
@@ -109,7 +134,7 @@ export function ArticlePage() {
               </div>
               <span className="flex items-center gap-1 text-xs text-emerald-800 bg-emerald-50 px-3 py-1 rounded-full border border-emerald-200 font-semibold">
                 <SafetyCertificateOutlined />
-                <span>Original Field Experience (20+ Years Mentorship)</span>
+                <span>Field Experience (20+ Years Mentorship)</span>
               </span>
             </div>
 
@@ -142,7 +167,7 @@ export function ArticlePage() {
                       "{article.manishPerspective}"
                     </Paragraph>
                     <div className="mt-2 text-xs font-semibold text-[var(--text-muted)]">
-                      — Manish Vaghasiya (From 20+ Years of Counseling in Gujarat)
+                      — Manish Vaghasiya (From 20+ Years of Mentorship & Seminars in Gujarat)
                     </div>
                   </div>
                 </div>
@@ -169,13 +194,13 @@ export function ArticlePage() {
 
             <AdContainer slotId="article-top-ad" />
 
-            {/* Proprietary Methodology & Framework Highlight */}
+            {/* Practical Guidance Framework Highlight */}
             {article.originalFramework ? (
               <div className="my-8 rounded-3xl border-2 border-amber-300 bg-gradient-to-br from-amber-50/90 via-white to-orange-50/60 p-6 shadow-md md:p-8">
                 <div className="flex items-center gap-2 mb-2">
                   <CompassOutlined className="text-amber-700 text-xl" />
                   <span className="text-xs font-bold uppercase tracking-widest text-amber-800">
-                    Official Proprietary Methodology
+                    Practical Guidance Framework
                   </span>
                 </div>
                 <Title level={3} className="font-playfair !mb-1 !text-2xl !text-amber-950">
@@ -233,13 +258,64 @@ export function ArticlePage() {
               </div>
             ) : null}
 
+            {/* In-Article Conversion Solution Card for Organic Google Searchers */}
+            <div className="my-10 rounded-3xl border-2 border-amber-300 bg-gradient-to-br from-amber-50/90 via-white to-orange-50/70 p-6 shadow-md md:p-8">
+              <div className="flex items-center gap-2 mb-3">
+                <BookOutlined className="text-amber-700 text-lg" />
+                <span className="text-xs font-bold uppercase tracking-wider text-amber-800">
+                  Recommended Master Handbook by Manish Vaghasiya
+                </span>
+              </div>
+              <Row gutter={[24, 24]} align="middle">
+                <Col xs={24} sm={6} className="text-center">
+                  <Link to={recommendedBook.link}>
+                    <img
+                      src={recommendedBook.cover}
+                      alt={recommendedBook.title}
+                      className="w-24 sm:w-28 mx-auto rounded-xl shadow-lg border border-amber-200 transition transform hover:scale-105"
+                    />
+                  </Link>
+                </Col>
+                <Col xs={24} sm={18}>
+                  <Title level={3} className="font-playfair !mb-1 !text-xl !text-slate-900">
+                    {recommendedBook.title}
+                  </Title>
+                  <p className="text-xs font-semibold text-amber-800 mb-2">
+                    {recommendedBook.subtitle}
+                  </p>
+                  <p className="text-xs sm:text-sm text-slate-600 leading-relaxed mb-4">
+                    {recommendedBook.desc}
+                  </p>
+
+                  <div className="flex flex-wrap items-center gap-3">
+                    <RazorpayCheckout
+                      amountInRupees={recommendedBook.price}
+                      itemName={recommendedBook.title}
+                      bookId={recommendedBook.id}
+                      buttonText={`Buy Master Book (₹${recommendedBook.price})`}
+                      buttonClassName="!h-11 !rounded-xl !bg-gradient-to-r !from-amber-600 !to-yellow-500 !px-5 !text-sm !font-bold !text-white hover:!opacity-95 shadow-md flex items-center gap-2"
+                    />
+                    <Link to={recommendedBook.previewLink}>
+                      <Button
+                        size="middle"
+                        icon={<EyeOutlined />}
+                        className="!h-11 !rounded-xl !border-amber-300 !text-amber-900 !font-semibold hover:!bg-amber-50"
+                      >
+                        Preview First 15 Pages Free
+                      </Button>
+                    </Link>
+                  </div>
+                </Col>
+              </Row>
+            </div>
+
             {/* Seminar Case Study Box */}
             {article.seminarCaseStudy ? (
               <div className="my-10 rounded-3xl border border-blue-200 bg-gradient-to-br from-blue-50/70 via-slate-50 to-blue-50/30 p-6 shadow-sm md:p-8">
                 <div className="flex items-center gap-2 mb-2">
                   <BulbOutlined className="text-blue-700 text-lg" />
                   <span className="text-xs font-bold uppercase tracking-wider text-blue-800">
-                    Real Seminar Case Vignette
+                    Illustrative Guidance Scenario
                   </span>
                 </div>
                 <Title level={3} className="font-playfair !mb-2 !text-xl !text-slate-900">
@@ -253,14 +329,14 @@ export function ArticlePage() {
                   <p><strong>Context & Situation:</strong> {article.seminarCaseStudy.attendeeContext}</p>
                   <p><strong>The Core Challenge:</strong> {article.seminarCaseStudy.coreDilemma}</p>
                   <div className="rounded-xl bg-blue-100/50 p-4 border border-blue-200">
-                    <p className="font-bold text-blue-950 mb-1">Manish\'s Counseling Guidance:</p>
+                    <p className="font-bold text-blue-950 mb-1">Manish\'s Guidance:</p>
                     <p className="m-0 text-xs leading-relaxed text-blue-900">{article.seminarCaseStudy.manishGuidance}</p>
                   </div>
                   <p className="pt-1 text-emerald-800 font-semibold">
                     ✅ <strong>Measurable Breakthrough:</strong> {article.seminarCaseStudy.transformationResult}
                   </p>
                   <div className="mt-4 pt-3 border-t border-blue-200/80 text-[11px] italic text-slate-500">
-                    🔒 <strong>Confidentiality Note:</strong> Real-world composite case study from Manish Vaghasiya's seminar counseling interactions. Attendee names and personal identifying details have been modified to protect family privacy.
+                    🔒 <strong>Confidentiality Note:</strong> Real-world composite scenario from Manish Vaghasiya's seminar mentorship interactions. Attendee names and personal identifying details have been modified to protect family privacy.
                   </div>
                 </div>
               </div>
@@ -428,22 +504,22 @@ export function ArticlePage() {
           <aside className="space-y-6">
             <div className="rounded-2xl border border-[var(--line-soft)] bg-white p-6 shadow-editorial">
               <Text className="!mb-3 !block !text-xs !font-semibold !uppercase !tracking-[0.2em] !text-[var(--text-muted)]">
-                Free Practical PDF
+                Related Guidance
               </Text>
-              <Title level={3} className="font-playfair !mb-2 !text-2xl !text-[var(--text-strong)]">
-                {article.leadMagnet}
+              <Title level={3} className="font-playfair !mb-2 !text-xl !text-[var(--text-strong)]">
+                {article.topic}
               </Title>
               <Paragraph className="!mb-4 !text-sm !leading-7 !text-[var(--text-soft)]">
-                Download Manish Vaghasiya\'s practical PDF worksheet designed to help you implement these frameworks at home.
+                Explore dedicated articles, keynote video recordings, and practical principles for {article.audience.toLowerCase()}.
               </Paragraph>
               <Button
                 type="primary"
-                icon={<DownloadOutlined />}
-                onClick={() => navigate(article.leadMagnet === 'Student Confidence Starter Guide' ? routePaths.studentGuide : routePaths.resources)}
+                icon={<ArrowRightOutlined />}
+                onClick={() => navigate(relatedHub ? `${routePaths.topics}/${relatedHub.slug}` : routePaths.blog)}
                 block
                 className="!rounded-xl !bg-[#D4A017] !font-bold"
               >
-                Download Free Guide
+                Explore Topic Hub
               </Button>
             </div>
 
@@ -456,12 +532,12 @@ export function ArticlePage() {
                 Master Editions by Manish Vaghasiya
               </Title>
               <Paragraph className="!mb-4 !text-xs !leading-6 !text-[var(--text-soft)]">
-                Explore full 250+ page guides on family harmony and overcoming overthinking.
+                Explore 150 to 276 page master guides on family harmony and mental resilience.
               </Paragraph>
               <div className="space-y-3">
                 <Link
-                  to="/reader/jivan-jitvu-che"
-                  className="flex items-center gap-3 rounded-xl border border-amber-200 bg-white p-2.5 shadow-sm transition hover:border-amber-400"
+                  to="/books/jivan-jitvu-che"
+                  className="flex items-center gap-3 rounded-xl border border-amber-200 bg-white p-2.5 shadow-sm transition hover:border-amber-400 hover:shadow"
                 >
                   <img
                     src="/books/images/opt/jivan-jitvu-che-cover.webp"
@@ -470,12 +546,12 @@ export function ArticlePage() {
                   />
                   <div>
                     <div className="text-xs font-bold text-[var(--text-strong)]">જીવન જીતવું છે તો પરિવારથી...</div>
-                    <div className="text-[11px] text-amber-800 font-semibold">Look Inside Preview →</div>
+                    <div className="text-[11px] text-amber-800 font-semibold">Buy (₹199) or Preview →</div>
                   </div>
                 </Link>
                 <Link
-                  to="/reader/man-haryu-to-badhu-haryu"
-                  className="flex items-center gap-3 rounded-xl border border-blue-200 bg-white p-2.5 shadow-sm transition hover:border-blue-400"
+                  to="/books/man-haryu-to-badhu-haryu"
+                  className="flex items-center gap-3 rounded-xl border border-blue-200 bg-white p-2.5 shadow-sm transition hover:border-blue-400 hover:shadow"
                 >
                   <img
                     src="/books/images/opt/man-haryu-to-badhu-haryu-cover.webp"
@@ -484,7 +560,7 @@ export function ArticlePage() {
                   />
                   <div>
                     <div className="text-xs font-bold text-[var(--text-strong)]">મન હાર્યું તો બધું હાર્યું</div>
-                    <div className="text-[11px] text-blue-800 font-semibold">Look Inside Preview →</div>
+                    <div className="text-[11px] text-blue-800 font-semibold">Buy (₹199) or Preview →</div>
                   </div>
                 </Link>
               </div>
@@ -517,10 +593,10 @@ export function ArticlePage() {
                 Weekly Guidance
               </Text>
               <Title level={4} className="font-playfair !mb-2 !text-xl !text-[var(--text-strong)]">
-                Join 50,000+ Readers
+                Weekly Guidance Updates
               </Title>
               <Paragraph className="!mb-4 !text-sm !leading-7 !text-[var(--text-soft)]">
-                Receive Manish Vaghasiya\'s weekly insights on student confidence, parenting, and family harmony directly to your inbox.
+                Receive Manish Vaghasiya\'s practical insights on student confidence, parenting, and family harmony directly to your inbox.
               </Paragraph>
               <EmailCaptureForm successLabel="Subscribe Free" />
             </div>

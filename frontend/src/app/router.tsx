@@ -15,6 +15,7 @@ import { PhotosPage } from '../pages/photos/PhotosPage'
 import { ResourceLandingPage } from '../pages/resources/ResourceLandingPage'
 import { ResourceThankYouPage } from '../pages/resources/ResourceThankYouPage'
 import { ResourcesPage } from '../pages/resources/ResourcesPage'
+import { BookProductPage } from '../pages/books/BookProductPage'
 import { VideosPage } from '../pages/videos/VideosPage'
 import { DashboardPage } from '../pages/dashboard/DashboardPage'
 import { EbookReaderPage } from '../pages/reader/EbookReaderPage'
@@ -47,8 +48,32 @@ export const router = createBrowserRouter([
       { path: 'topics/:slug', element: <TopicsPage /> },
       { path: routePaths.blog.slice(1), element: <BlogPage /> },
       {
+        path: 'blog/what-15-years-of-parent-teen-counseling-taught-me',
+        element: <Navigate to="/blog/what-years-of-guiding-parents-and-teenagers-taught-me" replace />,
+      },
+      {
         path: 'blog/how-parents-can-better-understand-teenagers',
-        element: <Navigate to="/blog/what-15-years-of-parent-teen-counseling-taught-me" replace />,
+        element: <Navigate to="/blog/what-years-of-guiding-parents-and-teenagers-taught-me" replace />,
+      },
+      {
+        path: 'blog/parent-teen-communication-rules',
+        element: <Navigate to="/blog/what-years-of-guiding-parents-and-teenagers-taught-me" replace />,
+      },
+      {
+        path: 'blog/building-emotional-intelligence-in-children',
+        element: <Navigate to="/blog/common-parenting-mistakes-in-indian-homes" replace />,
+      },
+      {
+        path: 'blog/mother-child-emotional-bonding-habits',
+        element: <Navigate to="/blog/what-years-of-guiding-parents-and-teenagers-taught-me" replace />,
+      },
+      {
+        path: 'blog/mastering-time-management-for-board-exams',
+        element: <Navigate to="/blog/daily-habits-of-highly-focused-students" replace />,
+      },
+      {
+        path: 'blog/mindset-shift-from-fear-to-growth',
+        element: <Navigate to="/blog/handling-failure-in-business-and-career" replace />,
       },
       {
         path: 'blog/how-students-can-build-confidence-after-failure',
@@ -57,6 +82,8 @@ export const router = createBrowserRouter([
       { path: `${routePaths.blog.slice(1)}/:slug`, element: <ArticlePage /> },
       { path: routePaths.videos.slice(1), element: <VideosPage /> },
       { path: routePaths.resources.slice(1), element: <ResourcesPage /> },
+      { path: 'books', element: <Navigate to="/resources" replace /> },
+      { path: 'books/:slug', element: <BookProductPage /> },
       { path: routePaths.dashboard.slice(1), element: <DashboardPage /> },
       { path: 'sign-in/*', element: <SignInPage /> },
       { path: 'sign-up/*', element: <SignUpPage /> },
@@ -71,8 +98,8 @@ export const router = createBrowserRouter([
       { path: 'book-manish', element: <Navigate to={routePaths.contact} replace /> },
       { path: 'book', element: <Navigate to={routePaths.contact} replace /> },
       { path: routePaths.contact.slice(1), element: <ContactPage /> },
-      { path: routePaths.studentGuide.slice(1), element: <ResourceLandingPage /> },
-      { path: routePaths.studentGuideThanks.slice(1), element: <ResourceThankYouPage /> },
+      { path: routePaths.studentGuide.slice(1), element: <Navigate to="/topics/students-and-career-guidance" replace /> },
+      { path: routePaths.studentGuideThanks.slice(1), element: <Navigate to="/topics/students-and-career-guidance" replace /> },
 
       {
         path: routePaths.privacy.slice(1),

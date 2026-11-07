@@ -27,7 +27,7 @@ const footerSections = {
   ],
   resources: [
     { label: 'Master E-Books PDF', href: routePaths.resources },
-    { label: 'Student Guide PDF', href: routePaths.studentGuide },
+    { label: 'Student Guidance Hub', href: '/topics/students-and-career-guidance' },
     { label: 'Speaking History & Archive', href: '/speaking-history' },
     { label: 'Video Seminars', href: routePaths.videos },
     { label: 'Contact & Booking', href: routePaths.contact },
@@ -91,7 +91,7 @@ export function Footer() {
                 Practical guidance for students, parents, and families.
               </Title>
               <Paragraph className="!max-w-xl !text-[14px] !leading-7 !text-[var(--text-soft)] sm:!text-sm">
-                Explore official Gujarati master e-books, trusted articles, student guides, speaking seminars, and clear ways to connect with the Manish Vaghasiya team.
+                Explore official Gujarati master e-books, trusted articles, practical guidance, speaking seminars, and clear ways to connect with the Manish Vaghasiya team.
               </Paragraph>
               
               {/* Trust Badges Bar */}

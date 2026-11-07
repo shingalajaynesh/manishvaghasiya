@@ -89,8 +89,8 @@ export const legalDrafts = {
       body: 'Our platform publishes high-value, practical life guidance for students, parents, and families. Every piece of content is created to address genuine audience questions surrounding youth confidence, family harmony, parenting dynamics, and personal development.',
     },
     {
-      heading: '2. Originality and Integrity',
-      body: 'We strictly reject mass-produced AI content, scraped materials, and repetitive keyword-stuffed articles. Content is authored and thoroughly reviewed to ensure cultural resonance, emotional responsibility, and practical utility.',
+      heading: '2. Content Authorship & Editorial Workflow',
+      body: 'Articles and educational guides draw directly upon Manish Vaghasiya\'s Gujarati seminar teachings, book insights, and real-world mentorship notes. Because the original discourses and notes are in Gujarati, content is translated and structured into English using editorial and AI-assisted drafting tools, followed by rigorous human review for factual accuracy, cultural resonance, and practical life utility.',
     },
     {
       heading: '3. Content Review and Revision Cycle',
