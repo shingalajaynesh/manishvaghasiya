@@ -112,7 +112,7 @@ export function AboutPage() {
             />
           </div>
           <div className="speaker-about-summary flex flex-col justify-center">
-            <Space direction="vertical" size={16} className="w-full">
+            <Space orientation="vertical" size={16} className="w-full">
               <Tag color="gold" className="!w-fit !rounded-full !px-3.5 !py-1 !text-xs !font-bold !uppercase !tracking-wider">
                 AUTHOR • KEYNOTE SPEAKER • LIFE COACH
               </Tag>

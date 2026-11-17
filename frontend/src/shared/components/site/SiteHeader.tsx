@@ -245,7 +245,7 @@ export function SiteHeader() {
         open={mobileMenuOpen}
         onClose={() => setMobileMenuOpen(false)}
         closeIcon={<CloseOutlined className="text-base text-[var(--text-strong)]" />}
-        width="86%"
+        size="default"
         title={
           <div className="flex items-center gap-2">
             <span className="font-playfair text-base font-bold text-[var(--text-strong)]">
@@ -254,6 +254,7 @@ export function SiteHeader() {
           </div>
         }
         styles={{
+          wrapper: { width: '86%', maxWidth: '360px' },
           body: { background: '#FAF5ED', padding: '16px' },
           header: { background: '#FAF5ED', borderBottom: '1px solid var(--line-soft)' },
         }}

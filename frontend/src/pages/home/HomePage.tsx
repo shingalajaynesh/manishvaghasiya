@@ -92,7 +92,7 @@ export function HomePage() {
                     alt="Manish Vaghasiya speaking on stage"
                     className="h-full w-full object-cover"
                     loading="eager"
-                    fetchPriority="high"
+                    fetchpriority="high"
                     decoding="async"
                     width={600}
                     height={750}
@@ -396,7 +396,7 @@ export function HomePage() {
             </Col>
 
             <Col xs={24} lg={14}>
-              <Space direction="vertical" size={16} className="w-full orientation-vertical">
+              <Space orientation="vertical" size={16} className="w-full">
                 <Tag color="gold" className="!w-fit !rounded-full !px-3.5 !py-1 !text-xs !font-bold !uppercase !tracking-wider">
                   AUTHOR & TRANSFORMATIONAL SPEAKER
                 </Tag>

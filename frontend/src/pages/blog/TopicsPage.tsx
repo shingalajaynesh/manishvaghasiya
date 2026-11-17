@@ -118,7 +118,7 @@ export function TopicsPage() {
               <Card
                 key={article.slug}
                 className="rounded-2xl border border-[var(--line-soft)] shadow-sm hover:shadow-editorial transition-all duration-300 flex flex-col justify-between"
-                bodyStyle={{ padding: '24px', display: 'flex', flexDirection: 'column', height: '100%' }}
+                styles={{ body: { padding: '24px', display: 'flex', flexDirection: 'column', height: '100%' } }}
               >
                 <div>
                   <div className="flex items-center justify-between gap-2 mb-3">
