@@ -320,7 +320,7 @@ export function HomePage() {
               size="large"
               icon={<ThunderboltOutlined />}
               onClick={() => navigate('/books/combo-bundle')}
-              className="!h-13 !rounded-xl !bg-[#D4A017] !px-8 !text-base !font-bold hover:!bg-[#b88910] shadow-md"
+              className="!w-full sm:!w-auto max-w-full !min-h-[48px] !h-auto !py-3 !px-6 !rounded-xl !bg-[#D4A017] !text-sm sm:!text-base !font-bold hover:!bg-[#b88910] shadow-md whitespace-normal text-center"
             >
               Get Master Combo Pack for ₹349
             </Button>

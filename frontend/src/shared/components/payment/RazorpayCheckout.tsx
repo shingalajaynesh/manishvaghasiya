@@ -261,20 +261,20 @@ export const RazorpayCheckout: React.FC<RazorpayCheckoutProps> = ({
 
   const defaultBtnClass =
     buttonClassName ||
-    '!h-14 !rounded-2xl !bg-gradient-to-r !from-amber-600 !via-amber-500 !to-yellow-500 !px-8 !text-base !font-bold !text-white hover:!opacity-95 !shadow-lg !border-0 flex items-center justify-center gap-2 transition-all transform hover:scale-[1.02]'
+    '!w-full max-w-full !min-h-[50px] !h-auto !rounded-2xl !bg-gradient-to-r !from-amber-600 !via-amber-500 !to-yellow-500 !px-4 sm:!px-6 !py-3 !text-sm sm:!text-base !font-bold !text-white hover:!opacity-95 !shadow-lg !border-0 flex items-center justify-center gap-2 transition-all transform hover:scale-[1.01] text-center whitespace-normal'
 
   return (
     <>
       <Button
         type="primary"
         size="large"
-        icon={<ShoppingCartOutlined className="text-lg" />}
+        icon={<ShoppingCartOutlined className="text-base sm:text-lg shrink-0" />}
         loading={loading}
         onClick={handleStartCheckout}
         className={defaultBtnClass}
       >
-        <span>{buttonText || `ખરીદો માત્ર ₹${amountInRupees} માં (Instant Access)`}</span>
-        <LockOutlined className="text-xs opacity-80" />
+        <span className="leading-snug break-words text-center">{buttonText || `ખરીદો માત્ર ₹${amountInRupees} માં (Instant Access)`}</span>
+        <LockOutlined className="text-xs opacity-80 shrink-0" />
       </Button>
 
       {/* Frictionless 1-Click Guest Checkout Modal */}

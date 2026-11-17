@@ -648,7 +648,7 @@ export function BookProductPage() {
                         itemName={book.gujaratiTitle}
                         bookId={book.id}
                         buttonText={`ખરીદો માત્ર ₹${book.price} માં (Instant UPI Access)`}
-                        buttonClassName="!w-full !h-14 !rounded-2xl !bg-gradient-to-r !from-amber-600 !via-amber-500 !to-yellow-500 !px-8 !text-base !font-bold !text-white hover:!opacity-95 !shadow-xl !border-0 flex items-center justify-center gap-2 transition-all transform hover:scale-[1.01]"
+                        buttonClassName="!w-full max-w-full !min-h-[54px] !h-auto !rounded-2xl !bg-gradient-to-r !from-amber-600 !via-amber-500 !to-yellow-500 !px-4 sm:!px-8 !py-3.5 !text-sm sm:!text-base !font-bold !text-white hover:!opacity-95 !shadow-xl !border-0 flex items-center justify-center gap-2 transition-all transform hover:scale-[1.01] whitespace-normal text-center"
                       />
                     )}
                   </div>

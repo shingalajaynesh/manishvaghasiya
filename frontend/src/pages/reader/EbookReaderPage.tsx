@@ -790,7 +790,8 @@ export function EbookReaderPage() {
                 bookId={bookInfo.id}
                 customerName={buyerName || 'Valued Reader'}
                 customerEmail={buyerEmail || 'reader@example.com'}
-                buttonText={`Pay ₹${bookInfo.price} & Unlock Full Book`}
+                buttonText={`Pay ₹${bookInfo.price} • Unlock Full Book`}
+                buttonClassName="!w-full max-w-full !min-h-[48px] !h-auto !rounded-xl !bg-gradient-to-r !from-amber-600 !to-yellow-500 !px-4 !py-3 !text-sm !font-bold !text-white hover:!opacity-95 shadow-md flex items-center justify-center gap-2 whitespace-normal text-center"
                 onSuccess={(data) => {
                   try {
                     localStorage.setItem(

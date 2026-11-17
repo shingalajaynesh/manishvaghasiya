@@ -249,6 +249,7 @@ export function DashboardPage() {
                                 customerName={user?.fullName || ''}
                                 customerEmail={user?.primaryEmailAddress?.emailAddress || ''}
                                 buttonText="Unlock & Read (Pay ₹199)"
+                                buttonClassName="!w-full max-w-full !min-h-[46px] !h-auto !rounded-xl !bg-gradient-to-r !from-amber-600 !to-yellow-500 !px-4 !py-2.5 !text-xs sm:!text-sm !font-bold !text-white hover:!opacity-95 shadow-md flex items-center justify-center gap-2 whitespace-normal text-center"
                                 onSuccess={(res) =>
                                   handleBookPurchaseSuccess('jivan-jitvu-che', res.orderId, res.paymentId)
                                 }
@@ -338,6 +339,7 @@ export function DashboardPage() {
                                 customerName={user?.fullName || ''}
                                 customerEmail={user?.primaryEmailAddress?.emailAddress || ''}
                                 buttonText="Unlock & Read (Pay ₹199)"
+                                buttonClassName="!w-full max-w-full !min-h-[46px] !h-auto !rounded-xl !bg-gradient-to-r !from-amber-600 !to-yellow-500 !px-4 !py-2.5 !text-xs sm:!text-sm !font-bold !text-white hover:!opacity-95 shadow-md flex items-center justify-center gap-2 whitespace-normal text-center"
                                 onSuccess={(res) =>
                                   handleBookPurchaseSuccess('man-haryu-to-badhu-haryu', res.orderId, res.paymentId)
                                 }
@@ -380,6 +382,7 @@ export function DashboardPage() {
                               customerName={user?.fullName || ''}
                               customerEmail={user?.primaryEmailAddress?.emailAddress || ''}
                               buttonText="Unlock Both Books (₹349)"
+                              buttonClassName="!w-full max-w-full !min-h-[46px] !h-auto !rounded-xl !bg-gradient-to-r !from-amber-600 !to-yellow-500 !px-4 !py-2.5 !text-xs sm:!text-sm !font-bold !text-white hover:!opacity-95 shadow-md flex items-center justify-center gap-2 whitespace-normal text-center"
                               onSuccess={(res) =>
                                 handleBookPurchaseSuccess('combo-bundle', res.orderId, res.paymentId)
                               }

@@ -51,6 +51,11 @@
     font-family: var(--font-body);
   }
 
+  /* Universal button container overflow protection */
+  .ant-btn {
+    max-width: 100%;
+  }
+
   h1, h2, h3, h4, h5, h6,
   .font-playfair, .font-heading, .ant-typography-title, .editorial-heading {
     font-family: var(--font-heading);

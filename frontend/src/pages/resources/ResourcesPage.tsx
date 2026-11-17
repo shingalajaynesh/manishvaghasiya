@@ -673,7 +673,8 @@ export function ResourcesPage() {
                     bookId={selectedBook.id}
                     customerName={customerName || 'Valued Reader'}
                     customerEmail={customerEmail || 'reader@example.com'}
-                    buttonText={`Pay ₹${activeCheckoutPrice} & Get Instant E-Book Access`}
+                    buttonText={`Pay ₹${activeCheckoutPrice} • Get Instant Access`}
+                    buttonClassName="!w-full max-w-full !min-h-[52px] !h-auto !rounded-2xl !bg-gradient-to-r !from-amber-600 !via-amber-500 !to-yellow-500 !px-4 sm:!px-6 !py-3.5 !text-sm sm:!text-base !font-bold !text-white hover:!opacity-95 !shadow-xl !border-0 flex items-center justify-center gap-2 transition-all cursor-pointer whitespace-normal text-center"
                     onSuccess={(data) => {
                       const info = {
                         orderId: data.orderId,
