@@ -69,35 +69,38 @@ export const HomePageBookBuyModal: React.FC = () => {
       footer={null}
       centered
       zIndex={10050}
-      width={480}
-      style={{ maxWidth: 'calc(100vw - 20px)', margin: '0 auto' }}
-      styles={{
-        body: { padding: '16px 18px', maxHeight: 'calc(100vh - 60px)', overflowY: 'auto' },
-        content: { borderRadius: '24px', overflow: 'hidden' },
+      width={400}
+      style={{
+        maxWidth: 'min(360px, calc(100vw - 24px))',
+        margin: '0 auto',
       }}
-      closeIcon={<CloseOutlined className="text-base text-slate-700 hover:text-amber-700" />}
+      styles={{
+        body: { padding: '14px 16px' },
+        content: {
+          borderRadius: '20px',
+          overflow: 'hidden',
+          boxShadow: '0 20px 45px -10px rgba(0, 0, 0, 0.25)',
+        },
+      }}
+      closeIcon={<CloseOutlined className="text-slate-400 hover:text-slate-700 text-sm" />}
       className="homepage-book-buy-modal"
     >
-      <div className="pt-0.5 pb-1">
-        {/* Top Highlight Badge */}
-        <div className="mb-2.5 flex items-center justify-between">
+      <div>
+        {/* Top Header Row with Badge & padding for close icon */}
+        <div className="mb-2.5 flex items-center pr-6">
           <Tag
-            color="volcano"
-            className="!rounded-full !px-2.5 !py-0.5 !text-[11px] !font-bold !uppercase flex items-center gap-1 shadow-2xs border-0"
+            className="!rounded-full !px-2 !py-0.5 !text-[10px] sm:!text-[11px] !font-bold !uppercase flex items-center gap-1 border-0 !bg-amber-100 !text-amber-900"
           >
-            <FireOutlined />
-            <span>મોસ્ટ પોપ્યુલર માસ્ટર ઈ-બુક</span>
+            <FireOutlined className="text-amber-600" />
+            <span>મોસ્ટ પોપ્યુલર ઈ-બુક</span>
           </Tag>
-          <span className="text-[10px] sm:text-[11px] font-bold text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">
-            ઇન્સ્ટન્ટ એક્સેસ
-          </span>
         </div>
 
-        {/* Visual & Book Details Grid */}
-        <div className="flex gap-3 items-center mb-3">
+        {/* Compact Book Thumbnail + Title + Price Row */}
+        <div className="flex gap-2.5 items-center mb-2.5">
           {/* Book Mockup Thumbnail */}
-          <div className="shrink-0 relative">
-            <div className="w-18 sm:w-24 rounded-xl overflow-hidden shadow-md border border-amber-200">
+          <div className="shrink-0">
+            <div className="w-14 sm:w-16 rounded-lg overflow-hidden shadow-sm border border-amber-200">
               <img
                 src="/books/images/Jivan-Jitvu-Che-To-Parivar-Thi-Sharu-Karo_Gujarati.png"
                 alt="Jivan Jitvu Che To Parivar Thi Sharu Karo Cover"
@@ -107,45 +110,32 @@ export const HomePageBookBuyModal: React.FC = () => {
             </div>
           </div>
 
-          {/* Core Value Proposition */}
+          {/* Details & Price */}
           <div className="flex-1 min-w-0">
-            <h3 className="font-serif font-bold text-slate-900 text-base sm:text-lg leading-snug mb-1">
+            <h3 className="font-serif font-bold text-slate-900 text-xs sm:text-sm leading-snug line-clamp-2 mb-0.5">
               જીવન જીતવું છે તો પરિવારથી શરૂઆત કરો
             </h3>
-            <p className="text-xs font-semibold text-amber-800 mb-1">
-              મનીષ વાઘાણિયા (Manish Vaghasiya)
+            <p className="text-[10px] sm:text-[11px] text-slate-500 mb-1">
+              મનીષ વાઘાણિયા • ૨૭૬ પૃષ્ઠો
             </p>
-            <p className="text-[11px] sm:text-xs text-slate-600 line-clamp-2 leading-relaxed mb-0">
-              વિદ્યાર્થી, માતા-પિતા અને સમગ્ર પરિવાર માટે ૧૨ વ્યવહારુ પાઠ અને ૨૧-દિવસનો પરિવાર સુધારણા પડકાર.
-            </p>
+            <div className="flex items-baseline gap-1.5">
+              <span className="text-lg sm:text-xl font-black text-amber-800">₹૧૯૯</span>
+              <span className="text-[9px] sm:text-[10px] font-semibold text-emerald-700 bg-emerald-50 px-1.5 py-0.5 rounded border border-emerald-200">
+                ઇન્સ્ટન્ટ એક્સેસ
+              </span>
+            </div>
           </div>
         </div>
 
-        {/* Value Checklist */}
-        <div className="rounded-xl bg-amber-50/80 border border-amber-200/80 p-2.5 sm:p-3 mb-3 space-y-1.5 text-[11px] sm:text-xs text-slate-700">
-          <div className="flex items-center gap-2">
-            <CheckCircleFilled className="text-emerald-600 shrink-0 text-xs" />
-            <span>સંપૂર્ણ ૨૭૬ પૃષ્ઠોની માસ્ટર PDF • આજીવન ઑફલાઇન એક્સેસ</span>
+        {/* 2 Clean Micro-Benefits */}
+        <div className="rounded-lg bg-amber-50/70 border border-amber-200/60 px-2.5 py-1.5 mb-2.5 space-y-1 text-[10px] sm:text-[11px] text-slate-700">
+          <div className="flex items-center gap-1.5">
+            <CheckCircleFilled className="text-emerald-600 shrink-0 text-[10px]" />
+            <span>સંપૂર્ણ ૨૭૬ પૃષ્ઠોની PDF • આજીવન ઑફલાઇન વાંચન</span>
           </div>
-          <div className="flex items-center gap-2">
-            <CheckCircleFilled className="text-emerald-600 shrink-0 text-xs" />
-            <span>મોબાઈલ, આઈફોન, ટેબ્લેટ અને કોમ્પ્યુટરમાં તુરંત ડાઉનલોડ</span>
-          </div>
-          <div className="flex items-center gap-2">
-            <CheckCircleFilled className="text-emerald-600 shrink-0 text-xs" />
-            <span>પેમેન્ટ થતાં જ તમારા ઈમેલ પર તુરંત PDF ડિલિવરી</span>
-          </div>
-        </div>
-
-        {/* Pricing Header */}
-        <div className="flex items-baseline justify-between mb-2.5 px-0.5">
-          <div className="flex items-baseline gap-2">
-            <span className="text-2xl sm:text-3xl font-extrabold text-amber-800">₹૧૯૯</span>
-            <span className="text-[11px] text-slate-500 font-medium">(ઓલ-ઇન્ક્લુઝિવ કિંમત)</span>
-          </div>
-          <div className="flex items-center gap-1 text-[11px] font-bold text-amber-700">
-            <ThunderboltFilled className="text-amber-500" />
-            <span>Google Pay / PhonePe / Cards</span>
+          <div className="flex items-center gap-1.5">
+            <CheckCircleFilled className="text-emerald-600 shrink-0 text-[10px]" />
+            <span>ખરીદી થતાં જ તમારા ઈમેલ પર તુરંત ડિલિવરી (UPI/Cards)</span>
           </div>
         </div>
 
@@ -154,8 +144,8 @@ export const HomePageBookBuyModal: React.FC = () => {
           amountInRupees={199}
           itemName="જીવન જીતવું છે તો પરિવારથી શરૂઆત કરો (Master E-Book)"
           bookId="jivan-jitvu-che"
-          buttonText="હમણાં ખરીદો માત્ર ₹૧૯૯ માં • Instant Access"
-          buttonClassName="!w-full max-w-full !min-h-[48px] !h-auto !rounded-xl !bg-gradient-to-r !from-amber-600 !via-amber-500 !to-yellow-500 !px-4 !py-2.5 !text-sm sm:!text-base !font-bold !text-white hover:!opacity-95 !shadow-lg !border-0 flex items-center justify-center gap-2 transition-all cursor-pointer whitespace-normal text-center"
+          buttonText="હમણાં ખરીદો માત્ર ₹૧૯૯ માં"
+          buttonClassName="!w-full max-w-full !min-h-[42px] !h-auto !rounded-xl !bg-gradient-to-r !from-amber-600 !via-amber-500 !to-yellow-500 !px-3 !py-2 !text-xs sm:!text-sm !font-bold !text-white hover:!opacity-95 !shadow-md !border-0 flex items-center justify-center gap-1.5 transition-all cursor-pointer text-center leading-tight"
           onSuccess={() => {
             setOpen(false)
             if (typeof window !== 'undefined') {
@@ -164,23 +154,23 @@ export const HomePageBookBuyModal: React.FC = () => {
           }}
         />
 
-        {/* Secondary Free Sample & Combo Links */}
-        <div className="mt-3 text-center flex flex-col sm:flex-row items-center justify-center gap-2 sm:gap-4 text-xs">
+        {/* Secondary Free Sample Link */}
+        <div className="mt-2 text-center flex items-center justify-center gap-2 text-[10px] sm:text-[11px]">
           <Link
             to="/reader/jivan-jitvu-che"
             onClick={handleClose}
             className="text-slate-600 hover:text-amber-800 font-medium flex items-center gap-1 hover:underline"
           >
-            <EyeOutlined className="text-amber-600" />
-            <span>પ્રથમ ૧૫ પૃષ્ઠો મફત સેમ્પલ વાંચો →</span>
+            <EyeOutlined className="text-amber-600 text-xs" />
+            <span>પ્રથમ ૧૫ પૃષ્ઠો મફત વાંચો →</span>
           </Link>
-          <span className="hidden sm:inline text-slate-300">•</span>
+          <span className="text-slate-300">•</span>
           <Link
             to="/books/combo-bundle"
             onClick={handleClose}
-            className="text-amber-700 hover:text-amber-900 font-bold hover:underline"
+            className="text-amber-700 hover:text-amber-900 font-semibold hover:underline"
           >
-            બંને પુસ્તકો કોમ્બો (₹349) →
+            કોમ્બો બંડલ (₹૩૪૯) →
           </Link>
         </div>
       </div>
