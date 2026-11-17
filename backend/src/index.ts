@@ -7,6 +7,7 @@ import { subscribeRouter } from './routes/subscribe'
 import { paymentRouter } from './routes/payment'
 import { adminRouter } from './routes/admin'
 import { contactRouter } from './routes/contact'
+import { leadsRouter } from './routes/leads'
 
 import { rateLimiter } from './middleware/rateLimiter'
 
@@ -57,6 +58,7 @@ app.use('/api', subscribeRouter)
 app.use('/api', paymentRouter)
 app.use('/api', adminRouter)
 app.use('/api', contactRouter)
+app.use('/api', leadsRouter)
 
 
 

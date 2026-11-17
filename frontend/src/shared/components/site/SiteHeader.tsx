@@ -87,6 +87,15 @@ export function SiteHeader() {
         {/* Right: Actions & Clerk Auth Controls */}
         <div className="flex items-center gap-1.5 sm:gap-2 shrink-0 flex-nowrap">
 
+          {/* Direct Buy Book CTA */}
+          <Link to="/books/jivan-jitvu-che" className="shrink-0">
+            <button className="flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-amber-600 to-yellow-500 px-3 py-1.5 text-xs font-bold text-white shadow-sm hover:opacity-95 transition-all whitespace-nowrap">
+              <BookOutlined />
+              <span className="hidden sm:inline">ખરીદો પુસ્તક (₹199)</span>
+              <span className="sm:hidden">₹199 Book</span>
+            </button>
+          </Link>
+
           {/* Language Selector */}
           <Select
             value={language}
