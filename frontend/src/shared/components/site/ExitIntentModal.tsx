@@ -7,11 +7,15 @@ import {
   UserOutlined,
   MailOutlined,
 } from '@ant-design/icons'
+import { useLocation } from 'react-router-dom'
 import { API_URL } from '../../lib/api'
 
 const { Title, Paragraph } = Typography
 
 export const ExitIntentModal: React.FC = () => {
+  const location = useLocation()
+  const isHomepage = location.pathname === '/'
+
   const [open, setOpen] = useState(false)
   const [name, setName] = useState('')
   const [email, setEmail] = useState('')
@@ -19,6 +23,9 @@ export const ExitIntentModal: React.FC = () => {
   const [downloaded, setDownloaded] = useState(false)
 
   useEffect(() => {
+    // Suppress on homepage: HomePageBookBuyModal handles homepage visitors
+    if (isHomepage) return
+
     // Check if user already saw or dismissed in this session
     const seen = sessionStorage.getItem('mv_exit_intent_seen')
     if (seen) return
@@ -54,7 +61,10 @@ export const ExitIntentModal: React.FC = () => {
       window.removeEventListener('scroll', handleScroll)
       clearTimeout(mobileTimer)
     }
-  }, [])
+  }, [isHomepage])
+
+  // Don't render anything if on homepage
+  if (isHomepage) return null
 
   const handleSubmit = async () => {
     if (!name.trim()) {
@@ -117,6 +127,7 @@ export const ExitIntentModal: React.FC = () => {
       onCancel={() => setOpen(false)}
       footer={null}
       centered
+      zIndex={10050}
       width={460}
       style={{ maxWidth: 'calc(100vw - 24px)', margin: '0 auto' }}
       className="exit-intent-modal"
