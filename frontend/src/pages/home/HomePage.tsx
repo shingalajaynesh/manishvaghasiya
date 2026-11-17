@@ -31,6 +31,7 @@ import { useNavigate } from 'react-router-dom'
 import { SeoHead } from '../../shared/components/site/SeoHead'
 import { useLanguage } from '../../shared/lib/language'
 import { EventPhotoCarousel } from '../../features/home/components/EventPhotoCarousel'
+import { HomePageBookBuyModal } from '../../shared/components/site/HomePageBookBuyModal'
 
 const { Paragraph, Text, Title } = Typography
 
@@ -473,6 +474,9 @@ export function HomePage() {
           </div>
         </div>
       </PageSection>
+
+      {/* Main Page High-Converting Book Purchase Modal */}
+      <HomePageBookBuyModal />
     </>
   )
 }
