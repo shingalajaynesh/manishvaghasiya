@@ -8,7 +8,6 @@ import {
   ThunderboltFilled,
   DownloadOutlined,
   BookOutlined,
-  MobileOutlined,
   MailOutlined,
   UserOutlined,
 } from '@ant-design/icons'
@@ -48,22 +47,20 @@ export const RazorpayCheckout: React.FC<RazorpayCheckoutProps> = ({
   bookId = 'jivan-jitvu-che',
   customerName = '',
   customerEmail = '',
-  customerPhone = '',
   buttonText,
   buttonClassName,
   onSuccess,
 }) => {
   const { message } = App.useApp()
-  const { user, isSignedIn } = useUser()
+  const { user } = useUser()
 
   const [loading, setLoading] = useState(false)
   const [modalOpen, setModalOpen] = useState(false)
   const [successModalOpen, setSuccessModalOpen] = useState(false)
 
-  // Form states for guest checkout
+  // Form states for guest checkout (Name + Email only, zero phone required)
   const [name, setName] = useState(customerName || user?.fullName || user?.firstName || '')
   const [email, setEmail] = useState(customerEmail || user?.primaryEmailAddress?.emailAddress || '')
-  const [phone, setPhone] = useState(customerPhone || '')
 
   // Success state for immediate post-purchase fulfillment
   const [completedPurchase, setCompletedPurchase] = useState<{
@@ -95,11 +92,11 @@ export const RazorpayCheckout: React.FC<RazorpayCheckoutProps> = ({
   }
 
   const handleStartCheckout = () => {
-    // If user is already signed in or details are fully supplied, proceed directly to payment
+    // If user details are already fully supplied, proceed directly to payment
     const activeEmail = email || user?.primaryEmailAddress?.emailAddress
     const activeName = name || user?.fullName || user?.firstName
-    if (activeEmail && activeName && phone.length >= 10) {
-      executeRazorpay(activeName, activeEmail, phone)
+    if (activeEmail && activeName && activeEmail.includes('@')) {
+      executeRazorpay(activeName, activeEmail)
     } else {
       // Pre-fill from Clerk if available
       if (user?.primaryEmailAddress?.emailAddress && !email) {
@@ -112,7 +109,7 @@ export const RazorpayCheckout: React.FC<RazorpayCheckoutProps> = ({
     }
   }
 
-  const executeRazorpay = async (buyerName: string, buyerEmail: string, buyerPhone: string) => {
+  const executeRazorpay = async (buyerName: string, buyerEmail: string) => {
     if (!buyerEmail || !buyerEmail.includes('@')) {
       message.error('કૃપા કરીને માન્ય ઈમેલ દાખલ કરો (Please enter a valid email address)')
       return
@@ -136,7 +133,6 @@ export const RazorpayCheckout: React.FC<RazorpayCheckoutProps> = ({
           amountInRupees,
           buyerName: buyerName.trim() || 'Valued Reader',
           buyerEmail: buyerEmail.trim(),
-          buyerPhone: buyerPhone.trim(),
           bookId,
           itemName,
         }),
@@ -158,7 +154,7 @@ export const RazorpayCheckout: React.FC<RazorpayCheckoutProps> = ({
 
       const razorpayKey = import.meta.env.VITE_RAZORPAY_KEY_ID || orderData.keyId
 
-      // 2. Open Razorpay Modal with Native UPI support
+      // 2. Open Razorpay Modal with Native UPI support (no phone number required)
       const options = {
         key: razorpayKey,
         amount: orderData.amount,
@@ -169,7 +165,6 @@ export const RazorpayCheckout: React.FC<RazorpayCheckoutProps> = ({
         prefill: {
           name: buyerName.trim(),
           email: buyerEmail.trim(),
-          contact: buyerPhone.trim(),
         },
         theme: {
           color: '#d97706',
@@ -187,7 +182,6 @@ export const RazorpayCheckout: React.FC<RazorpayCheckoutProps> = ({
                 razorpay_signature: razorpayResponse.razorpay_signature,
                 buyerName: buyerName.trim(),
                 buyerEmail: buyerEmail.trim(),
-                buyerPhone: buyerPhone.trim(),
                 amount: amountInRupees,
                 bookId,
                 itemName,
@@ -331,23 +325,7 @@ export const RazorpayCheckout: React.FC<RazorpayCheckoutProps> = ({
 
             <div>
               <label className="mb-1 block text-xs font-semibold text-slate-700">
-                વોટ્સએપ નંબર (WhatsApp Mobile) *
-              </label>
-              <Input
-                size="large"
-                prefix={<MobileOutlined className="text-slate-400" />}
-                placeholder="૧૦ અંકનો નંબર (e.g. 9876543210)"
-                maxLength={10}
-                value={phone}
-                onChange={(e) => setPhone(e.target.value.replace(/\D/g, ''))}
-                className="!rounded-xl"
-              />
-              <span className="text-[11px] text-slate-400">પુસ્તકની ડાઉનલોડ લિંક વોટ્સએપ પર મેળવવા માટે</span>
-            </div>
-
-            <div>
-              <label className="mb-1 block text-xs font-semibold text-slate-700">
-                ઈમેલ આઈડી (Email Address for Receipt) *
+                ઈમેલ આઈડી (Email Address for Instant Access & Receipt) *
               </label>
               <Input
                 size="large"
@@ -358,6 +336,7 @@ export const RazorpayCheckout: React.FC<RazorpayCheckoutProps> = ({
                 onChange={(e) => setEmail(e.target.value)}
                 className="!rounded-xl"
               />
+              <span className="text-[11px] text-slate-400">પુસ્તકની ડાઉનલોડ લિંક અને રસીદ ઈમેલ પર મોકલવામાં આવશે</span>
             </div>
           </div>
 
@@ -366,7 +345,7 @@ export const RazorpayCheckout: React.FC<RazorpayCheckoutProps> = ({
             size="large"
             block
             loading={loading}
-            onClick={() => executeRazorpay(name, email, phone)}
+            onClick={() => executeRazorpay(name, email)}
             className="!mt-5 !h-12 !rounded-xl !bg-gradient-to-r !from-amber-600 !to-yellow-500 !text-base !font-bold hover:!opacity-95 !shadow-md"
           >
             Pay ₹{amountInRupees} via UPI / Card

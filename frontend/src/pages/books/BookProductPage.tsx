@@ -7,6 +7,7 @@ import {
   EyeOutlined,
   FireOutlined,
   LockOutlined,
+  MailOutlined,
   MobileOutlined,
   SafetyCertificateFilled,
   SafetyCertificateOutlined,
@@ -664,8 +665,8 @@ export function BookProductPage() {
                     <span>Razorpay Secure</span>
                   </div>
                   <div className="p-2 rounded-xl bg-slate-50 border border-slate-100">
-                    <MobileOutlined className="text-blue-500 text-sm mb-1 block" />
-                    <span>WhatsApp Delivery</span>
+                    <MailOutlined className="text-blue-500 text-sm mb-1 block" />
+                    <span>Email Delivery</span>
                   </div>
                 </div>
               </div>

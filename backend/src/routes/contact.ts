@@ -10,6 +10,7 @@ const contactSchema = z.object({
   name: z.string().min(2, 'Name must be at least 2 characters').max(100, 'Name cannot exceed 100 characters'),
   email: z.string().email('Please provide a valid email address'),
   phone: z.string().max(20, 'Phone cannot exceed 20 characters').optional(),
+  city: z.string().max(100, 'City cannot exceed 100 characters').optional(),
   subject: z.string().min(2, 'Subject must be at least 2 characters').max(200, 'Subject cannot exceed 200 characters'),
   message: z.string().min(10, 'Message must be at least 10 characters').max(3000, 'Message cannot exceed 3000 characters'),
 })
@@ -56,7 +57,7 @@ contactRouter.post('/contact', contactRateLimiter, async (req, res) => {
     })
   }
 
-  const { name, email, phone, subject, message } = parsed.data
+  const { name, email, phone, city, subject, message } = parsed.data
   const ip = (req.headers['x-forwarded-for'] as string) || req.socket.remoteAddress
 
   try {
@@ -65,6 +66,7 @@ contactRouter.post('/contact', contactRateLimiter, async (req, res) => {
       name,
       email,
       phone,
+      city,
       subject,
       message,
       ip,

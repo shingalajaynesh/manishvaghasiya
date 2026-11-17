@@ -4,19 +4,21 @@ import { BookLead } from '../models/BookLead'
 
 export const leadsRouter = Router()
 
-// 1. Claim Free Chapter & Capture WhatsApp Lead
+// 1. Claim Free Chapter & Capture Email Lead
 leadsRouter.post('/leads/claim-free-chapter', async (req: Request, res: Response) => {
   try {
-    const { name, whatsapp, email, bookId = 'jivan-jitvu-che', source = 'exit-intent' } = req.body || {}
+    const { name, email, whatsapp, bookId = 'jivan-jitvu-che', source = 'exit-intent' } = req.body || {}
 
     if (!name || typeof name !== 'string' || name.trim().length === 0) {
       return res.status(400).json({ error: 'કૃપા કરીને તમારું નામ દાખલ કરો (Please enter your name).' })
     }
 
-    const cleanPhone = (whatsapp || '').toString().replace(/\D/g, '')
-    if (cleanPhone.length < 10) {
-      return res.status(400).json({ error: 'કૃપા કરીને ૧૦ અંકનો માન્ય વોટ્સએપ નંબર દાખલ કરો (Please enter a valid 10-digit WhatsApp number).' })
+    if (!email || typeof email !== 'string' || !email.includes('@')) {
+      return res.status(400).json({ error: 'કૃપા કરીને માન્ય ઈમેલ દાખલ કરો (Please enter a valid email address).' })
     }
+
+    const cleanEmail = email.trim().toLowerCase()
+    const cleanPhone = whatsapp ? whatsapp.toString().replace(/\D/g, '') : undefined
 
     // Save lead to MongoDB if connected
     const isMongoConnected = mongoose.connection.readyState === 1
@@ -24,13 +26,13 @@ leadsRouter.post('/leads/claim-free-chapter', async (req: Request, res: Response
       try {
         await BookLead.create({
           name: name.trim(),
-          whatsapp: cleanPhone,
-          email: (email || '').trim().toLowerCase(),
+          email: cleanEmail,
+          whatsapp: cleanPhone || undefined,
           bookId: bookId.trim(),
           source: source.trim(),
           status: 'free_claimed',
         })
-        console.log(`✅ Saved new WhatsApp lead: ${name} (${cleanPhone}) for book: ${bookId}`)
+        console.log(`✅ Saved new lead: ${name} (${cleanEmail}) for book: ${bookId}`)
       } catch (dbErr) {
         console.error('Error saving lead to MongoDB:', dbErr)
       }
@@ -50,7 +52,7 @@ leadsRouter.post('/leads/claim-free-chapter', async (req: Request, res: Response
       message: 'તમારું મફત પ્રકરણ સફળતાપૂર્વક તૈયાર છે!',
       downloadUrl: downloadPath,
       name: name.trim(),
-      whatsapp: cleanPhone,
+      email: cleanEmail,
     })
   } catch (error: any) {
     console.error('Error capturing lead:', error)

@@ -4,7 +4,6 @@ import { Outlet, useLocation } from 'react-router-dom'
 import { CookieConsentBanner } from '../site/CookieConsentBanner'
 import { Footer } from '../site/Footer'
 import { SiteHeader } from '../site/SiteHeader'
-import { FloatingWhatsAppWidget } from '../site/FloatingWhatsAppWidget'
 import { ExitIntentModal } from '../site/ExitIntentModal'
 
 const { Content } = Layout
@@ -27,7 +26,6 @@ export function SiteLayout() {
         <Outlet />
       </Content>
       <Footer />
-      <FloatingWhatsAppWidget />
       <ExitIntentModal />
       <CookieConsentBanner />
     </Layout>

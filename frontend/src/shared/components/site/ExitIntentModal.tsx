@@ -5,7 +5,7 @@ import {
   GiftFilled,
   SafetyCertificateOutlined,
   UserOutlined,
-  WhatsAppOutlined,
+  MailOutlined,
 } from '@ant-design/icons'
 import { API_URL } from '../../lib/api'
 
@@ -14,7 +14,7 @@ const { Title, Paragraph } = Typography
 export const ExitIntentModal: React.FC = () => {
   const [open, setOpen] = useState(false)
   const [name, setName] = useState('')
-  const [whatsapp, setWhatsapp] = useState('')
+  const [email, setEmail] = useState('')
   const [loading, setLoading] = useState(false)
   const [downloaded, setDownloaded] = useState(false)
 
@@ -61,9 +61,8 @@ export const ExitIntentModal: React.FC = () => {
       notification.warning({ message: 'કૃપા કરીને તમારું નામ દાખલ કરો' })
       return
     }
-    const clean = whatsapp.replace(/\D/g, '')
-    if (clean.length < 10) {
-      notification.warning({ message: 'કૃપા કરીને ૧૦ અંકનો માન્ય વોટ્સએપ નંબર દાખલ કરો' })
+    if (!email.trim() || !email.includes('@')) {
+      notification.warning({ message: 'કૃપા કરીને માન્ય ઈમેલ આઈડી દાખલ કરો' })
       return
     }
 
@@ -74,7 +73,7 @@ export const ExitIntentModal: React.FC = () => {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           name: name.trim(),
-          whatsapp: clean,
+          email: email.trim().toLowerCase(),
           bookId: 'jivan-jitvu-che',
           source: 'exit-intent',
         }),
@@ -151,18 +150,18 @@ export const ExitIntentModal: React.FC = () => {
 
             <div>
               <label className="mb-1 block text-xs font-semibold text-slate-700">
-                વોટ્સએપ નંબર (WhatsApp Mobile) *
+                તમારું ઈમેલ આઈડી (Email Address) *
               </label>
               <Input
                 size="large"
-                prefix={<WhatsAppOutlined className="text-emerald-500" />}
-                placeholder="૧૦ અંકનો નંબર (e.g. 9876543210)"
-                maxLength={10}
-                value={whatsapp}
-                onChange={(e) => setWhatsapp(e.target.value.replace(/\D/g, ''))}
+                type="email"
+                prefix={<MailOutlined className="text-amber-500" />}
+                placeholder="yourname@gmail.com"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
                 className="!rounded-xl"
               />
-              <span className="text-[11px] text-slate-400">પીડીએફ ડાઉનલોડ લિંક માટે</span>
+              <span className="text-[11px] text-slate-400">ઇન્સ્ટન્ટ સેમ્પલ પીડીએફ ડાઉનલોડ માટે</span>
             </div>
 
             <Button

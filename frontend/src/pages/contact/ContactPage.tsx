@@ -20,7 +20,7 @@ export function ContactPage() {
   const [contactData, setContactData] = useState({
     name: '',
     email: '',
-    phone: '',
+    city: '',
     subject: '',
     message: '',
   })
@@ -114,7 +114,7 @@ export function ContactPage() {
                 className="mt-4 !rounded-xl"
                 onClick={() => {
                   setSubmitted(false)
-                  setContactData({ name: '', email: '', phone: '', subject: '', message: '' })
+                  setContactData({ name: '', email: '', city: '', subject: '', message: '' })
                 }}
               >
                 Send Another Message
@@ -145,11 +145,11 @@ export function ContactPage() {
               </div>
               <div className="grid gap-4 sm:grid-cols-2">
                 <div>
-                  <label className="block text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)] mb-1">Phone Number (Optional)</label>
+                  <label className="block text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)] mb-1">City / Location (Optional)</label>
                   <Input
-                    placeholder="+91 98765 43210"
-                    value={contactData.phone}
-                    onChange={(e) => setContactData({ ...contactData, phone: e.target.value })}
+                    placeholder="e.g. Surat, Gujarat"
+                    value={contactData.city}
+                    onChange={(e) => setContactData({ ...contactData, city: e.target.value })}
                   />
                 </div>
                 <div>
