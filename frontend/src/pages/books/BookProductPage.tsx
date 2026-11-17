@@ -459,7 +459,7 @@ export function BookProductPage() {
               <img
                 src={book.coverImage}
                 alt={book.title}
-                className="w-9 h-12 object-cover rounded shadow border border-amber-200"
+                className="w-9 h-12 object-cover rounded shadow border border-amber-200 shrink-0"
               />
               <div className="truncate">
                 <p className="text-xs font-bold text-slate-900 truncate leading-tight">
@@ -583,7 +583,7 @@ export function BookProductPage() {
                       મનીષ વાઘાણિયા (Manish Vaghasiya)
                     </p>
                     <p className="text-[11px] text-slate-500">
-                      1.5M+ Instagram • Transformational Speaker & Author
+                      ગુજરાતી લેખક અને પ્રેરક વક્તા • 20+ Years Mentoring
                     </p>
                   </div>
                 </div>
@@ -616,7 +616,7 @@ export function BookProductPage() {
                     </div>
                     <div className="flex items-center gap-2">
                       <CheckCircleFilled className="text-emerald-600" />
-                      <span>તમારા વોટ્સએપ અને ઈમેલ પર તુરંત ડાઉનલોડ લિંકની ડિલિવરી</span>
+                      <span>તમારા ઈમેલ પર તુરંત ડાઉનલોડ લિંક અને બ્રાઉઝરમાં ઇન્સ્ટન્ટ PDF સેવ</span>
                     </div>
                     <div className="flex items-center gap-2">
                       <SafetyCertificateFilled className="text-blue-600" />

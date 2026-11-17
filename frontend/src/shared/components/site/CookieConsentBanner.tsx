@@ -74,7 +74,7 @@ export function CookieConsentBanner() {
   return (
     <aside
       aria-label="Cookie consent banner"
-      className="fixed bottom-4 left-4 right-4 z-[9999] mx-auto max-w-4xl rounded-2xl border border-[var(--line-soft)] bg-white/95 p-5 shadow-editorial-lg backdrop-blur-md sm:p-6"
+      className="fixed bottom-2 left-2 right-2 sm:bottom-4 sm:left-4 sm:right-4 z-[9999] mx-auto max-w-4xl rounded-2xl border border-[var(--line-soft)] bg-white/95 p-3.5 sm:p-6 shadow-editorial-lg backdrop-blur-md"
     >
       <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
         <div className="space-y-2 lg:max-w-2xl">

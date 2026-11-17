@@ -287,21 +287,22 @@ export function ArticlePage() {
                     {recommendedBook.desc}
                   </p>
 
-                  <div className="flex flex-wrap items-center gap-3">
+                  <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
                     <RazorpayCheckout
                       amountInRupees={recommendedBook.price}
                       itemName={recommendedBook.title}
                       bookId={recommendedBook.id}
                       buttonText={`Buy Master Book (₹${recommendedBook.price})`}
-                      buttonClassName="!h-11 !rounded-xl !bg-gradient-to-r !from-amber-600 !to-yellow-500 !px-5 !text-sm !font-bold !text-white hover:!opacity-95 shadow-md flex items-center gap-2"
+                      buttonClassName="!w-full sm:!w-auto !h-11 !rounded-xl !bg-gradient-to-r !from-amber-600 !to-yellow-500 !px-5 !text-sm !font-bold !text-white hover:!opacity-95 shadow-md flex items-center justify-center gap-2"
                     />
-                    <Link to={recommendedBook.previewLink}>
+                    <Link to={recommendedBook.previewLink} className="w-full sm:w-auto">
                       <Button
                         size="middle"
                         icon={<EyeOutlined />}
+                        block
                         className="!h-11 !rounded-xl !border-amber-300 !text-amber-900 !font-semibold hover:!bg-amber-50"
                       >
-                        Preview First 15 Pages Free
+                        Preview 15 Pages Free
                       </Button>
                     </Link>
                   </div>

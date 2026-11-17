@@ -118,6 +118,7 @@ export const ExitIntentModal: React.FC = () => {
       footer={null}
       centered
       width={460}
+      style={{ maxWidth: 'calc(100vw - 24px)', margin: '0 auto' }}
       className="exit-intent-modal"
     >
       <div className="pt-2 pb-1 text-center">

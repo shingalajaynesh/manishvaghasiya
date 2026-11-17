@@ -285,6 +285,7 @@ export const RazorpayCheckout: React.FC<RazorpayCheckoutProps> = ({
         centered
         className="frictionless-checkout-modal"
         width={440}
+        style={{ maxWidth: 'calc(100vw - 24px)', margin: '0 auto' }}
       >
         <div className="pt-2 pb-1 text-center">
           <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-amber-100 text-amber-700">
@@ -372,6 +373,7 @@ export const RazorpayCheckout: React.FC<RazorpayCheckoutProps> = ({
         footer={null}
         centered
         width={480}
+        style={{ maxWidth: 'calc(100vw - 24px)', margin: '0 auto' }}
       >
         <div className="py-3 text-center">
           <div className="mx-auto mb-3 flex h-16 w-16 items-center justify-center rounded-full bg-emerald-100 text-emerald-600">

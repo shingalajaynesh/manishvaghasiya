@@ -74,18 +74,18 @@ export function SiteHeader() {
   return (
     <header className="sticky top-0 z-40 w-full border-b border-[var(--line-soft)] bg-[var(--bg-layout)]/95 backdrop-blur-md transition-all duration-300 shadow-[0_1px_3px_rgba(0,0,0,0.03)]">
       <CustomUserProfile open={profileModalOpen} onClose={() => setProfileModalOpen(false)} />
-      <div className="editorial-container flex h-16 flex-nowrap items-center justify-between gap-4 px-3 sm:px-6">
+      <div className="editorial-container flex h-16 flex-nowrap items-center justify-between gap-2 sm:gap-4 px-2 sm:px-6">
 
         {/* Left: Brand Logo & Name */}
-        <Link to={routePaths.home} className="flex items-center gap-2.5 shrink-0 min-w-0">
-          <div className="relative h-9 w-9 shrink-0 overflow-hidden rounded-full border-2 border-[#D4A017] shadow-sm">
+        <Link to={routePaths.home} className="flex items-center gap-2 shrink min-w-0">
+          <div className="relative h-8 w-8 sm:h-9 sm:w-9 shrink-0 overflow-hidden rounded-full border-2 border-[#D4A017] shadow-sm">
             <img
               src={speakerMedia.heroStage}
               alt="Manish Vaghasiya"
               className="h-full w-full object-cover"
             />
           </div>
-          <span className="font-playfair text-base sm:text-lg font-bold tracking-tight text-[var(--text-strong)] whitespace-nowrap">
+          <span className="font-playfair text-sm sm:text-base font-bold tracking-tight text-[var(--text-strong)] truncate">
             Manish Vaghasiya
           </span>
         </Link>
@@ -174,61 +174,67 @@ export function SiteHeader() {
         </nav>
 
         {/* Right: Actions & Clerk Auth Controls */}
-        <div className="flex items-center gap-2 sm:gap-3 shrink-0 flex-nowrap">
+        <div className="flex items-center gap-1.5 sm:gap-3 shrink-0 flex-nowrap">
 
           {/* High-Converting Direct Book CTA */}
           <Link to="/books/jivan-jitvu-che" className="shrink-0">
-            <button className="flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-amber-600 to-yellow-500 px-3.5 py-1.5 text-xs font-bold text-white shadow-sm hover:opacity-95 transition-all whitespace-nowrap cursor-pointer border-0">
+            <button className="flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-amber-600 to-yellow-500 px-3 py-1.5 text-xs font-bold text-white shadow-xs hover:opacity-95 transition-all whitespace-nowrap cursor-pointer border-0">
               <BookOutlined />
               <span className="hidden sm:inline">ખરીદો પુસ્તક (₹199)</span>
               <span className="sm:hidden">₹199 Book</span>
             </button>
           </Link>
 
-          {/* Language Selector */}
-          <Select
-            value={language}
-            onChange={setLanguage}
-            options={languageOptions}
-            className="w-[82px] sm:w-[92px] !rounded-lg"
-            size="small"
-          />
+          {/* Language Selector (Desktop / Tablet - hidden on small mobile to prevent overflow) */}
+          <div className="hidden sm:block">
+            <Select
+              value={language}
+              onChange={setLanguage}
+              options={languageOptions}
+              className="w-[82px] sm:w-[92px] !rounded-lg"
+              size="small"
+            />
+          </div>
 
-          {/* Signed In State */}
+          {/* Signed In State (Desktop / Tablet) */}
           <SignedIn>
-            <button
-              onClick={() => setProfileModalOpen(true)}
-              className="flex items-center gap-1.5 rounded-full border border-amber-400 bg-amber-50 p-1 pr-2.5 text-xs font-bold text-slate-800 shadow-sm hover:bg-amber-100 transition-all cursor-pointer"
-              title="Open My Profile & Dashboard"
-            >
-              {user?.imageUrl ? (
-                <img src={user.imageUrl} alt="Profile" className="h-6 w-6 rounded-full object-cover border border-amber-500" />
-              ) : (
-                <div className="flex h-6 w-6 items-center justify-center rounded-full bg-[#D4A017] text-white text-xs font-bold">
-                  {user?.firstName ? user.firstName[0] : 'U'}
-                </div>
-              )}
-              <span className="max-w-[70px] truncate">{user?.firstName || 'Account'}</span>
-            </button>
+            <div className="hidden sm:block">
+              <button
+                onClick={() => setProfileModalOpen(true)}
+                className="flex items-center gap-1.5 rounded-full border border-amber-400 bg-amber-50 p-1 pr-2.5 text-xs font-bold text-slate-800 shadow-sm hover:bg-amber-100 transition-all cursor-pointer"
+                title="Open My Profile & Dashboard"
+              >
+                {user?.imageUrl ? (
+                  <img src={user.imageUrl} alt="Profile" className="h-6 w-6 rounded-full object-cover border border-amber-500" />
+                ) : (
+                  <div className="flex h-6 w-6 items-center justify-center rounded-full bg-[#D4A017] text-white text-xs font-bold">
+                    {user?.firstName ? user.firstName[0] : 'U'}
+                  </div>
+                )}
+                <span className="max-w-[70px] truncate">{user?.firstName || 'Account'}</span>
+              </button>
+            </div>
           </SignedIn>
 
-          {/* Signed Out State */}
+          {/* Signed Out State (Desktop / Tablet) */}
           <SignedOut>
-            <Link to="/sign-in">
-              <button className="flex items-center gap-1 rounded-lg border border-[var(--line-strong)] bg-white px-2.5 py-1.5 text-xs font-bold text-[var(--text-strong)] shadow-sm hover:bg-amber-50 transition-all whitespace-nowrap cursor-pointer">
-                <UserOutlined />
-                <span>Sign In</span>
-              </button>
-            </Link>
+            <div className="hidden sm:block">
+              <Link to="/sign-in">
+                <button className="flex items-center gap-1 rounded-lg border border-[var(--line-strong)] bg-white px-2.5 py-1.5 text-xs font-bold text-[var(--text-strong)] shadow-sm hover:bg-amber-50 transition-all whitespace-nowrap cursor-pointer">
+                  <UserOutlined />
+                  <span>Sign In</span>
+                </button>
+              </Link>
+            </div>
           </SignedOut>
 
           {/* Mobile / Tablet Menu Button */}
           <button
             onClick={() => setMobileMenuOpen(true)}
-            className="flex h-8 w-8 items-center justify-center rounded-lg border border-[var(--line-soft)] bg-white text-[var(--text-strong)] shadow-sm hover:bg-amber-50 lg:hidden cursor-pointer"
+            className="flex h-9 w-9 items-center justify-center rounded-xl border border-[var(--line-soft)] bg-white text-[var(--text-strong)] shadow-xs hover:bg-amber-50 lg:hidden cursor-pointer"
             aria-label="Toggle Menu"
           >
-            <MenuOutlined className="text-sm" />
+            <MenuOutlined className="text-base" />
           </button>
         </div>
       </div>
@@ -239,10 +245,11 @@ export function SiteHeader() {
         open={mobileMenuOpen}
         onClose={() => setMobileMenuOpen(false)}
         closeIcon={<CloseOutlined className="text-base text-[var(--text-strong)]" />}
+        width="86%"
         title={
           <div className="flex items-center gap-2">
             <span className="font-playfair text-base font-bold text-[var(--text-strong)]">
-              {translate({ en: 'Navigation Menu', hi: 'नेविगेशन मेनू', gu: 'નેવિગેશન મેનૂ' }, language)}
+              {translate({ en: 'Menu & Language', hi: 'मेनू और भाषा', gu: 'મેનૂ અને ભાષા' }, language)}
             </span>
           </div>
         }
@@ -252,6 +259,22 @@ export function SiteHeader() {
         }}
       >
         <div className="flex flex-col gap-2">
+          {/* Mobile Language Selector Widget */}
+          <div className="mb-3 flex items-center justify-between rounded-xl bg-white p-3 border border-amber-200/80 shadow-xs">
+            <span className="text-xs font-semibold text-slate-700 flex items-center gap-1.5">
+              <span>🌐</span>
+              <span>{translate({ en: 'Language', hi: 'भाषा', gu: 'ભાષા' }, language)}</span>
+            </span>
+            <Select
+              value={language}
+              onChange={setLanguage}
+              options={languageOptions}
+              className="w-[120px] !rounded-lg"
+              size="middle"
+            />
+          </div>
+
+          {/* Navigation Links */}
           {primaryNavigation.map((item) => {
             const isActive = selectedKey === item.to
             return (
@@ -259,10 +282,11 @@ export function SiteHeader() {
                 key={item.to}
                 to={item.to}
                 onClick={() => setMobileMenuOpen(false)}
-                className={`flex items-center gap-3 rounded-xl px-4 py-2.5 text-sm font-semibold transition-all ${isActive
+                className={`flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-semibold transition-all ${
+                  isActive
                     ? 'bg-[#D4A017] text-white shadow-md font-bold'
                     : 'bg-white text-[var(--text-strong)] border border-[var(--line-soft)] hover:bg-amber-50'
-                  }`}
+                }`}
               >
                 <span className="text-base">{NAV_ICONS[item.labelKey]}</span>
                 <span>{translate(siteDictionary.navigation[item.labelKey], language)}</span>
@@ -272,10 +296,30 @@ export function SiteHeader() {
 
           <div className="mt-4 pt-4 border-t border-[var(--line-soft)] space-y-3">
             <SignedIn>
+              <button
+                onClick={() => {
+                  setMobileMenuOpen(false)
+                  setProfileModalOpen(true)
+                }}
+                className="w-full flex items-center justify-between rounded-xl bg-amber-50 border border-amber-300 p-3 text-sm font-bold text-slate-800 shadow-xs cursor-pointer"
+              >
+                <div className="flex items-center gap-2.5 min-w-0">
+                  {user?.imageUrl ? (
+                    <img src={user.imageUrl} alt="Profile" className="h-8 w-8 rounded-full object-cover border border-amber-500" />
+                  ) : (
+                    <div className="flex h-8 w-8 items-center justify-center rounded-full bg-[#D4A017] text-white text-xs font-bold">
+                      {user?.firstName ? user.firstName[0] : 'U'}
+                    </div>
+                  )}
+                  <span className="truncate">{user?.fullName || user?.firstName || 'My Account'}</span>
+                </div>
+                <span className="text-xs text-amber-700 font-semibold underline shrink-0">Profile →</span>
+              </button>
+
               <Link
                 to={routePaths.dashboard}
                 onClick={() => setMobileMenuOpen(false)}
-                className="flex items-center justify-center gap-2 rounded-xl bg-[#D4A017] p-2.5 text-sm font-bold text-white shadow-md"
+                className="flex items-center justify-center gap-2 rounded-xl bg-[#D4A017] p-3 text-sm font-bold text-white shadow-md"
               >
                 <DashboardOutlined />
                 <span>Go to User Dashboard</span>
@@ -286,19 +330,19 @@ export function SiteHeader() {
               <Link
                 to="/sign-in"
                 onClick={() => setMobileMenuOpen(false)}
-                className="w-full flex items-center justify-center gap-2 rounded-xl border border-[var(--line-strong)] bg-white p-2.5 text-sm font-bold text-[var(--text-strong)] shadow-sm"
+                className="w-full flex items-center justify-center gap-2 rounded-xl border border-[var(--line-strong)] bg-white p-3 text-sm font-bold text-[var(--text-strong)] shadow-xs"
               >
-                <UserOutlined />
+                <UserOutlined className="text-base text-amber-600" />
                 <span>Sign In / Register Account</span>
               </Link>
 
               <Link
-                to={routePaths.resources}
+                to="/books/jivan-jitvu-che"
                 onClick={() => setMobileMenuOpen(false)}
-                className="flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#D4A017] to-[#b88910] p-2.5 text-sm font-bold text-white shadow-md"
+                className="flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-amber-600 via-amber-500 to-yellow-500 p-3 text-sm font-bold text-white shadow-md"
               >
                 <BookOutlined />
-                <span>Buy E-Books (₹199+)</span>
+                <span>ખરીદો પુસ્તક (માત્ર ₹199)</span>
               </Link>
             </SignedOut>
           </div>

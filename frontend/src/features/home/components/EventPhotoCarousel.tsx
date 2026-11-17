@@ -103,7 +103,7 @@ export const EventPhotoCarousel: React.FC = () => {
         {HIGHLIGHT_PHOTOS.map((url, idx) => (
           <div
             key={idx}
-            className="group relative h-64 w-80 shrink-0 snap-start overflow-hidden rounded-2xl border border-[var(--line-soft)] bg-slate-950 shadow-md transition-all duration-300 hover:shadow-xl hover:scale-[1.02]"
+            className="group relative h-52 w-72 sm:h-64 sm:w-80 shrink-0 snap-start overflow-hidden rounded-2xl border border-[var(--line-soft)] bg-slate-950 shadow-md transition-all duration-300 hover:shadow-xl hover:scale-[1.02]"
           >
             <img
               src={url}

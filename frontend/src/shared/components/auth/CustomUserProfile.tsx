@@ -87,6 +87,7 @@ export const CustomUserProfile: React.FC<CustomUserProfileProps> = ({ open, onCl
       footer={null}
       centered
       width={460}
+      style={{ maxWidth: 'calc(100vw - 24px)', margin: '0 auto' }}
       className="custom-profile-modal"
     >
       <div className="p-2 sm:p-4 text-center">
