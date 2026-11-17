@@ -12,8 +12,10 @@ import {
   MailOutlined,
   DashboardOutlined,
   CloseOutlined,
+  DownOutlined,
 } from '@ant-design/icons'
-import { Drawer, Select } from 'antd'
+import { Drawer, Select, Dropdown } from 'antd'
+import type { MenuProps } from 'antd'
 import { primaryNavigation, routePaths } from '../../../content/routes'
 import { languageOptions, siteDictionary, translate } from '../../../content/i18n'
 import { speakerMedia } from '../../../content/speakerMedia'
@@ -46,10 +48,33 @@ export function SiteHeader() {
     return match?.to ?? routePaths.home
   }, [location.pathname])
 
+  const mediaItems: MenuProps['items'] = [
+    {
+      key: 'photos',
+      label: (
+        <Link to={routePaths.photos} className="flex items-center gap-2 py-1 text-sm font-medium">
+          <PictureOutlined className="text-amber-600" />
+          <span>{translate(siteDictionary.navigation.photos, language)}</span>
+        </Link>
+      ),
+    },
+    {
+      key: 'videos',
+      label: (
+        <Link to={routePaths.videos} className="flex items-center gap-2 py-1 text-sm font-medium">
+          <VideoCameraOutlined className="text-amber-600" />
+          <span>{translate(siteDictionary.navigation.videos, language)}</span>
+        </Link>
+      ),
+    },
+  ]
+
+  const isMediaActive = location.pathname.startsWith('/photos') || location.pathname.startsWith('/videos')
+
   return (
-    <header className="sticky top-0 z-40 w-full border-b border-[var(--line-soft)] bg-[var(--bg-layout)]/95 backdrop-blur-md transition-all duration-300">
+    <header className="sticky top-0 z-40 w-full border-b border-[var(--line-soft)] bg-[var(--bg-layout)]/95 backdrop-blur-md transition-all duration-300 shadow-[0_1px_3px_rgba(0,0,0,0.03)]">
       <CustomUserProfile open={profileModalOpen} onClose={() => setProfileModalOpen(false)} />
-      <div className="editorial-container flex h-16 flex-nowrap items-center justify-between gap-2 px-2 sm:px-4">
+      <div className="editorial-container flex h-16 flex-nowrap items-center justify-between gap-4 px-3 sm:px-6">
 
         {/* Left: Brand Logo & Name */}
         <Link to={routePaths.home} className="flex items-center gap-2.5 shrink-0 min-w-0">
@@ -60,36 +85,100 @@ export function SiteHeader() {
               className="h-full w-full object-cover"
             />
           </div>
-          <span className="font-playfair text-sm sm:text-base font-bold tracking-tight text-[var(--text-strong)] whitespace-nowrap">
+          <span className="font-playfair text-base sm:text-lg font-bold tracking-tight text-[var(--text-strong)] whitespace-nowrap">
             Manish Vaghasiya
           </span>
         </Link>
 
-        {/* Center: Desktop Nav Items (Single Line, Compact Spacing) */}
-        <nav className="hidden xl:flex items-center gap-1 shrink flex-nowrap overflow-x-auto no-scrollbar">
-          {primaryNavigation.map((item) => {
-            const isActive = selectedKey === item.to
-            return (
-              <NavLink
-                key={item.to}
-                to={item.to}
-                className={`whitespace-nowrap rounded-lg px-2.5 py-1 text-xs font-semibold transition-all duration-200 ${isActive
-                    ? 'bg-[#D4A017] text-white shadow-sm font-bold'
-                    : 'text-[var(--text-soft)] hover:bg-[#D4A017]/10 hover:text-[var(--accent-earth)]'
-                  }`}
-              >
-                {translate(siteDictionary.navigation[item.labelKey], language)}
-              </NavLink>
-            )
-          })}
+        {/* Center: Desktop Nav Items (Clean, Editorial, Zero Horizontal Scroll) */}
+        <nav className="hidden lg:flex items-center gap-6 xl:gap-8 shrink-0">
+          <NavLink
+            to={routePaths.home}
+            className={({ isActive }) =>
+              `text-sm font-medium transition-colors py-1 ${
+                isActive
+                  ? 'text-amber-800 font-bold border-b-2 border-amber-600'
+                  : 'text-slate-700 hover:text-amber-700'
+              }`
+            }
+          >
+            {translate(siteDictionary.navigation.home, language)}
+          </NavLink>
+
+          <NavLink
+            to={routePaths.resources}
+            className={({ isActive }) =>
+              `text-sm font-medium transition-colors py-1 ${
+                isActive
+                  ? 'text-amber-800 font-bold border-b-2 border-amber-600'
+                  : 'text-slate-700 hover:text-amber-700'
+              }`
+            }
+          >
+            {translate(siteDictionary.navigation.resources, language)}
+          </NavLink>
+
+          <NavLink
+            to={routePaths.blog}
+            className={({ isActive }) =>
+              `text-sm font-medium transition-colors py-1 ${
+                isActive
+                  ? 'text-amber-800 font-bold border-b-2 border-amber-600'
+                  : 'text-slate-700 hover:text-amber-700'
+              }`
+            }
+          >
+            {translate(siteDictionary.navigation.blog, language)}
+          </NavLink>
+
+          <NavLink
+            to={routePaths.about}
+            className={({ isActive }) =>
+              `text-sm font-medium transition-colors py-1 ${
+                isActive
+                  ? 'text-amber-800 font-bold border-b-2 border-amber-600'
+                  : 'text-slate-700 hover:text-amber-700'
+              }`
+            }
+          >
+            {translate(siteDictionary.navigation.about, language)}
+          </NavLink>
+
+          {/* Media Dropdown */}
+          <Dropdown menu={{ items: mediaItems }} placement="bottom" arrow>
+            <button
+              type="button"
+              className={`flex items-center gap-1 text-sm font-medium transition-colors py-1 cursor-pointer bg-transparent border-0 outline-none ${
+                isMediaActive
+                  ? 'text-amber-800 font-bold border-b-2 border-amber-600'
+                  : 'text-slate-700 hover:text-amber-700'
+              }`}
+            >
+              <span>{translate({ en: 'Media', hi: 'मीडिया', gu: 'મીડિયા' }, language)}</span>
+              <DownOutlined className="text-[10px] opacity-70" />
+            </button>
+          </Dropdown>
+
+          <NavLink
+            to={routePaths.contact}
+            className={({ isActive }) =>
+              `text-sm font-medium transition-colors py-1 ${
+                isActive
+                  ? 'text-amber-800 font-bold border-b-2 border-amber-600'
+                  : 'text-slate-700 hover:text-amber-700'
+              }`
+            }
+          >
+            {translate(siteDictionary.navigation.contact, language)}
+          </NavLink>
         </nav>
 
         {/* Right: Actions & Clerk Auth Controls */}
-        <div className="flex items-center gap-1.5 sm:gap-2 shrink-0 flex-nowrap">
+        <div className="flex items-center gap-2 sm:gap-3 shrink-0 flex-nowrap">
 
-          {/* Direct Buy Book CTA */}
+          {/* High-Converting Direct Book CTA */}
           <Link to="/books/jivan-jitvu-che" className="shrink-0">
-            <button className="flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-amber-600 to-yellow-500 px-3 py-1.5 text-xs font-bold text-white shadow-sm hover:opacity-95 transition-all whitespace-nowrap">
+            <button className="flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-amber-600 to-yellow-500 px-3.5 py-1.5 text-xs font-bold text-white shadow-sm hover:opacity-95 transition-all whitespace-nowrap cursor-pointer border-0">
               <BookOutlined />
               <span className="hidden sm:inline">ખરીદો પુસ્તક (₹199)</span>
               <span className="sm:hidden">₹199 Book</span>
@@ -101,24 +190,16 @@ export function SiteHeader() {
             value={language}
             onChange={setLanguage}
             options={languageOptions}
-            className="w-[82px] sm:w-[95px] !rounded-lg"
+            className="w-[82px] sm:w-[92px] !rounded-lg"
             size="small"
           />
 
           {/* Signed In State */}
           <SignedIn>
-            <Link to={routePaths.dashboard} className="hidden sm:inline-block">
-              <button className="flex items-center gap-1 rounded-lg bg-amber-500/15 px-2.5 py-1 text-xs font-bold text-[#8e4527] border border-amber-500/30 hover:bg-amber-500/25 transition-all whitespace-nowrap">
-                <DashboardOutlined />
-                <span>Dashboard</span>
-              </button>
-            </Link>
-
-            {/* Custom User Avatar Profile Trigger */}
             <button
               onClick={() => setProfileModalOpen(true)}
-              className="flex items-center gap-1.5 rounded-full border border-amber-400 bg-amber-50 p-1 pr-2.5 text-xs font-bold text-slate-800 shadow-sm hover:bg-amber-100 transition-all"
-              title="Open My Profile"
+              className="flex items-center gap-1.5 rounded-full border border-amber-400 bg-amber-50 p-1 pr-2.5 text-xs font-bold text-slate-800 shadow-sm hover:bg-amber-100 transition-all cursor-pointer"
+              title="Open My Profile & Dashboard"
             >
               {user?.imageUrl ? (
                 <img src={user.imageUrl} alt="Profile" className="h-6 w-6 rounded-full object-cover border border-amber-500" />
@@ -134,16 +215,9 @@ export function SiteHeader() {
           {/* Signed Out State */}
           <SignedOut>
             <Link to="/sign-in">
-              <button className="flex items-center gap-1 rounded-lg border border-[var(--line-strong)] bg-white px-2.5 py-1 text-xs font-bold text-[var(--text-strong)] shadow-sm hover:bg-amber-50 transition-all whitespace-nowrap">
+              <button className="flex items-center gap-1 rounded-lg border border-[var(--line-strong)] bg-white px-2.5 py-1.5 text-xs font-bold text-[var(--text-strong)] shadow-sm hover:bg-amber-50 transition-all whitespace-nowrap cursor-pointer">
                 <UserOutlined />
                 <span>Sign In</span>
-              </button>
-            </Link>
-
-            <Link to={routePaths.resources} className="hidden md:inline-block">
-              <button className="flex items-center gap-1 rounded-lg bg-gradient-to-r from-[#D4A017] to-[#b88910] px-3 py-1 text-xs font-bold text-white shadow-sm hover:shadow hover:scale-[1.01] active:scale-95 transition-all whitespace-nowrap">
-                <BookOutlined />
-                <span>Buy E-Books</span>
               </button>
             </Link>
           </SignedOut>
@@ -151,7 +225,7 @@ export function SiteHeader() {
           {/* Mobile / Tablet Menu Button */}
           <button
             onClick={() => setMobileMenuOpen(true)}
-            className="flex h-8 w-8 items-center justify-center rounded-lg border border-[var(--line-soft)] bg-white text-[var(--text-strong)] shadow-sm hover:bg-amber-50 xl:hidden"
+            className="flex h-8 w-8 items-center justify-center rounded-lg border border-[var(--line-soft)] bg-white text-[var(--text-strong)] shadow-sm hover:bg-amber-50 lg:hidden cursor-pointer"
             aria-label="Toggle Menu"
           >
             <MenuOutlined className="text-sm" />
