@@ -13,6 +13,7 @@ import { routePaths } from '../../content/routes'
 import { PageHero } from '../../shared/components/site/PageHero'
 import { PageSection } from '../../shared/components/site/PageSection'
 import { SeoHead } from '../../shared/components/site/SeoHead'
+import { AdContainer } from '../../shared/components/site/AdContainer'
 
 const { Paragraph, Title } = Typography
 
@@ -167,6 +168,7 @@ export function BlogPage() {
             ))}
           </div>
         )}
+        <AdContainer placement="listing" className="mt-10" />
       </PageSection>
     </>
   )

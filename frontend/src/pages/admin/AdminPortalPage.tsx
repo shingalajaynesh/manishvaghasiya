@@ -249,6 +249,18 @@ export function AdminPortalPage() {
       render: (amt: number) => <span className="font-extrabold text-emerald-700">₹{amt}</span>,
     },
     {
+      title: 'Source',
+      dataIndex: 'source',
+      key: 'source',
+      render: (src: string, row: { medium?: string; campaign?: string }) => (
+        <span className="text-xs font-semibold text-slate-700">
+          {src || 'direct'}
+          {row.medium ? <span className="text-slate-400"> / {row.medium}</span> : null}
+          {row.campaign ? <span className="block text-[10px] text-slate-400">{row.campaign}</span> : null}
+        </span>
+      ),
+    },
+    {
       title: 'Payment ID',
       dataIndex: 'razorpayPaymentId',
       key: 'razorpayPaymentId',

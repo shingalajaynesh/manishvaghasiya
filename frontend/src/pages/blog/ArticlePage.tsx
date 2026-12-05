@@ -77,6 +77,7 @@ export function ArticlePage() {
     description: article.excerpt,
     datePublished: article.publishedAt,
     dateModified: article.updatedAt,
+    inLanguage: article.language || 'en',
     mainEntityOfPage: {
       '@type': 'WebPage',
       '@id': canonicalUrl,
@@ -121,8 +122,8 @@ export function ArticlePage() {
 
       <PageSection title="Editorial Guidance" description="Practical insights, field methodologies, and seminar lessons by Manish Vaghasiya.">
         <div className="grid gap-8 lg:grid-cols-[1.2fr_0.8fr]">
-          <article className="rounded-2xl border border-[var(--line-soft)] bg-white p-7 shadow-editorial lg:p-10">
-            {/* Meta Tags & E-E-A-T Badges */}
+          <article lang={article.language || 'en'} className="rounded-2xl border border-[var(--line-soft)] bg-white p-7 shadow-editorial lg:p-10">
+            {/* Meta Tags & Badges */}
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div className="flex flex-wrap gap-2">
                 <Tag icon={<BookOutlined />} color="volcano" className="!rounded-full !px-3.5 !py-1 !text-xs font-semibold">
@@ -160,7 +161,7 @@ export function ArticlePage() {
                   <div>
                     <div className="flex items-center gap-2 mb-1">
                       <span className="text-xs font-bold uppercase tracking-wider text-[var(--accent-earth)]">
-                        Author\'s Direct Field Insight
+                        Author's Direct Field Insight
                       </span>
                     </div>
                     <Paragraph className="!mb-0 !text-sm !italic !leading-7 !text-[var(--text-strong)]">
@@ -192,7 +193,7 @@ export function ArticlePage() {
               </div>
             ) : null}
 
-            <AdContainer slotId="article-top-ad" />
+            <AdContainer key={`top-${slug}`} placement="article-top" />
 
             {/* Practical Guidance Framework Highlight */}
             {article.originalFramework ? (
@@ -311,16 +312,18 @@ export function ArticlePage() {
             </div>
 
             {/* Seminar Case Study Box */}
+            <AdContainer key={`middle-${slug}`} placement="article-middle" />
+
             {article.seminarCaseStudy ? (
               <div className="my-10 rounded-3xl border border-blue-200 bg-gradient-to-br from-blue-50/70 via-slate-50 to-blue-50/30 p-6 shadow-sm md:p-8">
                 <div className="flex items-center gap-2 mb-2">
                   <BulbOutlined className="text-blue-700 text-lg" />
                   <span className="text-xs font-bold uppercase tracking-wider text-blue-800">
-                    Illustrative Guidance Scenario
+                    A situation many families face
                   </span>
                 </div>
                 <Title level={3} className="font-playfair !mb-2 !text-xl !text-slate-900">
-                  {article.seminarCaseStudy.title}
+                  {article.seminarCaseStudy.title.replace(/^Illustrative Guidance Scenario:\s*/, '')}
                 </Title>
                 <div className="text-xs font-semibold text-blue-700 mb-4">
                   📍 {article.seminarCaseStudy.locationOrEvent}
@@ -330,7 +333,7 @@ export function ArticlePage() {
                   <p><strong>Context & Situation:</strong> {article.seminarCaseStudy.attendeeContext}</p>
                   <p><strong>The Core Challenge:</strong> {article.seminarCaseStudy.coreDilemma}</p>
                   <div className="rounded-xl bg-blue-100/50 p-4 border border-blue-200">
-                    <p className="font-bold text-blue-950 mb-1">Manish\'s Guidance:</p>
+                    <p className="font-bold text-blue-950 mb-1">Manish's Guidance:</p>
                     <p className="m-0 text-xs leading-relaxed text-blue-900">{article.seminarCaseStudy.manishGuidance}</p>
                   </div>
                   <p className="pt-1 text-emerald-800 font-semibold">
@@ -388,7 +391,7 @@ export function ArticlePage() {
                 <div className="flex items-center gap-2 mb-3">
                   <YoutubeOutlined className="text-red-600 text-xl" />
                   <span className="text-xs font-bold uppercase tracking-wider text-amber-900">
-                    Watch Manish Vaghasiya\'s Live Keynote Seminar
+                    Watch Manish Vaghasiya's Live Keynote Seminar
                   </span>
                 </div>
                 <Title level={3} className="font-playfair !mb-3 !text-lg !text-[var(--text-strong)]">
@@ -428,7 +431,7 @@ export function ArticlePage() {
               </div>
             ) : null}
 
-            <AdContainer slotId="article-bottom-ad" />
+            <AdContainer key={`bottom-${slug}`} placement="article-bottom" />
 
             {/* FAQs */}
             {article.faqs?.length ? (
@@ -462,7 +465,7 @@ export function ArticlePage() {
               </p>
             </div>
 
-            {/* Author E-E-A-T Bio Box */}
+            {/* Author Bio Box */}
             <div className="mt-10 rounded-2xl border border-amber-200 bg-gradient-to-r from-amber-50/70 to-orange-50/50 p-6">
               <div className="flex flex-col sm:flex-row items-center gap-5">
                 <div className="relative h-20 w-20 shrink-0 overflow-hidden rounded-full border-2 border-[#D4A017] shadow-md">
@@ -597,7 +600,7 @@ export function ArticlePage() {
                 Weekly Guidance Updates
               </Title>
               <Paragraph className="!mb-4 !text-sm !leading-7 !text-[var(--text-soft)]">
-                Receive Manish Vaghasiya\'s practical insights on student confidence, parenting, and family harmony directly to your inbox.
+                Receive Manish Vaghasiya's practical insights on student confidence, parenting, and family harmony directly to your inbox.
               </Paragraph>
               <EmailCaptureForm successLabel="Subscribe Free" />
             </div>

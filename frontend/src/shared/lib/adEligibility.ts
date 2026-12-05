@@ -5,12 +5,12 @@ import { routePaths } from '../../content/routes'
  * Default is FALSE for all unlisted, transactional, private, form, or utility routes.
  */
 export const ADS_ALLOWED_ROUTES: string[] = [
-  routePaths.home,
-  routePaths.about,
-  routePaths.photos,
+  // Ads only on reading/content pages. The homepage, About and the e-book store
+  // stay ad-free so ads never pull a buyer away from a ₹199 sale.
+  // Photos and Videos are left out: ads on pages that are mostly images or
+  // embeds count as "ads on screens without publisher content" for AdSense.
   routePaths.blog,
-  routePaths.videos,
-  routePaths.resources,
+  routePaths.topics,
 ]
 
 /**
@@ -18,6 +18,7 @@ export const ADS_ALLOWED_ROUTES: string[] = [
  */
 export const ADS_ALLOWED_PREFIXES: string[] = [
   '/blog/',
+  '/topics/',
 ]
 
 /**

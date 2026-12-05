@@ -152,9 +152,9 @@ export function HomePage() {
               <Button
                 type="link"
                 onClick={() => navigate('/speaking-history')}
-                className="!text-xs !font-bold !text-amber-800 hover:!underline"
+                className="!h-auto !max-w-full !whitespace-normal !text-xs !font-bold !text-amber-800 hover:!underline"
               >
-                View Documented Speaking History & Institutional Keynote Records →
+                See speaking history →
               </Button>
             </div>
           </MotionSection>
@@ -186,7 +186,7 @@ export function HomePage() {
         </Row>
       </PageSection>
 
-      <PageSection title="Official Master Gujarati E-Books" description="Get instant access to Manish Vaghasiya's official life-guidance Gujarati master handbooks. Read online or download PDF." tone="forest">
+      <PageSection title="Manish Vaghasiya's Gujarati E-Books" description="Get instant access to Manish Vaghasiya's life-guidance books in Gujarati. Read online or download PDF." tone="forest">
         <Row gutter={[24, 24]}>
           {/* Book 1 Card */}
           <Col xs={24} lg={12}>
@@ -408,7 +408,7 @@ export function HomePage() {
                   For over two decades, Manish Vaghasiya has traveled across Gujarat and India delivering practical mentorship seminars in schools, universities, and community auditoriums. His unique, compassionate Gujarati-first approach equips students to bounce back from failure and empowers parents to communicate with deep emotional empathy.
                 </Paragraph>
                 <Paragraph className="!mb-0 !text-sm !leading-7 !text-[var(--text-soft)]">
-                  Author of two official master handbooks—<em>'જીવન જીતવું છે તો પરિવારથી શરૂઆત કરો'</em> and <em>'મન હાર્યું તો બધું હાર્યું'</em>—Manish Vaghasiya combines deep personal insight with practical, everyday action steps that any family can adopt immediately.
+                  Author of two Gujarati books—<em>'જીવન જીતવું છે તો પરિવારથી શરૂઆત કરો'</em> and <em>'મન હાર્યું તો બધું હાર્યું'</em>—Manish Vaghasiya combines deep personal insight with practical, everyday action steps that any family can adopt immediately.
                 </Paragraph>
                 <div className="pt-2 flex flex-wrap gap-3">
                   <Button
@@ -436,7 +436,7 @@ export function HomePage() {
 
       <PageSection
         title="Photo highlights"
-        description="A quick visual preview from public events, with the full collection available on the dedicated gallery page."
+        description="A few moments from recent seminars and talks. See more in the photo gallery."
         tone="warm"
       >
         <EventPhotoCarousel />
@@ -469,7 +469,7 @@ export function HomePage() {
               onClick={() => navigate(routePaths.speakingHistory)}
               className="!rounded-xl !font-semibold"
             >
-              View Documented Speaking History
+              View Speaking History
             </Button>
           </div>
         </div>

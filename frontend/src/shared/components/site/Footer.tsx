@@ -106,7 +106,7 @@ export function Footer() {
                 </span>
                 <span className="inline-flex items-center gap-1 rounded-full bg-blue-50 px-3 py-1 font-medium text-blue-800 border border-blue-200">
                   <CheckCircleOutlined className="text-blue-700" />
-                  <span>Verified Author & Content</span>
+                  <span>Written by Manish Vaghasiya</span>
                 </span>
               </div>
 
@@ -164,7 +164,7 @@ export function Footer() {
           </div>
           
           <div className="mt-8 border-t border-[var(--line-soft)] pt-6 text-center text-xs text-[var(--text-muted)]">
-            © {new Date().getFullYear()} Manish Vaghasiya. All rights reserved. Content on this platform is for educational and life guidance purposes.
+            © {new Date().getFullYear()} Manish Vaghasiya. All rights reserved. Content on this website is for educational and life guidance purposes.
           </div>
         </div>
       </div>

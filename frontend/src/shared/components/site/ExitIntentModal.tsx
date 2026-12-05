@@ -14,7 +14,20 @@ const { Title, Paragraph } = Typography
 
 export const ExitIntentModal: React.FC = () => {
   const location = useLocation()
-  const isHomepage = location.pathname === '/'
+  const path = location.pathname
+  // Homepage has its own book offer. Articles stay popup-free (AdSense reviewers and
+  // readers dislike popups on content), and store/checkout/reader/account pages
+  // must not be interrupted.
+  const suppressed =
+    path === '/' ||
+    path.startsWith('/blog/') ||
+    path.startsWith('/books/') ||
+    path.startsWith('/resources') ||
+    path.startsWith('/reader') ||
+    path.startsWith('/dashboard') ||
+    path.startsWith('/sign-') ||
+    path.startsWith('/sso-callback') ||
+    path.includes('admin')
 
   const [open, setOpen] = useState(false)
   const [name, setName] = useState('')
@@ -23,14 +36,18 @@ export const ExitIntentModal: React.FC = () => {
   const [downloaded, setDownloaded] = useState(false)
 
   useEffect(() => {
-    // Suppress on homepage: HomePageBookBuyModal handles homepage visitors
-    if (isHomepage) return
+    if (suppressed) return
 
     // Check if user already saw or dismissed in this session
     const seen = sessionStorage.getItem('mv_exit_intent_seen')
     if (seen) return
 
-    // Desktop: Mouse leaving viewport toward the browser tab bar
+    // Desktop only: mouse leaving the viewport toward the tab bar.
+    // No mobile trigger: timed/scroll popups on mobile are treated by Google
+    // as intrusive interstitials.
+    const isTouch = window.matchMedia?.('(hover: none)').matches
+    if (isTouch) return
+
     const handleMouseLeave = (e: MouseEvent) => {
       if (e.clientY <= 15) {
         setOpen(true)
@@ -39,32 +56,13 @@ export const ExitIntentModal: React.FC = () => {
       }
     }
 
-    // Mobile: Scroll trigger after 25 seconds
-    let mobileTimer: NodeJS.Timeout
-    const handleScroll = () => {
-      const scrollPercent = (window.scrollY / (document.documentElement.scrollHeight - window.innerHeight)) * 100
-      if (scrollPercent > 45) {
-        mobileTimer = setTimeout(() => {
-          if (!sessionStorage.getItem('mv_exit_intent_seen')) {
-            setOpen(true)
-            sessionStorage.setItem('mv_exit_intent_seen', 'true')
-          }
-        }, 20000)
-      }
-    }
-
     document.addEventListener('mouseleave', handleMouseLeave)
-    window.addEventListener('scroll', handleScroll, { passive: true })
-
     return () => {
       document.removeEventListener('mouseleave', handleMouseLeave)
-      window.removeEventListener('scroll', handleScroll)
-      clearTimeout(mobileTimer)
     }
-  }, [isHomepage])
+  }, [suppressed])
 
-  // Don't render anything if on homepage
-  if (isHomepage) return null
+  if (suppressed) return null
 
   const handleSubmit = async () => {
     if (!name.trim()) {
@@ -141,7 +139,7 @@ export const ExitIntentModal: React.FC = () => {
           રૂકો! ખાલી હાથે ન જાઓ
         </Title>
         <Paragraph className="text-xs sm:text-sm text-slate-600 mb-4">
-          મનીષ વાઘાણિયાનું પુસ્તક <strong>'જીવન જીતવું છે તો પરિવારથી શરૂઆત કરો'</strong> નું પ્રથમ પ્રકરણ (૧૫ પૃષ્ઠો) મફત ડાઉનલોડ કરો.
+          મનીષ વાઘાસિયાનું પુસ્તક <strong>'જીવન જીતવું છે તો પરિવારથી શરૂઆત કરો'</strong> નું પ્રથમ પ્રકરણ (૧૫ પૃષ્ઠો) મફત ડાઉનલોડ કરો.
         </Paragraph>
 
         {!downloaded ? (

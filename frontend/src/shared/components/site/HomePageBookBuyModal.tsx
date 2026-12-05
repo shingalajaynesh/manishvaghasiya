@@ -45,14 +45,28 @@ export const HomePageBookBuyModal: React.FC = () => {
     const dismissed = typeof window !== 'undefined' ? sessionStorage.getItem('mv_homepage_book_modal_dismissed') : null
     if (dismissed && !forceShow) return
 
-    // Trigger fast (900ms) on both mobile and desktop so the visitor sees the book offer immediately
-    const timer = setTimeout(() => {
+    // Show only after the visitor has engaged: scrolled 40% of the page or spent
+    // 30 seconds. An instant popup on mobile counts as an "intrusive interstitial"
+    // for Google (hurts rankings) and annoys new visitors.
+    let shown = false
+    const show = () => {
+      if (shown) return
+      shown = true
       setOpen(true)
-    }, 900)
-
-    return () => {
-      clearTimeout(timer)
+      cleanup()
     }
+    const onScroll = () => {
+      const max = document.documentElement.scrollHeight - window.innerHeight
+      if (max > 0 && window.scrollY / max >= 0.4) show()
+    }
+    const timer = setTimeout(show, forceShow ? 300 : 30000)
+    window.addEventListener('scroll', onScroll, { passive: true })
+    function cleanup() {
+      clearTimeout(timer)
+      window.removeEventListener('scroll', onScroll)
+    }
+
+    return cleanup
   }, [location.pathname, user?.id])
 
   const handleClose = () => {
@@ -76,7 +90,8 @@ export const HomePageBookBuyModal: React.FC = () => {
       }}
       styles={{
         body: { padding: '14px 16px' },
-        content: {
+        mask: { backgroundColor: 'rgba(28, 18, 10, 0.62)', backdropFilter: 'blur(3px)' },
+        container: {
           borderRadius: '20px',
           overflow: 'hidden',
           boxShadow: '0 20px 45px -10px rgba(0, 0, 0, 0.25)',
@@ -116,7 +131,7 @@ export const HomePageBookBuyModal: React.FC = () => {
               જીવન જીતવું છે તો પરિવારથી શરૂઆત કરો
             </h3>
             <p className="text-[10px] sm:text-[11px] text-slate-500 mb-1">
-              મનીષ વાઘાણિયા • ૨૭૬ પૃષ્ઠો
+              મનીષ વાઘાસિયા • ૨૭૬ પૃષ્ઠો
             </p>
             <div className="flex items-baseline gap-1.5">
               <span className="text-lg sm:text-xl font-black text-amber-800">₹૧૯૯</span>

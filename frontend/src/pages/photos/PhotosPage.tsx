@@ -46,13 +46,13 @@ export function PhotosPage() {
       />
       <PageHero
         eyebrow="Photo gallery"
-        title="A dedicated visual gallery for Manish Vaghasiya."
-        description="A cleaner place to explore portraits, stage photography, crowd scale, and real event moments without overloading the homepage."
+        title="Photos from Manish Vaghasiya's seminars and talks"
+        description="Moments from school assemblies, college programs, parent workshops and community conventions across Gujarat."
       />
 
       <PageSection
-        title="Visual library"
-        description="This page holds the strongest approved photographs in one professional browsing experience."
+        title="Event gallery"
+        description="Browse stage photos, audience moments and portraits. Tap any photo to view it full size."
         tone="warm"
       >
         <div className="photo-gallery-shell">
@@ -97,7 +97,7 @@ export function PhotosPage() {
                         <div className="photo-card">
                           <Image
                             src={image}
-                            alt={`${group.label} image ${index + 1}`}
+                            alt={`Manish Vaghasiya — ${group.label} photo ${index + 1}`}
                             preview={{ mask: 'View' }}
                             className="photo-card__image"
                           />

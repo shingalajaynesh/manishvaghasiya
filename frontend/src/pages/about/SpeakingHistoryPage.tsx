@@ -65,99 +65,87 @@ export const speakingEventsData: SpeakingEvent[] = [
   },
   {
     key: '3',
-    year: '2022–2025',
-    city: 'Surat',
-    venue: 'Civic & Community Auditoriums',
-    hostInstitution: 'Regional Community & Family Forums',
-    topic: 'Family Peace & Living Harmoniously in Joint Households',
+    year: '25 Oct 2026',
+    city: 'Indoor Stadium, Surat',
+    venue: 'Indoor Stadium, Surat',
+    hostInstitution: 'Manish Vaghasiya / Manas Life Coach',
+    topic: '3,500+ couples at “Ek Duje Ke Liye”',
     category: 'Family',
-    attendees: 'Family Members & Elders',
-    highlights: 'In-depth guidance session on mutual patience, intergenerational communication, and resolving domestic silence.',
-    mediaProof: 'Public Talk Video Archive',
+    attendees: 'Couples & Families',
+    highlights: 'More than 3,500 couples attended a single evening on marriage and family; reported the next day by Surat newspapers.',
+    mediaProof: 'Divya Bhaskar (Surat, 27 Oct 2026), Frontline, Mumbai Tarang, Dhabkar',
   },
   {
     key: '4',
-    year: '2022–2024',
-    city: 'Rajkot',
-    venue: 'Saurashtra Educational Auditoriums',
-    hostInstitution: 'Regional High School & Youth Assemblies',
-    topic: 'Board Exam Mental Resilience & The 5-Step Confidence Reset',
-    category: 'Students',
-    attendees: 'Board Exam Candidates & Parents',
-    highlights: 'Helping 10th and 12th board students decompress exam fear, eliminate comparative shame, and organize revision blocks.',
-    mediaProof: 'Seminar Interaction Archive',
+    year: 'Jun–Dec 2026',
+    city: 'Surat, Ahmedabad, Vadodara, Rajkot, Jamnagar, Jasdan, Bhavnagar',
+    venue: 'Surat, Ahmedabad, Vadodara, Rajkot, Jamnagar, Jasdan, Bhavnagar',
+    hostInstitution: 'Manish Vaghasiya / Manas Life Coach',
+    topic: '“Ek Duje Ke Liye” couples\' programme',
+    category: 'Family',
+    attendees: 'Couples & Families',
+    highlights: '40+ shows for couples on trust, communication and repairing strained marriages.',
+    mediaProof: 'Ek Duje Ke Liye programme records',
   },
   {
     key: '5',
-    year: '2021–2024',
-    city: 'Ahmedabad',
-    venue: 'Institutional Auditoriums & Youth Assemblies',
-    hostInstitution: 'Youth Guidance & Career Forums',
-    topic: 'Career Clarity After 10th/12th & Defeating Herd Mentality',
+    year: 'Before 2024',
+    city: 'Gujarat',
+    venue: 'Gujarat',
+    hostInstitution: 'Manish Vaghasiya / Manas Life Coach',
+    topic: 'Named Youth Icon by Vishwa Gujarati Samaj',
     category: 'Keynote',
     attendees: 'Students, Parents & Educators',
-    highlights: 'Guiding families through the Career Clarity Compass to align natural cognitive stamina with real-world opportunities.',
-    mediaProof: 'Live Keynote Video Archive',
+    highlights: 'Gave a seminar in the presence of Gujarat\'s Chief Minister.',
+    mediaProof: 'Madzine feature, 2024',
   },
   {
     key: '6',
-    year: '2020–2023',
-    city: 'Vadodara',
-    venue: 'Civic & Educational Auditoriums',
-    hostInstitution: 'Parent-Teacher Guidance Assemblies',
-    topic: 'The Listen First, Guide Second Parenting Protocol',
-    category: 'Parenting',
-    attendees: 'Parents of Adolescents',
-    highlights: 'Practical communication tools for handling teenage smartphone friction, emotional outbursts, and peer pressure.',
-    mediaProof: 'Keynote Summary Archive',
+    year: 'Ongoing',
+    city: 'Gujarat',
+    venue: 'Gujarat',
+    hostInstitution: 'Manish Vaghasiya / Manas Life Coach',
+    topic: '“Vandan” parent-honouring programmes',
+    category: 'Family',
+    attendees: 'Couples & Families',
+    highlights: '96 programmes held where children honour their parents; at one, a 113-year-old grandmother gave her blessings.',
+    mediaProof: 'Madzine feature, 2024',
   },
   {
     key: '7',
-    year: '2019–2023',
-    city: 'Bhavnagar',
-    venue: 'Community Auditoriums',
-    hostInstitution: 'Youth Guidance Forums',
-    topic: 'Overcoming Overthinking: "Man Haryu To Badhu Haryu" Masterclass',
+    year: '2016',
+    city: 'Gujarat',
+    venue: 'Gujarat',
+    hostInstitution: 'Manish Vaghasiya / Manas Life Coach',
+    topic: '“1 Rupiya for Nation” initiative',
     category: 'Keynote',
-    attendees: 'Young Adults & Families',
-    highlights: 'Educational presentation on mental resilience, managing worry, and building consistent daily focus blocks.',
-    mediaProof: 'Published Master Handbook Previews',
+    attendees: 'Students, Parents & Educators',
+    highlights: 'Started a social initiative encouraging people to contribute to society through small, regular acts.',
+    mediaProof: 'Madzine feature, 2024',
   },
   {
     key: '8',
-    year: '2018–2022',
-    city: 'Navsari & Valsad',
-    venue: 'District High School Assemblies',
-    hostInstitution: 'South Gujarat School Assemblies',
-    topic: 'Daily Study Habits of Focused Students (25-Minute Sprints)',
-    category: 'Students',
-    attendees: 'High School Students',
-    highlights: 'Demonstration of active recall routines, physical separation from mobile phones, and morning study schedules.',
-    mediaProof: 'Photo Gallery Archive',
+    year: '2010',
+    city: 'Surat',
+    venue: 'Surat',
+    hostInstitution: 'Manish Vaghasiya / Manas Life Coach',
+    topic: 'Founded Manas Life Coach',
+    category: 'Keynote',
+    attendees: 'Students, Parents & Educators',
+    highlights: 'Set up Manas Life Coach to run student seminars, parenting seminars, and staff and teacher training workshops.',
+    mediaProof: 'Manas Life Coach profile',
   },
   {
     key: '9',
-    year: '2011–2017',
-    city: 'Surat & South Gujarat',
-    venue: 'High School and College Campus Auditoriums',
-    hostInstitution: 'State and Regional Educational Assemblies',
-    topic: 'Self-Discipline, Focus, and Youth Character Building',
-    category: 'Students',
-    attendees: 'Student Assemblies',
-    highlights: 'Extensive grassroots campus keynotes delivering practical motivational and life-guidance lectures across Gujarat.',
-    mediaProof: 'Event Archives & Speaking Records',
-  },
-  {
-    key: '10',
-    year: '2004–2010',
+    year: '2005',
     city: 'Surat',
-    venue: 'Educational Halls, Youth Gatherings, and Community Centers',
-    hostInstitution: 'Community Guidance Forums & Youth Groups',
-    topic: 'Foundational Student Mentorship & Exam Anxiety Guidance',
+    venue: 'Surat',
+    hostInstitution: 'Manish Vaghasiya / Manas Life Coach',
+    topic: 'First motivational seminar',
     category: 'Students',
-    attendees: 'Students & Community Members',
-    highlights: 'Commencement of Manish Vaghasiya\'s two-decade speaking mission providing student guidance and family values education in Surat.',
-    mediaProof: 'Historical Seminar Records',
+    attendees: 'Students, Parents & Educators',
+    highlights: 'Began speaking to students as a motivational speaker, while working as a chemistry teacher (M.Sc., B.Ed.).',
+    mediaProof: 'Madzine feature, 2024',
   },
 ]
 
@@ -249,7 +237,7 @@ export function SpeakingHistoryPage() {
   return (
     <>
       <SeoHead
-        title="Verified Speaking History & Seminar Archive | Manish Vaghasiya"
+        title="Speaking History & Seminar Archive | Manish Vaghasiya"
         description="Explore the chronological record of keynote seminars, youth workshops, and family conventions delivered by Manish Vaghasiya across Gujarat and India over two decades."
         canonicalUrl="https://www.manishvaghasiya.com/speaking-history"
         jsonLd={speakingJsonLd}
@@ -257,13 +245,13 @@ export function SpeakingHistoryPage() {
 
       <PageHero
         eyebrow="Credentials & Event Archive"
-        title="Verified Speaking History & Institutional Keynotes"
-        description="A transparent, documented record of live seminars, educational masterclasses, and family conventions delivered by Manish Vaghasiya across Gujarat over two decades."
+        title="Speaking History & Keynotes"
+        description="A record of live seminars, educational masterclasses, and family conventions delivered by Manish Vaghasiya across Gujarat over two decades."
       />
 
       <PageSection
-        title="Two Decades of Documented Public Impact"
-        description="Verifiable event timeline, major auditorium venues, audience numbers, and educational institutional hosts."
+        title="Two Decades of Public Speaking (Since 2005)"
+        description="Event timeline, venues and host institutions."
       >
         {/* Core Credentials & Institutional Impact */}
         <div className="mb-12 rounded-3xl border border-amber-200 bg-gradient-to-r from-amber-50 via-orange-50/40 to-amber-50 p-8 shadow-editorial">
@@ -273,16 +261,16 @@ export function SpeakingHistoryPage() {
               <div className="mt-1 text-xs font-bold text-[var(--text-strong)] uppercase tracking-wider">Public Speaking & Guidance</div>
             </Col>
             <Col xs={12} md={6}>
-              <div className="font-playfair text-3xl sm:text-4xl font-extrabold text-[var(--accent-earth)]">Statewide</div>
-              <div className="mt-1 text-xs font-bold text-[var(--text-strong)] uppercase tracking-wider">Auditorium Conventions Across Gujarat</div>
+              <div className="font-playfair text-3xl sm:text-4xl font-extrabold text-[var(--accent-earth)]">3,500+</div>
+              <div className="mt-1 text-xs font-bold text-[var(--text-strong)] uppercase tracking-wider">Seminars Delivered</div>
             </Col>
             <Col xs={12} md={6}>
-              <div className="font-playfair text-3xl sm:text-4xl font-extrabold text-[var(--accent-earth)]">Community</div>
-              <div className="mt-1 text-xs font-bold text-[var(--text-strong)] uppercase tracking-wider">Gujarati-Speaking Following</div>
+              <div className="font-playfair text-3xl sm:text-4xl font-extrabold text-[var(--accent-earth)]">600+</div>
+              <div className="mt-1 text-xs font-bold text-[var(--text-strong)] uppercase tracking-wider">Schools, plus 50+ Colleges</div>
             </Col>
             <Col xs={12} md={6}>
-              <div className="font-playfair text-3xl sm:text-4xl font-extrabold text-[var(--accent-earth)]">2 Handbooks</div>
-              <div className="mt-1 text-xs font-bold text-[var(--text-strong)] uppercase tracking-wider">Official Gujarati Master Guides</div>
+              <div className="font-playfair text-3xl sm:text-4xl font-extrabold text-[var(--accent-earth)]">2 Books</div>
+              <div className="mt-1 text-xs font-bold text-[var(--text-strong)] uppercase tracking-wider">Written in Gujarati</div>
             </Col>
           </Row>
 
@@ -293,13 +281,53 @@ export function SpeakingHistoryPage() {
             </span>
             <span className="flex items-center gap-1.5">
               <CheckCircleOutlined className="text-emerald-700" />
-              <span>20+ Years Active Field Work (2004–Present)</span>
+              <span>Speaking since 2005</span>
             </span>
             <span className="flex items-center gap-1.5">
               <CheckCircleOutlined className="text-emerald-700" />
-              <span>2 Official Master Books in Print</span>
+              <span>Founder, Manas Life Coach (2010)</span>
             </span>
           </div>
+          <p className="!mb-0 mt-4 text-center text-xs text-[var(--text-soft)]">
+            Seminar and institution counts are from Manas Life Coach records (25+ companies and 15+ banks also hosted training).
+          </p>
+        </div>
+
+        {/* Press coverage */}
+        <div className="mb-12 rounded-3xl border border-[var(--line-soft)] bg-[#fffaf3] p-6 sm:p-8 shadow-editorial">
+          <Title level={3} className="font-playfair !mb-1 !text-2xl !text-[var(--text-strong)]">
+            In the News
+          </Title>
+          <Paragraph className="!mb-5 !text-sm !text-[var(--text-soft)]">
+            Newspaper and magazine coverage of Manish Vaghasiya's work.
+          </Paragraph>
+          <ul className="m-0 grid list-none gap-4 p-0 sm:grid-cols-2">
+            <li className="rounded-2xl border border-[var(--line-soft)] bg-white p-4">
+              <div className="font-semibold text-[var(--text-strong)]">Divya Bhaskar</div>
+              <div className="text-xs text-[var(--text-soft)]">Surat edition, 27 October 2026</div>
+              <p className="!mb-0 mt-2 text-sm text-[var(--text-soft)]">3,500+ couples gathered on one stage at the “Ek Duje Ke Liye” programme; Manish Vaghasiya spoke on love, trust and mutual respect in marriage.</p>
+            </li>
+            <li className="rounded-2xl border border-[var(--line-soft)] bg-white p-4">
+              <div className="font-semibold text-[var(--text-strong)]">The United Frontline</div>
+              <div className="text-xs text-[var(--text-soft)]">Surat</div>
+              <p className="!mb-0 mt-2 text-sm text-[var(--text-soft)]">Report on the “Ek Duje Ke Liye” seminar attended by 3,500 couples.</p>
+            </li>
+            <li className="rounded-2xl border border-[var(--line-soft)] bg-white p-4">
+              <div className="font-semibold text-[var(--text-strong)]">Mumbai Tarang</div>
+              <div className="text-xs text-[var(--text-soft)]">Hindi & Gujarati daily, Surat</div>
+              <p className="!mb-0 mt-2 text-sm text-[var(--text-soft)]">Coverage of 3,500+ couples at Manish Vaghasiya's “Ek Duje Ke Liye” programme.</p>
+            </li>
+            <li className="rounded-2xl border border-[var(--line-soft)] bg-white p-4">
+              <div className="font-semibold text-[var(--text-strong)]">Dhabkar</div>
+              <div className="text-xs text-[var(--text-soft)]">Surat</div>
+              <p className="!mb-0 mt-2 text-sm text-[var(--text-soft)]">Coverage of the “Ek Duje Ke Liye” programme at Indoor Stadium, Surat.</p>
+            </li>
+            <li className="rounded-2xl border border-[var(--line-soft)] bg-white p-4">
+              <div className="font-semibold text-[var(--text-strong)]">Madzine</div>
+              <div className="text-xs text-[var(--text-soft)]">Edition 2024, Issue 01</div>
+              <p className="!mb-0 mt-2 text-sm text-[var(--text-soft)]">Cover feature “An Inspiring Story of Manish Vaghasiya”: early life in Valardi (Babra, Amreli), teaching career, Manas Life Coach and social work.</p>
+            </li>
+          </ul>
         </div>
 
         {/* Filter Controls & Keynote Table */}
@@ -308,10 +336,10 @@ export function SpeakingHistoryPage() {
             <div>
               <Title level={3} className="font-playfair !mb-1 !text-2xl !text-[var(--text-strong)] flex items-center gap-2">
                 <CalendarOutlined className="text-[#D4A017]" />
-                <span>Institutional Seminar & Keynote Archive</span>
+                <span>Milestones & Major Programmes</span>
               </Title>
               <Paragraph className="!mb-0 !text-xs !text-[var(--text-soft)]">
-                Browse major auditorium sessions, host organizations, and guidance topics delivered across Gujarat.
+                Key moments in Manish Vaghasiya's work, with the source for each.
               </Paragraph>
             </div>
 
@@ -386,7 +414,7 @@ export function SpeakingHistoryPage() {
             <div>
               <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-red-600 mb-1">
                 <YoutubeOutlined className="text-base" />
-                <span>Verified YouTube Lectures & Keynotes</span>
+                <span>YouTube Lectures & Keynotes</span>
               </div>
               <Title level={3} className="font-playfair !mb-1 !text-2xl !text-[var(--text-strong)]">
                 Watch Full Keynote Speeches

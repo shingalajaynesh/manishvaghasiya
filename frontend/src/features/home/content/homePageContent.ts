@@ -1,10 +1,10 @@
 import { routePaths } from '../../../content/routes'
 
 export const homeHero = {
-  eyebrow: 'Gujarati-first life guidance platform',
+  eyebrow: 'Life guidance in Gujarati, Hindi & English',
   title: 'Practical guidance for students, parents, and families from Manish Vaghasiya.',
   description:
-    "Built from Manish Vaghasiya's 20+ years of public speaking, student mentorship, and family guidance, this platform brings together his published Gujarati books, authentic keynote talks, practical articles, and direct seminar booking pathways.",
+    'Simple, practical advice on exam stress, parenting, family conflict and building confidence — drawn from 20+ years of talks with students and parents across Gujarat.',
   primaryCta: {
     label: 'Explore Topics',
     to: routePaths.topics,

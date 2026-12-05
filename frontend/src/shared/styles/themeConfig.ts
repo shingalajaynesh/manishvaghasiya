@@ -19,6 +19,8 @@ export const themeConfig: ThemeConfig = {
     borderRadius: designTokens.borderRadius,
     boxShadow: designTokens.boxShadow,
     boxShadowSecondary: designTokens.boxShadowSecondary,
+    // Darker backdrop so popups (book offer, checkout, drawers) clearly sit above the page
+    colorBgMask: 'rgba(28, 18, 10, 0.6)',
   },
   components: {
     Layout: {

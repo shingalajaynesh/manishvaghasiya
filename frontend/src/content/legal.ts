@@ -85,7 +85,7 @@ export const legalDrafts = {
   ],
   editorial: [
     {
-      heading: '1. Editorial Mission & E-E-A-T Standards',
+      heading: '1. Editorial Mission & Standards',
       body: 'Our platform publishes high-value, practical life guidance for students, parents, and families. Every piece of content is created to address genuine audience questions surrounding youth confidence, family harmony, parenting dynamics, and personal development.',
     },
     {

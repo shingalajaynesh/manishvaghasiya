@@ -131,9 +131,9 @@ export const siteDictionary = {
 
   home: {
     heroEyebrow: {
-      en: 'Gujarati-first life guidance platform',
-      hi: 'गुजराती-प्रथम जीवन मार्गदर्शन प्लेटफ़ॉर्म',
-      gu: 'ગુજરાતી-પ્રથમ જીવન માર્ગદર્શન પ્લેટફોર્મ',
+      en: 'Life guidance in Gujarati, Hindi & English',
+      hi: 'गुजराती, हिंदी और अंग्रेज़ी में जीवन मार्गदर्शन',
+      gu: 'ગુજરાતી, હિન્દી અને અંગ્રેજીમાં જીવન માર્ગદર્શન',
     },
     heroTitle: {
       en: 'Practical guidance for students, parents, and families from Manish Vaghasiya.',
@@ -141,9 +141,9 @@ export const siteDictionary = {
       gu: 'મનીષ વાઘાસિયાથી વિદ્યાર્થીઓ, માતા-પિતા અને પરિવારો માટે પ્રાયોગિક માર્ગદર્શન.',
     },
     heroDescription: {
-      en: "Built from Manish Vaghasiya's public authority, this platform brings together helpful articles, seminar insights, free resources, and booking pathways in one trusted place.",
-      hi: 'मनीष वाघासिया की सार्वजनिक विश्वसनीयता पर आधारित यह प्लेटफ़ॉर्म उपयोगी लेख, सेमिनार इनसाइट, मुफ्त संसाधन और बुकिंग मार्ग एक ही भरोसेमंद स्थान पर लाता है।',
-      gu: 'મનીષ વાઘાસિયાની જાહેર વિશ્વસનીયતાને આધાર બનાવી આ પ્લેટફોર્મ ઉપયોગી લેખો, સેમિનાર ઇનસાઇટ, મફત સાધનો અને બુકિંગ માર્ગોને એક વિશ્વસનીય સ્થળે લાવે છે.',
+      en: "Simple, practical advice on exam stress, parenting, family conflict and building confidence — drawn from 20+ years of talks with students and parents across Gujarat.",
+      hi: 'परीक्षा का तनाव, पेरेंटिंग, पारिवारिक झगड़े और आत्मविश्वास पर सरल, व्यावहारिक सलाह — गुजरात भर में छात्रों और माता-पिता के साथ 20+ वर्षों की बातचीत से।',
+      gu: 'પરીક્ષાનો તણાવ, પેરેન્ટિંગ, પારિવારિક ઝઘડા અને આત્મવિશ્વાસ વિશે સરળ, પ્રાયોગિક સલાહ — ગુજરાતભરમાં વિદ્યાર્થીઓ અને માતા-પિતા સાથેના ૨૦+ વર્ષના સંવાદમાંથી.',
     },
     exploreTopics: { en: 'Explore Topics', hi: 'विषय देखें', gu: 'વિષયો જુઓ' },
     getResources: { en: 'Get Free Resources', hi: 'मुफ्त संसाधन पाएं', gu: 'મફત સાધનો મેળવો' },
@@ -166,9 +166,9 @@ export const siteDictionary = {
       gu: 'વિદ્યાર્થીઓ, માતા-પિતા અને પરિવારો પર કેન્દ્રિત ટ્રાન્સફોર્મેશનલ કોચ અને જાહેર વક્તા.',
     },
     description: {
-      en: 'Public profiles describe Manish Vaghasiya as a transformational coach, inspirational speaker, trainer, and consultant.',
-      hi: 'सार्वजनिक प्रोफाइल मनीष वाघासिया को ट्रांसफॉर्मेशनल कोच, इंस्पिरेशनल स्पीकर, ट्रेनर और कंसल्टेंट के रूप में प्रस्तुत करते हैं।',
-      gu: 'જાહેર પ્રોફાઇલ મનીષ વાઘાસિયાને ટ્રાન્સફોર્મેશનલ કોચ, ઇન્સ્પિરેશનલ સ્પીકર, ટ્રેનર અને કન્સલ્ટન્ટ તરીકે દર્શાવે છે.',
+      en: 'Manish Vaghasiya is a transformational coach, speaker and author from Surat, Gujarat, who has spent over 20 years speaking with students, parents and families.',
+      hi: 'मनीष वाघासिया सूरत, गुजरात के ट्रांसफॉर्मेशनल कोच, वक्ता और लेखक हैं, जो 20 से अधिक वर्षों से छात्रों, माता-पिता और परिवारों से संवाद कर रहे हैं।',
+      gu: 'મનીષ વાઘાસિયા સુરત, ગુજરાતના ટ્રાન્સફોર્મેશનલ કોચ, વક્તા અને લેખક છે, જે ૨૦થી વધુ વર્ષથી વિદ્યાર્થીઓ, માતા-પિતા અને પરિવારો સાથે સંવાદ કરે છે.',
     },
   },
   contact: {
