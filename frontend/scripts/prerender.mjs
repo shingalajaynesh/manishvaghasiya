@@ -1002,29 +1002,58 @@ const speakingHistoryContent = `
     <p style="font-size:18px;line-height:1.7;color:#594f44;max-width:850px;margin-bottom:36px;">A record of live seminars, educational masterclasses, and family conventions delivered by Manish Vaghasiya across Gujarat over two decades.</p>
 
     <!-- Key Statistics -->
-    <div style="background:#faf8f5;border:1px solid #eee8df;border-radius:24px;padding:36px;margin-bottom:40px;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:24px;text-align:center;">
+    <div style="background:#faf8f5;border:1px solid #eee8df;border-radius:24px;padding:36px;margin-bottom:12px;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:24px;text-align:center;">
       <div>
         <div style="font-family:'Outfit',sans-serif;font-size:36px;font-weight:800;color:#c0471b;">20+ Years</div>
-        <div style="font-size:12px;font-weight:700;text-transform:uppercase;color:#2c2621;margin-top:4px;">Public Speaking & Guidance</div>
+        <div style="font-size:12px;font-weight:700;text-transform:uppercase;color:#2c2621;margin-top:4px;">Speaking Since 2005</div>
       </div>
       <div>
-        <div style="font-family:'Outfit',sans-serif;font-size:36px;font-weight:800;color:#c0471b;">Statewide</div>
-        <div style="font-size:12px;font-weight:700;text-transform:uppercase;color:#2c2621;margin-top:4px;">Auditoriums & Conventions</div>
+        <div style="font-family:'Outfit',sans-serif;font-size:36px;font-weight:800;color:#c0471b;">3,500+</div>
+        <div style="font-size:12px;font-weight:700;text-transform:uppercase;color:#2c2621;margin-top:4px;">Seminars Delivered</div>
       </div>
       <div>
-        <div style="font-family:'Outfit',sans-serif;font-size:36px;font-weight:800;color:#c0471b;">Community</div>
-        <div style="font-size:12px;font-weight:700;text-transform:uppercase;color:#2c2621;margin-top:4px;">Gujarati-Speaking Following</div>
+        <div style="font-family:'Outfit',sans-serif;font-size:36px;font-weight:800;color:#c0471b;">600+</div>
+        <div style="font-size:12px;font-weight:700;text-transform:uppercase;color:#2c2621;margin-top:4px;">Schools, plus 50+ Colleges</div>
       </div>
       <div>
-        <div style="font-family:'Outfit',sans-serif;font-size:36px;font-weight:800;color:#c0471b;">2 Handbooks</div>
-        <div style="font-size:12px;font-weight:700;text-transform:uppercase;color:#2c2621;margin-top:4px;">Official Master Guides</div>
+        <div style="font-family:'Outfit',sans-serif;font-size:36px;font-weight:800;color:#c0471b;">2 Books</div>
+        <div style="font-size:12px;font-weight:700;text-transform:uppercase;color:#2c2621;margin-top:4px;">Written in Gujarati</div>
       </div>
+    </div>
+    <p style="font-size:12px;color:#8c8275;text-align:center;margin:0 0 40px;">Seminar and institution counts are from Manas Life Coach records (25+ companies and 15+ banks also hosted training).</p>
+
+    <!-- Press coverage -->
+    <div style="background:#fffaf3;border:1px solid #e8e2d9;border-radius:20px;padding:32px;margin-bottom:40px;">
+      <h2 style="font-family:'Outfit',sans-serif;font-size:24px;margin-top:0;margin-bottom:8px;">In the News</h2>
+      <p style="font-size:14px;color:#594f44;margin-bottom:20px;">Newspaper and magazine coverage of Manish Vaghasiya's work.</p>
+      <ul style="list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;">
+        <li style="background:#fff;border:1px solid #eee8df;border-radius:14px;padding:16px;">
+          <strong style="color:#2c2621;">Divya Bhaskar</strong><div style="font-size:12px;color:#8c8275;">Surat edition, 27 October 2026</div>
+          <p style="font-size:14px;color:#594f44;margin:8px 0 0;">3,500+ couples gathered on one stage at the “Ek Duje Ke Liye” programme; Manish Vaghasiya spoke on love, trust and mutual respect in marriage.</p>
+        </li>
+        <li style="background:#fff;border:1px solid #eee8df;border-radius:14px;padding:16px;">
+          <strong style="color:#2c2621;">The United Frontline</strong><div style="font-size:12px;color:#8c8275;">Surat</div>
+          <p style="font-size:14px;color:#594f44;margin:8px 0 0;">Report on the “Ek Duje Ke Liye” seminar attended by 3,500 couples.</p>
+        </li>
+        <li style="background:#fff;border:1px solid #eee8df;border-radius:14px;padding:16px;">
+          <strong style="color:#2c2621;">Mumbai Tarang</strong><div style="font-size:12px;color:#8c8275;">Hindi &amp; Gujarati daily, Surat</div>
+          <p style="font-size:14px;color:#594f44;margin:8px 0 0;">Coverage of 3,500+ couples at Manish Vaghasiya's “Ek Duje Ke Liye” programme.</p>
+        </li>
+        <li style="background:#fff;border:1px solid #eee8df;border-radius:14px;padding:16px;">
+          <strong style="color:#2c2621;">Dhabkar</strong><div style="font-size:12px;color:#8c8275;">Surat</div>
+          <p style="font-size:14px;color:#594f44;margin:8px 0 0;">Coverage of the “Ek Duje Ke Liye” programme at Indoor Stadium, Surat.</p>
+        </li>
+        <li style="background:#fff;border:1px solid #eee8df;border-radius:14px;padding:16px;">
+          <strong style="color:#2c2621;">Madzine</strong><div style="font-size:12px;color:#8c8275;">Edition 2024, Issue 01</div>
+          <p style="font-size:14px;color:#594f44;margin:8px 0 0;">Cover feature “An Inspiring Story of Manish Vaghasiya”: early life in Valardi (Babra, Amreli), teaching career, Manas Life Coach and social work.</p>
+        </li>
+      </ul>
     </div>
 
     <!-- Institutional Seminar Logs Table -->
     <div style="background:#fff;border:1px solid #e8e2d9;border-radius:20px;padding:32px;margin-bottom:40px;">
-      <h2 style="font-family:'Outfit',sans-serif;font-size:24px;margin-top:0;margin-bottom:8px;">Major Keynote Seminars & Host Institutions</h2>
-      <p style="font-size:14px;color:#594f44;margin-bottom:24px;">Chronological sample of major auditorium conventions across Gujarat and India.</p>
+      <h2 style="font-family:'Outfit',sans-serif;font-size:24px;margin-top:0;margin-bottom:8px;">Milestones & Major Programmes</h2>
+      <p style="font-size:14px;color:#594f44;margin-bottom:24px;">Key moments in Manish Vaghasiya's work, with the source for each.</p>
 
       <div style="display:flex;flex-direction:column;gap:18px;">
         <div style="border-bottom:1px solid #f0ebe4;padding-bottom:16px;">
@@ -1045,58 +1074,52 @@ const speakingHistoryContent = `
 
         <div style="border-bottom:1px solid #f0ebe4;padding-bottom:16px;">
           <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;">
-            <strong style="font-size:16px;color:#2c2621;">📍 Surat — Civic & Community Auditoriums (2022–2025)</strong>
-            <span style="background:#f6ffed;color:#237804;font-size:12px;font-weight:600;padding:2px 10px;border-radius:999px;">Family Members & Elders</span>
+            <strong style="font-size:16px;color:#2c2621;">📍 Indoor Stadium, Surat — 3,500+ couples at “Ek Duje Ke Liye” (25 Oct 2026)</strong>
+            <span style="background:#f6ffed;color:#237804;font-size:12px;font-weight:600;padding:2px 10px;border-radius:999px;">Family</span>
           </div>
-          <p style="font-size:14px;color:#594f44;margin:6px 0 0;"><strong>Topic:</strong> Family Peace & Living Harmoniously in Joint Households. Resolving domestic silence, mutual patience, and elder respect.</p>
+          <p style="font-size:14px;color:#594f44;margin:6px 0 0;">More than 3,500 couples attended a single evening on marriage and family; reported the next day by Surat newspapers. <em>Source: Divya Bhaskar (Surat, 27 Oct 2026), Frontline, Mumbai Tarang, Dhabkar.</em></p>
         </div>
-
         <div style="border-bottom:1px solid #f0ebe4;padding-bottom:16px;">
           <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;">
-            <strong style="font-size:16px;color:#2c2621;">📍 Rajkot — Saurashtra Educational Auditoriums (2022–2024)</strong>
-            <span style="background:#e6f7ff;color:#0050b3;font-size:12px;font-weight:600;padding:2px 10px;border-radius:999px;">Board Exam Candidates & Parents</span>
+            <strong style="font-size:16px;color:#2c2621;">📍 Surat, Ahmedabad, Vadodara, Rajkot, Jamnagar, Jasdan, Bhavnagar — “Ek Duje Ke Liye” couples' programme (Jun–Dec 2026)</strong>
+            <span style="background:#f6ffed;color:#237804;font-size:12px;font-weight:600;padding:2px 10px;border-radius:999px;">Family</span>
           </div>
-          <p style="font-size:14px;color:#594f44;margin:6px 0 0;"><strong>Topic:</strong> Board Exam Mental Resilience & The 5-Step Confidence Reset. Helping students overcome exam anxiety and academic shame.</p>
+          <p style="font-size:14px;color:#594f44;margin:6px 0 0;">40+ shows for couples on trust, communication and repairing strained marriages. <em>Source: Ek Duje Ke Liye programme records.</em></p>
         </div>
-
         <div style="border-bottom:1px solid #f0ebe4;padding-bottom:16px;">
           <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;">
-            <strong style="font-size:16px;color:#2c2621;">📍 Ahmedabad — Institutional Auditoriums (2021–2024)</strong>
-            <span style="background:#e6f7ff;color:#0050b3;font-size:12px;font-weight:600;padding:2px 10px;border-radius:999px;">Students, Parents & Educators</span>
+            <strong style="font-size:16px;color:#2c2621;">📍 Gujarat — Named Youth Icon by Vishwa Gujarati Samaj (Before 2024)</strong>
+            <span style="background:#f6ffed;color:#237804;font-size:12px;font-weight:600;padding:2px 10px;border-radius:999px;">Keynote</span>
           </div>
-          <p style="font-size:14px;color:#594f44;margin:6px 0 0;"><strong>Topic:</strong> Career Clarity After 10th/12th & Defeating Herd Mentality. Guiding families through the Career Clarity Compass.</p>
+          <p style="font-size:14px;color:#594f44;margin:6px 0 0;">Gave a seminar in the presence of Gujarat's Chief Minister. <em>Source: Madzine feature, 2024.</em></p>
         </div>
-
         <div style="border-bottom:1px solid #f0ebe4;padding-bottom:16px;">
           <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;">
-            <strong style="font-size:16px;color:#2c2621;">📍 Vadodara — Civic & Educational Auditoriums (2020–2023)</strong>
-            <span style="background:#f6ffed;color:#237804;font-size:12px;font-weight:600;padding:2px 10px;border-radius:999px;">Parents of Adolescents</span>
+            <strong style="font-size:16px;color:#2c2621;">📍 Gujarat — “Vandan” parent-honouring programmes (Ongoing)</strong>
+            <span style="background:#f6ffed;color:#237804;font-size:12px;font-weight:600;padding:2px 10px;border-radius:999px;">Family</span>
           </div>
-          <p style="font-size:14px;color:#594f44;margin:6px 0 0;"><strong>Topic:</strong> The Listen First, Guide Second Parenting Protocol. Handling adolescent smartphone friction and emotional outbursts.</p>
+          <p style="font-size:14px;color:#594f44;margin:6px 0 0;">96 programmes held where children honour their parents; at one, a 113-year-old grandmother gave her blessings. <em>Source: Madzine feature, 2024.</em></p>
         </div>
-
         <div style="border-bottom:1px solid #f0ebe4;padding-bottom:16px;">
           <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;">
-            <strong style="font-size:16px;color:#2c2621;">📍 Bhavnagar — Community Auditoriums (2019–2023)</strong>
-            <span style="background:#fff7e6;color:#d46b08;font-size:12px;font-weight:600;padding:2px 10px;border-radius:999px;">Young Adults & Families</span>
+            <strong style="font-size:16px;color:#2c2621;">📍 Gujarat — “1 Rupiya for Nation” initiative (2016)</strong>
+            <span style="background:#f6ffed;color:#237804;font-size:12px;font-weight:600;padding:2px 10px;border-radius:999px;">Keynote</span>
           </div>
-          <p style="font-size:14px;color:#594f44;margin:6px 0 0;"><strong>Topic:</strong> Overcoming Overthinking: "Man Haryu To Badhu Haryu" Masterclass. Mental resilience tools and daily focus blocks.</p>
+          <p style="font-size:14px;color:#594f44;margin:6px 0 0;">Started a social initiative encouraging people to contribute to society through small, regular acts. <em>Source: Madzine feature, 2024.</em></p>
         </div>
-
         <div style="border-bottom:1px solid #f0ebe4;padding-bottom:16px;">
           <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;">
-            <strong style="font-size:16px;color:#2c2621;">📍 Navsari & Valsad — District High School Assemblies (2018–2022)</strong>
-            <span style="background:#e6f7ff;color:#0050b3;font-size:12px;font-weight:600;padding:2px 10px;border-radius:999px;">High School Students</span>
+            <strong style="font-size:16px;color:#2c2621;">📍 Surat — Founded Manas Life Coach (2010)</strong>
+            <span style="background:#f6ffed;color:#237804;font-size:12px;font-weight:600;padding:2px 10px;border-radius:999px;">Keynote</span>
           </div>
-          <p style="font-size:14px;color:#594f44;margin:6px 0 0;"><strong>Topic:</strong> Daily Study Habits of Focused Students (25-Min Sprints). Active recall routines and morning study schedules.</p>
+          <p style="font-size:14px;color:#594f44;margin:6px 0 0;">Set up Manas Life Coach to run student seminars, parenting seminars, and staff and teacher training workshops. <em>Source: Manas Life Coach profile.</em></p>
         </div>
-
-        <div>
+        <div style="">
           <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;">
-            <strong style="font-size:16px;color:#2c2621;">📍 Surat & South Gujarat — Campus Assemblies & Community Auditoriums (2004–2017)</strong>
-            <span style="background:#f6ffed;color:#237804;font-size:12px;font-weight:600;padding:2px 10px;border-radius:999px;">Student & Community Gatherings</span>
+            <strong style="font-size:16px;color:#2c2621;">📍 Surat — First motivational seminar (2005)</strong>
+            <span style="background:#f6ffed;color:#237804;font-size:12px;font-weight:600;padding:2px 10px;border-radius:999px;">Students</span>
           </div>
-          <p style="font-size:14px;color:#594f44;margin:6px 0 0;"><strong>Topic:</strong> Student Character Building, Exam Anxiety Guidance & Family Values. Over two decades of grassroots public keynotes across Gujarat.</p>
+          <p style="font-size:14px;color:#594f44;margin:6px 0 0;">Began speaking to students as a motivational speaker, while working as a chemistry teacher (M.Sc., B.Ed.). <em>Source: Madzine feature, 2024.</em></p>
         </div>
       </div>
     </div>
