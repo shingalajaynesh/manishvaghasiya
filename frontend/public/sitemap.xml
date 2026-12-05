@@ -204,6 +204,24 @@
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
+  <url>
+    <loc>https://www.manishvaghasiya.com/blog/balak-ne-samay-aapo</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.manishvaghasiya.com/blog/mata-pita-ni-ijjat-30-second-niyam</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.manishvaghasiya.com/blog/maa-ni-mamta-ane-bap-nu-mahatva</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
 
   <!-- Legal, Transparency & Policy Pages -->
   <url>

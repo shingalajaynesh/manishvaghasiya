@@ -47,6 +47,7 @@ const topicHubs = [
       'how-parents-can-stop-comparing-children',
       'common-parenting-mistakes-in-indian-homes',
       'balak-ne-sanskar-kevi-rite-aapva',
+      'balak-ne-samay-aapo',
     ],
   },
   {
@@ -60,6 +61,8 @@ const topicHubs = [
       'resolving-in-law-and-family-conflicts',
       'saas-vahu-sambandh-samjan-nu-panchamrut',
       'parivar-sathe-30-minute-samvad',
+      'mata-pita-ni-ijjat-30-second-niyam',
+      'maa-ni-mamta-ane-bap-nu-mahatva',
       'power-of-gratitude-and-daily-prayer-in-family-life',
     ],
   },
@@ -543,9 +546,9 @@ articles.forEach(art => {
 
       ${art.manishPerspective ? `
         <div style="background:#fff9f0;border:1px solid #ffd591;border-left:5px solid #d4a017;border-radius:12px;padding:20px;margin-bottom:32px;">
-          <div style="font-size:12px;font-weight:700;color:#874d00;text-transform:uppercase;margin-bottom:6px;">Author's Direct Counseling Insight:</div>
+          <div style="font-size:12px;font-weight:700;color:#874d00;text-transform:uppercase;margin-bottom:6px;">Manish Vaghasiya's Perspective:</div>
           <p style="font-size:15px;line-height:1.7;color:#2c2621;margin:0;font-style:italic;">"${art.manishPerspective}"</p>
-          <div style="font-size:12px;color:#8c8275;margin-top:8px;font-weight:600;">— Manish Vaghasiya (From 20+ Years of Counseling in Gujarat)</div>
+          <div style="font-size:12px;color:#8c8275;margin-top:8px;font-weight:600;">— Manish Vaghasiya (From 20+ Years of Mentorship &amp; Seminars in Gujarat)</div>
         </div>
       ` : ''}
 
@@ -645,7 +648,7 @@ articles.forEach(art => {
       <!-- Author Bio Box -->
       <div style="background:#fff9f2;border:1px solid #f2dfc6;border-radius:16px;padding:24px;margin-top:24px;">
         <h3 style="font-size:18px;margin:0 0 8px;color:#201c18;font-family:'Outfit',sans-serif;">About the Author: Manish Vaghasiya</h3>
-        <p style="font-size:14px;line-height:1.7;color:#594f44;margin:0 0 10px;">Manish Vaghasiya is a renowned Transformational Coach, Youth Mentor, and Inspirational Speaker based in Surat, Gujarat, India with over two decades of keynote speaking across schools, colleges, and public assemblies. Author of official Gujarati master handbooks 'Jivan Jitvu Che To Parivar Thi Sharu Karo' and 'Man Haryu To Badhu Haryu'.</p>
+        <p style="font-size:14px;line-height:1.7;color:#594f44;margin:0 0 10px;">Manish Vaghasiya is a transformational coach, Youth Mentor, and Inspirational Speaker based in Surat, Gujarat, India with over two decades of keynote speaking across schools, colleges, and public assemblies. Author of the Gujarati books 'Jivan Jitvu Che To Parivar Thi Sharu Karo' and 'Man Haryu To Badhu Haryu'.</p>
       </div>
 
       <div style="border-top:1px solid #eee8df;padding-top:28px;margin-top:40px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;">

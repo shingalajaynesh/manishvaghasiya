@@ -85,7 +85,7 @@ export function AboutPage() {
     <>
       <SeoHead
         title="About Manish Vaghasiya | Transformational Speaker, Author & Coach"
-        description="Discover Manish Vaghasiya's 20+ year journey, documented keynote seminars, official Gujarati master handbooks, and mission to empower youth and families."
+        description="Discover Manish Vaghasiya's 20+ year journey, documented keynote seminars, two Gujarati books, and mission to empower youth and families."
         canonicalUrl="https://www.manishvaghasiya.com/about"
         jsonLd={personJsonLd}
       />
@@ -453,7 +453,7 @@ export function AboutPage() {
               <div className="font-playfair text-xl font-bold text-[var(--accent-earth)] mb-1">2019–2023</div>
               <div className="text-sm font-bold text-[var(--text-strong)] mb-2">Master Handbooks & Digital Guidance</div>
               <p className="text-xs text-[var(--text-soft)] leading-relaxed">
-                Authored official master handbooks <em>'જીવન જીતવું છે તો પરિવારથી શરૂઆત કરો'</em> and <em>'મન હાર્યું તો બધું હાર્યું'</em>; building an active Gujarati-speaking readership.
+                Author of the Gujarati books <em>'જીવન જીતવું છે તો પરિવારથી શરૂઆત કરો'</em> and <em>'મન હાર્યું તો બધું હાર્યું'</em>; building an active Gujarati-speaking readership.
               </p>
             </div>
 
