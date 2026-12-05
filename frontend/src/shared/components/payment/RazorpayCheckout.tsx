@@ -13,7 +13,7 @@ import {
 } from '@ant-design/icons'
 import { useUser } from '@clerk/clerk-react'
 import { API_URL } from '../../lib/api'
-import { recordSuccessfulPurchase } from '../../lib/userPurchases'
+import { recordSuccessfulPurchase, getDownloadToken } from '../../lib/userPurchases'
 
 const { Title, Text, Paragraph } = Typography
 
@@ -130,11 +130,15 @@ export const RazorpayCheckout: React.FC<RazorpayCheckoutProps> = ({
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          amountInRupees,
+          // Price is decided by the server from bookId. For the combo, a token from a
+          // previously bought single book lets the server apply the upgrade price.
           buyerName: buyerName.trim() || 'Valued Reader',
           buyerEmail: buyerEmail.trim(),
           bookId,
-          itemName,
+          upgradeToken:
+            bookId === 'combo-bundle'
+              ? getDownloadToken('jivan-jitvu-che') || getDownloadToken('man-haryu-to-badhu-haryu') || undefined
+              : undefined,
         }),
       })
 
@@ -181,10 +185,6 @@ export const RazorpayCheckout: React.FC<RazorpayCheckoutProps> = ({
                 razorpay_payment_id: razorpayResponse.razorpay_payment_id,
                 razorpay_signature: razorpayResponse.razorpay_signature,
                 buyerName: buyerName.trim(),
-                buyerEmail: buyerEmail.trim(),
-                amount: amountInRupees,
-                bookId,
-                itemName,
               }),
             })
 

@@ -421,11 +421,8 @@ export function BookProductPage() {
         priceCurrency: 'INR',
         availability: 'https://schema.org/InStock',
       },
-      aggregateRating: {
-        '@type': 'AggregateRating',
-        ratingValue: '4.9',
-        reviewCount: '340',
-      },
+      // aggregateRating removed: Google requires ratings to come from real reviews
+      // visible on the page. Add it back only with genuine, verifiable review data.
     },
     {
       '@context': 'https://schema.org',

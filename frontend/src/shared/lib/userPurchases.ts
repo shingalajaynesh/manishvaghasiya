@@ -167,27 +167,24 @@ export function addPurchasedBook(userId: string | undefined, bookId: string): st
   })
 }
 
-export async function syncUserPurchasesFromBackend(userId?: string, userEmail?: string): Promise<string[]> {
-  if (!userEmail) return getUserPurchasedBooks(userId)
-  try {
-    const res = await fetch(`${API_URL}/api/payment/my-purchased-books?email=${encodeURIComponent(userEmail.trim())}`)
-    if (res.ok) {
-      const data = await res.json()
-      if (Array.isArray(data?.purchasedBooks) && data.purchasedBooks.length > 0) {
-        data.purchasedBooks.forEach((bId: string) => {
-          recordSuccessfulPurchase({
-            bookId: bId,
-            orderId: 'RESTORED_BY_EMAIL',
-            paymentId: 'RESTORED',
-            downloadToken: data.downloadToken,
-            buyerEmail: userEmail,
-            userId,
-          })
-        })
-      }
-    }
-  } catch (err) {
-    console.error('Failed to sync purchases from backend:', err)
-  }
+export async function syncUserPurchasesFromBackend(userId?: string, _userEmail?: string): Promise<string[]> {
+  // The server no longer hands out download tokens for an email address alone
+  // (anyone could type a buyer's email). Purchases made on this device are kept in
+  // localStorage; on other devices buyers use "Find my purchases", which emails
+  // fresh download links to their inbox (POST /api/payment/restore-purchases).
   return getUserPurchasedBooks(userId)
+}
+
+export async function requestPurchaseRestoreEmail(email: string): Promise<{ ok: boolean; message: string }> {
+  try {
+    const res = await fetch(`${API_URL}/api/payment/restore-purchases`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email: email.trim() }),
+    })
+    const data = await res.json().catch(() => ({}))
+    return { ok: res.ok, message: data?.message || data?.error || '' }
+  } catch {
+    return { ok: false, message: 'Could not connect to server. Please try again later.' }
+  }
 }

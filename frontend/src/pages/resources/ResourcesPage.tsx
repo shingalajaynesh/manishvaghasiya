@@ -18,7 +18,7 @@ import { PageHero } from '../../shared/components/site/PageHero'
 import { PageSection } from '../../shared/components/site/PageSection'
 import { SeoHead } from '../../shared/components/site/SeoHead'
 import { RazorpayCheckout } from '../../shared/components/payment/RazorpayCheckout'
-import { syncUserPurchasesFromBackend, isBookOwned as checkIsBookOwned, getDownloadToken } from '../../shared/lib/userPurchases'
+import { syncUserPurchasesFromBackend, requestPurchaseRestoreEmail, isBookOwned as checkIsBookOwned, getDownloadToken } from '../../shared/lib/userPurchases'
 import { API_URL } from '../../shared/lib/api'
 
 const { Paragraph, Title } = Typography
@@ -203,31 +203,21 @@ export function ResourcesPage() {
 
     setLookupLoading(true)
     try {
-      const res = await fetch(
-        `${API_URL}/api/payment/my-purchased-books?email=${encodeURIComponent(
-          lookupEmail.trim()
-        )}`
-      )
-      const data = await res.json()
-      if (data?.purchasedBooks && data.purchasedBooks.length > 0) {
-        setPurchasedBookIds((prev) => Array.from(new Set([...prev, ...data.purchasedBooks])))
+      const result = await requestPurchaseRestoreEmail(lookupEmail)
+      if (result.ok) {
         notification.success({
-          message: 'Purchases Found',
-          description: `We unlocked ${data.purchasedBooks.length} master e-book(s) linked to ${lookupEmail}.`,
+          message: 'Check Your Email (તમારો ઈમેલ તપાસો)',
+          description: `If ${lookupEmail.trim()} has any purchases, we've emailed fresh download links to it. Check your inbox and spam folder.`,
+          duration: 8,
         })
         setCustomerEmail(lookupEmail.trim())
         setLookupDrawerOpen(false)
       } else {
-        notification.info({
-          message: 'No Active Purchases Found',
-          description: `No completed orders found for ${lookupEmail}. If you purchased recently, please check your payment receipt email or contact support.`,
+        notification.error({
+          message: 'Request Failed',
+          description: result.message || 'Please try again later.',
         })
       }
-    } catch (e) {
-      notification.error({
-        message: 'Lookup Error',
-        description: 'Could not connect to server. Please try again later.',
-      })
     } finally {
       setLookupLoading(false)
     }
@@ -893,7 +883,7 @@ export function ResourcesPage() {
             className="flex h-11 w-full items-center justify-center gap-2 rounded-xl bg-[#D4A017] px-4 text-xs font-bold text-white shadow hover:bg-[#b88910] disabled:opacity-50"
           >
             <SearchOutlined />
-            <span>{lookupLoading ? 'Searching Purchases...' : 'Find & Unlock My Books'}</span>
+            <span>{lookupLoading ? 'Sending...' : 'Email My Download Links'}</span>
           </button>
 
           <div className="mt-6 rounded-xl border border-slate-200 bg-slate-50 p-4 text-xs text-slate-600">
