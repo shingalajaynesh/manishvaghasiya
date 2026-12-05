@@ -66,6 +66,10 @@ function isValidEmail(email: string): boolean {
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) && email.length <= 254
 }
 
+function cleanTag(value: unknown, max: number): string {
+  return typeof value === 'string' ? value.replace(/[^\w.\-]/g, '').slice(0, max) : ''
+}
+
 function escapeHtml(value: unknown): string {
   return String(value ?? '')
     .replace(/&/g, '&amp;')
@@ -226,7 +230,7 @@ const emailLimiter = rateLimit({
 // 1. Create Razorpay order (price is set here, never by the client)
 // ─────────────────────────────────────────────────────────────
 paymentRouter.post('/payment/create-ebook-order', async (req: Request, res: Response) => {
-  const { buyerEmail, buyerName, buyerPhone, bookId = 'jivan-jitvu-che', upgradeToken } = req.body || {}
+  const { buyerEmail, buyerName, buyerPhone, bookId = 'jivan-jitvu-che', upgradeToken, attribution } = req.body || {}
 
   if (!isCatalogId(bookId)) {
     return res.status(400).json({ error: 'Unknown book selected.' })
@@ -252,6 +256,9 @@ paymentRouter.post('/payment/create-ebook-order', async (req: Request, res: Resp
         bookId,
         expectedAmountInPaise: String(priceInRupees * 100),
         isUpgrade: isUpgrade ? 'true' : 'false',
+        source: cleanTag(attribution?.source, 40),
+        medium: cleanTag(attribution?.medium, 40),
+        campaign: cleanTag(attribution?.campaign, 60),
       },
     })
 
@@ -350,6 +357,9 @@ paymentRouter.post('/payment/verify-ebook-order', async (req: Request, res: Resp
             razorpayPaymentId: razorpay_payment_id,
             razorpaySignature: razorpay_signature,
             status: 'paid',
+            source: notes.source || 'direct',
+            medium: notes.medium || '',
+            campaign: notes.campaign || '',
           })
           console.log(`✅ Saved EbookPurchase for order ${razorpay_order_id} (bookId: ${orderBookId})`)
         }

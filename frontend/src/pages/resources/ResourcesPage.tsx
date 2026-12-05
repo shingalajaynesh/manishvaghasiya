@@ -234,7 +234,7 @@ export function ResourcesPage() {
       {/* Hero Section */}
       <PageHero
         eyebrow="Official Master Gujarati E-Books Publishing Store"
-        title="મનીષ વાઘાણિયા માસ્ટર ઈ-બુક સ્ટોર"
+        title="મનીષ વાઘાસિયા માસ્ટર ઈ-બુક સ્ટોર"
         description="સંસ્કાર, પરિવાર, માનસિક મજબૂતી અને સફળ જીવન માટેના બે સૌથી લોકપ્રિય ગુજરાતી પુસ્તકો. ઇન્સ્ટન્ટ PDF ડાઉનલોડ અને ઇન્ટરેક્ટિવ વેબ રીડર સાથે."
       />
 

@@ -57,14 +57,14 @@ const BOOKS_DATA: Record<string, BookMeta> = {
     subtitle: 'A 276-Page Master Handbook on Family Harmony, Youth Guidance & Emotional Strength',
     price: 199,
     totalPages: 276,
-    badge: 'OFFICIAL GUJARATI BESTSELLER',
+    badge: '12 LIFE LESSONS FOR EVERY FAMILY',
     coverImage: '/books/images/Jivan-Jitvu-Che-To-Parivar-Thi-Sharu-Karo_Gujarati.png',
     samplePdf: '/books/pdf/Jivan-Jitvu-Che-To-Parivar-Thi-Sharu-Karo_Sample_Preview.pdf',
     description:
       'વિદ્યાર્થી, માતા-પિતા અને દરેક પરિવાર માટે જીવન બદલતા ૧૨ પાઠ. આ પુસ્તક પરિવારમાં શાંતિ, સંવાદ અને મજબૂત સંબંધો સ્થાપિત કરવાની માસ્ટર બ્લૂપ્રિન્ટ છે.',
     longDescription: [
       'આજના ઝડપી અને સોશિયલ મીડિયાના યુગમાં દરેક પરિવાર સામે સૌથી મોટો પડકાર સંવાદનો અભાવ છે. એક જ ઘરમાં રહેતા પરિવારના સભ્યો મોબાઈલની દુનિયામાં ખોવાઈ ગયા છે.',
-      'મનીષ વાઘાણિયા દ્વારા વર્ષોના માર્ગદર્શન અને સેમિનાર્સના અનુભવથી લખાયેલું આ પુસ્તક ૨૭૬ પૃષ્ઠોમાં પરિવારનું સાચું મૂલ્ય, પેરેન્ટિંગ માસ્ટરી અને કૌટુંબિક શાંતિના વ્યવહારુ નિયમો આપે છે.',
+      'મનીષ વાઘાસિયા દ્વારા વર્ષોના માર્ગદર્શન અને સેમિનાર્સના અનુભવથી લખાયેલું આ પુસ્તક ૨૭૬ પૃષ્ઠોમાં પરિવારનું સાચું મૂલ્ય, પેરેન્ટિંગ માસ્ટરી અને કૌટુંબિક શાંતિના વ્યવહારુ નિયમો આપે છે.',
       'આ પુસ્તક વાંચ્યા પછી તમારા ઘરમાં દરરોજનો વિવાદ શાંત થશે, બાળકો સાથેનો સંબંધ મધુર બનશે અને સમગ્ર પરિવાર એક સંગઠિત તાકાત બનીને ઉભરશે.',
     ],
     pillars: [
@@ -163,7 +163,7 @@ const BOOKS_DATA: Record<string, BookMeta> = {
       'માનસિક મજબૂતી, અડગ આત્મવિશ્વાસ અને પડકારો સામે હિંમત રાખવાનું માસ્ટર ગાઇડ. ઓવરથિંકિંગ અને નિષ્ફળતાના ડરમાંથી મુક્તિ મેળવવાની શક્તિશાળી બ્લૂપ્રિન્ટ.',
     longDescription: [
       'જીવનમાં મોટાભાગના લોકો બહારના પડકારોથી નહીં, પરંતુ અંદરના નકારાત્મક વિચારો અને ઓવરથિંકિંગથી હારી જાય છે. જ્યારે મન હારી જાય ત્યારે સમગ્ર સામર્થ્ય નિષ્ફળ નીવડે છે.',
-      'મનીષ વાઘાણિયાનું આ પુસ્તક વિદ્યાર્થીઓ, યુવાનો અને મુશ્કેલ પરિસ્થિતિમાંથી પસાર થતી દરેક વ્યક્તિ માટે માનસિક કવચ સમાન છે.',
+      'મનીષ વાઘાસિયાનું આ પુસ્તક વિદ્યાર્થીઓ, યુવાનો અને મુશ્કેલ પરિસ્થિતિમાંથી પસાર થતી દરેક વ્યક્તિ માટે માનસિક કવચ સમાન છે.',
       'આ પુસ્તક તમને શીખવશે કે નિષ્ફળતા પછી કેવી રીતે બમણા જોશથી ઊભા થવું, ચિંતાઓને ક્રિયામાં કેવી રીતે ફેરવવી અને અડગ આત્મવિશ્વાસ કેવી રીતે કેળવવો.',
     ],
     pillars: [
@@ -252,7 +252,7 @@ const BOOKS_DATA: Record<string, BookMeta> = {
     description:
       'પરિવાર સુખ-શાંતિ + માનસિક મજબૂતીનું સંપૂર્ણ સંકલન. બંને માસ્ટર ઈ-બુકના સંપૂર્ણ ૪૨૬ પૃષ્ઠો માત્ર ₹૩૪૯ માં કાયમી એક્સેસ સાથે.',
     longDescription: [
-      'આ કોમ્બો બંડલમાં મનીષ વાઘાણિયાના બંને સૌથી લોકપ્રિય ગુજરાતી માસ્ટર પુસ્તકો એક સાથે મળે છે.',
+      'આ કોમ્બો બંડલમાં મનીષ વાઘાસિયાના બંને સૌથી લોકપ્રિય ગુજરાતી માસ્ટર પુસ્તકો એક સાથે મળે છે.',
       '૧. "જીવન જીતવું છે તો પરિવારથી શરૂઆત કરો" (૨૭૬ પૃષ્ઠો) - પરિવારમાં પ્રેમ, સંવાદ અને પેરેન્ટિંગ માસ્ટરી.',
       '૨. "મન હાર્યું તો બધું હાર્યું" (૧૫૦ પૃષ્ઠો) - માનસિક મજબૂતી, આત્મવિશ્વાસ અને ઓવરથિંકિંગમાંથી મુક્તિ.',
       'એકસાથે ખરીદી કરવાથી તમને બંને પુસ્તકોની સંપૂર્ણ PDF અને લાઇફટાઇમ વેબ રીડર એક્સેસ મળે છે.',
@@ -364,7 +364,7 @@ export function BookProductPage() {
     if (navigator.share) {
       navigator.share({
         title: book.gujaratiTitle,
-        text: `${book.gujaratiTitle} — મનીષ વાઘાણિયાનું માસ્ટર પુસ્તક`,
+        text: `${book.gujaratiTitle} — મનીષ વાઘાસિયાનું માસ્ટર પુસ્તક`,
         url: window.location.href,
       })
     } else {
@@ -444,7 +444,7 @@ export function BookProductPage() {
         title={`${book.gujaratiTitle} | Official Gujarati E-Book | Manish Vaghasiya`}
         description={book.description}
         canonicalUrl={`https://www.manishvaghasiya.com/books/${book.canonicalSlug}`}
-        ogImage={`https://www.manishvaghasiya.com${book.coverImage}`}
+        ogImage={`https://www.manishvaghasiya.com/og/${book.canonicalSlug}.jpg`}
         jsonLd={jsonLdData}
       />
 
@@ -493,19 +493,19 @@ export function BookProductPage() {
 
       {/* Breadcrumb Header */}
       <div className="editorial-container px-4 pt-6 pb-2">
-        <div className="flex items-center justify-between text-xs text-slate-500">
-          <div className="flex items-center gap-1.5">
+        <div className="flex items-center justify-between gap-3 text-xs text-slate-500">
+          <div className="flex min-w-0 flex-1 items-center gap-1.5 whitespace-nowrap">
             <Link to="/" className="hover:text-amber-700">Home</Link>
             <span>/</span>
             <Link to="/resources" className="hover:text-amber-700">E-Books Store</Link>
             <span>/</span>
-            <span className="text-slate-800 font-medium truncate max-w-[200px] sm:max-w-none">
+            <span className="min-w-0 truncate text-slate-800 font-medium">
               {book.gujaratiTitle}
             </span>
           </div>
           <button
             onClick={handleShare}
-            className="flex items-center gap-1 text-slate-600 hover:text-amber-700 font-medium"
+            className="flex shrink-0 items-center gap-1 text-slate-600 hover:text-amber-700 font-medium"
           >
             <ShareAltOutlined />
             <span>Share</span>
@@ -526,7 +526,7 @@ export function BookProductPage() {
                   alt={book.title}
                   className="relative w-56 sm:w-64 md:w-full max-w-[280px] mx-auto rounded-2xl shadow-xl border border-amber-100 object-cover transform transition duration-300 group-hover:scale-[1.02]"
                 />
-                <span className="absolute top-3 right-3 bg-amber-600/90 text-white text-[10px] font-bold px-2 py-0.5 rounded-full shadow">
+                <span className="absolute -top-3 -right-3 z-10 bg-amber-600 text-white text-[10px] font-bold px-2.5 py-1 rounded-full shadow-md ring-2 ring-white">
                   {book.totalPages} Pages
                 </span>
               </div>
@@ -538,7 +538,7 @@ export function BookProductPage() {
                     size="large"
                     icon={<EyeOutlined />}
                     block
-                    className="!rounded-2xl !border-amber-300 !text-amber-900 !font-semibold hover:!border-amber-500 hover:!bg-amber-50"
+                    className="!h-auto !min-h-[48px] !whitespace-normal !py-2.5 !px-4 !text-sm sm:!text-base !leading-snug !rounded-2xl !border-amber-300 !text-amber-900 !font-semibold hover:!border-amber-500 hover:!bg-amber-50"
                   >
                     પ્રથમ ૧૫ પૃષ્ઠો મફત વાંચો (Free Preview)
                   </Button>
@@ -577,7 +577,7 @@ export function BookProductPage() {
                   />
                   <div>
                     <p className="text-xs font-bold text-slate-900 leading-tight">
-                      મનીષ વાઘાણિયા (Manish Vaghasiya)
+                      મનીષ વાઘાસિયા (Manish Vaghasiya)
                     </p>
                     <p className="text-[11px] text-slate-500">
                       ગુજરાતી લેખક અને પ્રેરક વક્તા • 20+ Years Mentoring
@@ -758,7 +758,7 @@ export function BookProductPage() {
                 type="dashed"
                 size="large"
                 icon={<EyeOutlined />}
-                className="!rounded-2xl !font-semibold !text-amber-800 !border-amber-300 hover:!border-amber-500"
+                className="!h-auto !min-h-[48px] !max-w-full !whitespace-normal !py-2.5 !px-4 !text-sm sm:!text-base !leading-snug !rounded-2xl !font-semibold !text-amber-800 !border-amber-300 hover:!border-amber-500"
               >
                 પ્રથમ ૧૫ પૃષ્ઠો સેમ્પલ રીડરમાં વાંચો (Preview First 15 Pages)
               </Button>

@@ -9,6 +9,8 @@ const __dirname = path.dirname(__filename)
 const publicDir = path.resolve(__dirname, '../public')
 const outOptDir = path.resolve(publicDir, 'manish/opt')
 const outBooksOptDir = path.resolve(publicDir, 'books/images/opt')
+// Original full-size photos live outside public/ so they are not deployed
+const photoSourceDir = path.resolve(__dirname, '../photo-source')
 
 if (!fs.existsSync(outOptDir)) {
   fs.mkdirSync(outOptDir, { recursive: true })
@@ -50,7 +52,7 @@ async function run() {
   console.log('Optimizing images for Core Web Vitals (LCP < 2.5s)...')
 
   for (const img of imagesToOptimize) {
-    const inputPath = path.resolve(publicDir, img.in)
+    const inputPath = path.resolve(photoSourceDir, img.in)
     const outputPath = path.resolve(outOptDir, img.out)
 
     if (fs.existsSync(inputPath)) {

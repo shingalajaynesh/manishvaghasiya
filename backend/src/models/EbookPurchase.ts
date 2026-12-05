@@ -10,6 +10,9 @@ export interface EbookPurchaseDocument {
   razorpayPaymentId: string
   razorpaySignature?: string
   status: 'created' | 'paid' | 'failed'
+  source?: string
+  medium?: string
+  campaign?: string
   createdAt: Date
 }
 
@@ -23,6 +26,10 @@ export const ebookPurchaseSchema = new Schema<EbookPurchaseDocument>({
   razorpayPaymentId: { type: String, required: true },
   razorpaySignature: { type: String },
   status: { type: String, default: 'paid' },
+  // Marketing channel the buyer first came from (utm_source / referrer)
+  source: { type: String, trim: true },
+  medium: { type: String, trim: true },
+  campaign: { type: String, trim: true },
   createdAt: { type: Date, default: Date.now },
 })
 

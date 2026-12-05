@@ -7,6 +7,9 @@ import { router } from './router'
 import { LanguageProvider } from '../shared/lib/language'
 import { themeConfig } from '../shared/styles/themeConfig'
 import { AppClerkProvider } from '../shared/lib/clerk'
+import { captureAttribution } from '../shared/lib/attribution'
+
+captureAttribution()
 
 export default function App() {
   return (

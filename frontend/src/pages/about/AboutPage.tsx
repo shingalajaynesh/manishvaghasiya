@@ -168,7 +168,7 @@ export function AboutPage() {
             </span>
           </div>
           <Title level={3} className="font-playfair !mb-3 !text-2xl !text-[var(--text-strong)]">
-            Manish Vaghasiya\'s Core Teaching Frameworks
+            Manish Vaghasiya's Core Teaching Frameworks
           </Title>
           <Paragraph className="!mb-6 !text-sm !leading-7 !text-[var(--text-soft)]">
             Developed and refined across 20+ years of youth mentorship and family guidance across Gujarat, these practical frameworks form the basis of all our keynotes, books, and articles.
@@ -225,7 +225,7 @@ export function AboutPage() {
             <div className="flex items-center gap-2">
               <EnvironmentOutlined className="text-[#D4A017] text-lg" />
               <span className="text-xs font-bold uppercase tracking-wider text-[var(--accent-earth)]">
-                Verified Public Speaking History
+                Public Speaking History
               </span>
             </div>
             <Link to="/speaking-history" className="text-xs font-bold text-amber-800 hover:underline">
@@ -263,9 +263,9 @@ export function AboutPage() {
             <Button
               type="primary"
               onClick={() => navigate('/speaking-history')}
-              className="!rounded-xl !bg-[#D4A017] !font-bold"
+              className="!h-auto !min-h-[40px] !max-w-full !whitespace-normal !rounded-xl !bg-[#D4A017] !font-bold"
             >
-              Explore Complete Speaking Chronology & Institutional Record →
+              See full speaking history →
             </Button>
           </div>
         </div>
@@ -429,7 +429,7 @@ export function AboutPage() {
             Two Decades of Transformational Service
           </Title>
           <Paragraph className="!mb-6 !text-sm !leading-7 !text-[var(--text-soft)]">
-            A chronological timeline of Manish Vaghasiya\'s public journey, literature, and educational leadership across Gujarat.
+            A chronological timeline of Manish Vaghasiya's public journey, literature, and educational leadership across Gujarat.
           </Paragraph>
 
           <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
@@ -453,7 +453,7 @@ export function AboutPage() {
               <div className="font-playfair text-xl font-bold text-[var(--accent-earth)] mb-1">2019–2023</div>
               <div className="text-sm font-bold text-[var(--text-strong)] mb-2">Master Handbooks & Digital Guidance</div>
               <p className="text-xs text-[var(--text-soft)] leading-relaxed">
-                Authored official master handbooks <em>\'જીવન જીતવું છે તો પરિવારથી શરૂઆત કરો\'</em> and <em>\'મન હાર્યું તો બધું હાર્યું\'</em>; building an active Gujarati-speaking readership.
+                Authored official master handbooks <em>'જીવન જીતવું છે તો પરિવારથી શરૂઆત કરો'</em> and <em>'મન હાર્યું તો બધું હાર્યું'</em>; building an active Gujarati-speaking readership.
               </p>
             </div>
 

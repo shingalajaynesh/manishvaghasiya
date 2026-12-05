@@ -46,6 +46,7 @@ const topicHubs = [
     supportingArticleSlugs: [
       'how-parents-can-stop-comparing-children',
       'common-parenting-mistakes-in-indian-homes',
+      'balak-ne-sanskar-kevi-rite-aapva',
     ],
   },
   {
@@ -57,6 +58,8 @@ const topicHubs = [
       'father-and-son-relationship-problems-and-solutions',
       'how-to-handle-anger-in-relationships',
       'resolving-in-law-and-family-conflicts',
+      'saas-vahu-sambandh-samjan-nu-panchamrut',
+      'parivar-sathe-30-minute-samvad',
       'power-of-gratitude-and-daily-prayer-in-family-life',
     ],
   },
@@ -71,6 +74,7 @@ const topicHubs = [
       'daily-habits-of-highly-focused-students',
       'overcoming-procrastination-and-lazy-mindset',
       'handling-failure-in-business-and-career',
+      'safalta-pahela-mann-ma-bane-che-vidyarthi-mindset',
     ],
   },
 ]
@@ -133,7 +137,7 @@ const legalPages = [
     title: 'Our editorial standards for original, high-trust content.',
     description: 'Learn how our articles, guides, and educational materials are researched, written, and verified for quality.',
     sections: [
-      { heading: '1. Editorial Mission & E-E-A-T Standards', body: 'Our platform publishes high-value, practical life guidance for students, parents, and families. Every piece of content is created to address genuine audience questions surrounding youth confidence, family harmony, parenting dynamics, and personal development.' },
+      { heading: '1. Editorial Mission & Standards', body: 'Our platform publishes high-value, practical life guidance for students, parents, and families. Every piece of content is created to address genuine audience questions surrounding youth confidence, family harmony, parenting dynamics, and personal development.' },
       { heading: '2. Content Authorship & Editorial Workflow', body: 'Articles and educational guides draw directly upon Manish Vaghasiya\'s Gujarati seminar teachings, book insights, and real-world mentorship notes. Because the original discourses and notes are in Gujarati, content is translated and structured into English using editorial and AI-assisted drafting tools, followed by rigorous human review for factual accuracy, cultural resonance, and practical life utility.' },
       { heading: '3. Content Review and Revision Cycle', body: 'Articles and topic hubs undergo periodic editorial review to reflect current guidance, updated study methodologies, and audience feedback. Publication and last-updated timestamps are displayed on all articles to ensure transparency.' },
       { heading: '4. Editorial Independence', body: 'Our editorial advice is formulated independently of commercial partnerships. Educational recommendations are based entirely on merit, practical value, and relevance to reader well-being.' },
@@ -227,13 +231,14 @@ function renderFooter() {
       </div>
     </div>
     <div style="max-width:1200px;margin:32px auto 0;padding-top:24px;border-top:1px solid #38322c;text-align:center;font-size:12px;color:#9b9287;">
-      <p>© ${new Date().getFullYear()} Manish Vaghasiya. All rights reserved. Content on this platform is for educational and life guidance purposes.</p>
+      <p>© ${new Date().getFullYear()} Manish Vaghasiya. All rights reserved. Content on this website is for educational and life guidance purposes.</p>
     </div>
   </footer>`
 }
 
-function buildPageHtml({ title, description, canonicalUrl, mainContent, jsonLd, noIndex, robots }) {
+function buildPageHtml({ title, description, canonicalUrl, mainContent, jsonLd, noIndex, robots, ogImage, lang }) {
   let html = htmlTemplate
+  if (lang) html = html.replace(/<html lang="[^"]*">/, `<html lang="${lang}">`)
 
   // Replace <title>
   html = html.replace(/<title>[\s\S]*?<\/title>/, `<title>${title}</title>`)
@@ -248,6 +253,10 @@ function buildPageHtml({ title, description, canonicalUrl, mainContent, jsonLd, 
   html = html.replace(/<meta property="og:title"[\s\S]*?\/>/, `<meta property="og:title" content="${title}" />`)
   html = html.replace(/<meta property="og:description"[\s\S]*?\/>/, `<meta property="og:description" content="${description}" />`)
   html = html.replace(/<meta property="og:url"[\s\S]*?\/>/, `<meta property="og:url" content="${canonicalUrl}" />`)
+  if (ogImage) {
+    html = html.replace(/<meta property="og:image" content="[^"]*"\s*\/>/, `<meta property="og:image" content="${ogImage}" />`)
+    html = html.replace(/<meta name="twitter:image" content="[^"]*"\s*\/>/, `<meta name="twitter:image" content="${ogImage}" />`)
+  }
 
   // Replace Twitter
   html = html.replace(/<meta name="twitter:title"[\s\S]*?\/>/, `<meta name="twitter:title" content="${title}" />`)
@@ -492,6 +501,7 @@ articles.forEach(art => {
     description: art.excerpt,
     datePublished: art.publishedAt,
     dateModified: art.updatedAt,
+    inLanguage: art.language || 'en',
     mainEntityOfPage: { '@type': 'WebPage', '@id': canonicalUrl },
     author: {
       '@type': 'Person',
@@ -577,7 +587,7 @@ articles.forEach(art => {
       ${art.seminarCaseStudy ? `
         <div style="background:#f0f5ff;border:1px solid #adc6ff;border-radius:16px;padding:24px;margin:36px 0;">
           <div style="font-size:12px;font-weight:700;color:#1d39c4;text-transform:uppercase;">Real Seminar Case Vignette</div>
-          <h3 style="font-family:'Outfit',sans-serif;font-size:20px;color:#002c8c;margin:6px 0 4px;">${art.seminarCaseStudy.title}</h3>
+          <h3 style="font-family:'Outfit',sans-serif;font-size:20px;color:#002c8c;margin:6px 0 4px;">${art.seminarCaseStudy.title.replace(/^Illustrative Guidance Scenario:\s*/, '')}</h3>
           <div style="font-size:13px;color:#2f54eb;font-weight:600;margin-bottom:14px;">📍 ${art.seminarCaseStudy.locationOrEvent}</div>
           <p style="font-size:14px;line-height:1.6;color:#1f1f1f;margin-bottom:8px;"><strong>Context:</strong> ${art.seminarCaseStudy.attendeeContext}</p>
           <p style="font-size:14px;line-height:1.6;color:#1f1f1f;margin-bottom:8px;"><strong>Core Challenge:</strong> ${art.seminarCaseStudy.coreDilemma}</p>
@@ -632,7 +642,7 @@ articles.forEach(art => {
         This article reflects Manish Vaghasiya's educational mentorship and family guidance experience. It is provided for informational and self-development purposes only, and is not a substitute for clinical psychological diagnosis, psychiatric evaluation, or medical therapy. If you or a family member are facing severe psychological distress or mental health crises, please seek guidance from a licensed clinical healthcare practitioner.
       </div>
 
-      <!-- Author E-E-A-T Bio Box -->
+      <!-- Author Bio Box -->
       <div style="background:#fff9f2;border:1px solid #f2dfc6;border-radius:16px;padding:24px;margin-top:24px;">
         <h3 style="font-size:18px;margin:0 0 8px;color:#201c18;font-family:'Outfit',sans-serif;">About the Author: Manish Vaghasiya</h3>
         <p style="font-size:14px;line-height:1.7;color:#594f44;margin:0 0 10px;">Manish Vaghasiya is a renowned Transformational Coach, Youth Mentor, and Inspirational Speaker based in Surat, Gujarat, India with over two decades of keynote speaking across schools, colleges, and public assemblies. Author of official Gujarati master handbooks 'Jivan Jitvu Che To Parivar Thi Sharu Karo' and 'Man Haryu To Badhu Haryu'.</p>
@@ -652,6 +662,7 @@ articles.forEach(art => {
     mainContent: articleContent,
     jsonLd: articleJsonLd,
     noIndex: art.noIndex,
+    lang: art.language,
   }))
 })
 
@@ -764,7 +775,7 @@ const videosContent = `
     </div>
 
     <div style="text-align:center;margin-top:40px;">
-      <a href="https://www.youtube.com/channel/UC0VYCKxHEqllDtI3A_tqxCw" target="_blank" rel="noopener noreferrer" style="display:inline-block;background:#c0471b;color:#fff;font-weight:700;padding:12px 28px;border-radius:10px;text-decoration:none;">Subscribe on Official YouTube Channel</a>
+      <a href="https://www.youtube.com/channel/UCeu67v8x5d5Em3P0Wy1xG5A" target="_blank" rel="noopener noreferrer" style="display:inline-block;background:#c0471b;color:#fff;font-weight:700;padding:12px 28px;border-radius:10px;text-decoration:none;">Subscribe on Official YouTube Channel</a>
     </div>
   </section>
 `
@@ -780,22 +791,31 @@ writeStaticRoute('videos', buildPageHtml({
 const photosContent = `
   <section style="margin-bottom:48px;">
     <span style="color:#c0471b;font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:1px;">Event Gallery</span>
-    <h1 style="font-family:'Outfit',sans-serif;font-size:38px;margin:8px 0 16px;">Stage Keynotes & Seminar Gallery</h1>
+    <h1 style="font-family:'Outfit',sans-serif;font-size:38px;margin:8px 0 16px;">Photos from Manish Vaghasiya's seminars and talks</h1>
     <p style="font-size:18px;line-height:1.7;color:#594f44;max-width:800px;margin-bottom:36px;">Memorable moments from keynote seminars, youth workshops, and family guidance conventions delivered across India over two decades.</p>
 
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px;">
-      <div style="border:1px solid #e8e2d9;background:#fff;border-radius:16px;overflow:hidden;padding:16px;">
-        <h3 style="font-size:16px;margin:0 0 6px;">Youth Empowerment Convention</h3>
-        <p style="font-size:13px;color:#594f44;margin:0;">Surat Auditorium • Student & Faculty Assembly</p>
-      </div>
-      <div style="border:1px solid #e8e2d9;background:#fff;border-radius:16px;overflow:hidden;padding:16px;">
-        <h3 style="font-size:16px;margin:0 0 6px;">Parenting & Family Harmony Workshop</h3>
-        <p style="font-size:13px;color:#594f44;margin:0;">Ahmedabad Hall • Parenting & Family Forum</p>
-      </div>
-      <div style="border:1px solid #e8e2d9;background:#fff;border-radius:16px;overflow:hidden;padding:16px;">
-        <h3 style="font-size:16px;margin:0 0 6px;">Board Exam Confidence Masterclass</h3>
-        <p style="font-size:13px;color:#594f44;margin:0;">Rajkot Convention Center • Youth & Community Assembly</p>
-      </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;">
+      <figure style="margin:0;"><img src="/manish/opt/main-1.webp" alt="Manish Vaghasiya — Stage photo 1" loading="lazy" width="400" height="300" style="width:100%;height:auto;border-radius:12px;" /></figure>
+      <figure style="margin:0;"><img src="/manish/opt/main-2.webp" alt="Manish Vaghasiya — Stage photo 2" loading="lazy" width="400" height="300" style="width:100%;height:auto;border-radius:12px;" /></figure>
+      <figure style="margin:0;"><img src="/manish/opt/main-3.webp" alt="Manish Vaghasiya — Stage photo 3" loading="lazy" width="400" height="300" style="width:100%;height:auto;border-radius:12px;" /></figure>
+      <figure style="margin:0;"><img src="/manish/opt/main-4.webp" alt="Manish Vaghasiya — Stage photo 4" loading="lazy" width="400" height="300" style="width:100%;height:auto;border-radius:12px;" /></figure>
+      <figure style="margin:0;"><img src="/manish/opt/main-5.webp" alt="Manish Vaghasiya — Stage photo 5" loading="lazy" width="400" height="300" style="width:100%;height:auto;border-radius:12px;" /></figure>
+      <figure style="margin:0;"><img src="/manish/opt/main-6.webp" alt="Manish Vaghasiya — Stage photo 6" loading="lazy" width="400" height="300" style="width:100%;height:auto;border-radius:12px;" /></figure>
+      <figure style="margin:0;"><img src="/manish/opt/crowd-1.webp" alt="Manish Vaghasiya — Audience photo 1" loading="lazy" width="400" height="300" style="width:100%;height:auto;border-radius:12px;" /></figure>
+      <figure style="margin:0;"><img src="/manish/opt/crowd-2.webp" alt="Manish Vaghasiya — Audience photo 2" loading="lazy" width="400" height="300" style="width:100%;height:auto;border-radius:12px;" /></figure>
+      <figure style="margin:0;"><img src="/manish/opt/crowd-3.webp" alt="Manish Vaghasiya — Audience photo 3" loading="lazy" width="400" height="300" style="width:100%;height:auto;border-radius:12px;" /></figure>
+      <figure style="margin:0;"><img src="/manish/opt/crowd-4.webp" alt="Manish Vaghasiya — Audience photo 4" loading="lazy" width="400" height="300" style="width:100%;height:auto;border-radius:12px;" /></figure>
+      <figure style="margin:0;"><img src="/manish/opt/crowd-5.webp" alt="Manish Vaghasiya — Audience photo 5" loading="lazy" width="400" height="300" style="width:100%;height:auto;border-radius:12px;" /></figure>
+      <figure style="margin:0;"><img src="/manish/opt/crowd-6.webp" alt="Manish Vaghasiya — Audience photo 6" loading="lazy" width="400" height="300" style="width:100%;height:auto;border-radius:12px;" /></figure>
+      <figure style="margin:0;"><img src="/manish/opt/crowd-7.webp" alt="Manish Vaghasiya — Audience photo 7" loading="lazy" width="400" height="300" style="width:100%;height:auto;border-radius:12px;" /></figure>
+      <figure style="margin:0;"><img src="/manish/opt/moments-1.webp" alt="Manish Vaghasiya — Event moments photo 1" loading="lazy" width="400" height="300" style="width:100%;height:auto;border-radius:12px;" /></figure>
+      <figure style="margin:0;"><img src="/manish/opt/moments-2.webp" alt="Manish Vaghasiya — Event moments photo 2" loading="lazy" width="400" height="300" style="width:100%;height:auto;border-radius:12px;" /></figure>
+      <figure style="margin:0;"><img src="/manish/opt/moments-3.webp" alt="Manish Vaghasiya — Event moments photo 3" loading="lazy" width="400" height="300" style="width:100%;height:auto;border-radius:12px;" /></figure>
+      <figure style="margin:0;"><img src="/manish/opt/moments-4.webp" alt="Manish Vaghasiya — Event moments photo 4" loading="lazy" width="400" height="300" style="width:100%;height:auto;border-radius:12px;" /></figure>
+      <figure style="margin:0;"><img src="/manish/opt/moments-5.webp" alt="Manish Vaghasiya — Event moments photo 5" loading="lazy" width="400" height="300" style="width:100%;height:auto;border-radius:12px;" /></figure>
+      <figure style="margin:0;"><img src="/manish/opt/moments-6.webp" alt="Manish Vaghasiya — Event moments photo 6" loading="lazy" width="400" height="300" style="width:100%;height:auto;border-radius:12px;" /></figure>
+      <figure style="margin:0;"><img src="/manish/opt/moments-7.webp" alt="Manish Vaghasiya — Event moments photo 7" loading="lazy" width="400" height="300" style="width:100%;height:auto;border-radius:12px;" /></figure>
+      <figure style="margin:0;"><img src="/manish/opt/moments-8.webp" alt="Manish Vaghasiya — Event moments photo 8" loading="lazy" width="400" height="300" style="width:100%;height:auto;border-radius:12px;" /></figure>
     </div>
   </section>
 `
@@ -900,6 +920,7 @@ bookLandingPages.forEach((b) => {
     title: b.title,
     description: b.description,
     canonicalUrl: `https://www.manishvaghasiya.com/books/${b.slug}`,
+    ogImage: `https://www.manishvaghasiya.com/og/${b.slug}.jpg`,
     mainContent: content,
   }))
 })
@@ -974,8 +995,8 @@ legalPages.forEach(leg => {
 const speakingHistoryContent = `
   <section style="margin-bottom:48px;">
     <span style="color:#c0471b;font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:1px;">Credentials & Event Archive</span>
-    <h1 style="font-family:'Outfit',sans-serif;font-size:38px;margin:8px 0 16px;">Verified Speaking History & Institutional Keynotes</h1>
-    <p style="font-size:18px;line-height:1.7;color:#594f44;max-width:850px;margin-bottom:36px;">A transparent, documented record of live seminars, educational masterclasses, and family conventions delivered by Manish Vaghasiya across Gujarat over two decades.</p>
+    <h1 style="font-family:'Outfit',sans-serif;font-size:38px;margin:8px 0 16px;">Speaking History & Keynotes</h1>
+    <p style="font-size:18px;line-height:1.7;color:#594f44;max-width:850px;margin-bottom:36px;">A record of live seminars, educational masterclasses, and family conventions delivered by Manish Vaghasiya across Gujarat over two decades.</p>
 
     <!-- Key Statistics -->
     <div style="background:#faf8f5;border:1px solid #eee8df;border-radius:24px;padding:36px;margin-bottom:40px;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:24px;text-align:center;">
@@ -1109,7 +1130,7 @@ const speakingHistoryContent = `
 `
 
 writeStaticRoute('speaking-history', buildPageHtml({
-  title: 'Verified Speaking History & Seminar Archive | Manish Vaghasiya',
+  title: 'Speaking History & Seminar Archive | Manish Vaghasiya',
   description: 'Explore the chronological record of keynote seminars, youth workshops, and family conventions delivered by Manish Vaghasiya across Gujarat and India over two decades.',
   canonicalUrl: 'https://www.manishvaghasiya.com/speaking-history',
   mainContent: speakingHistoryContent,
@@ -1153,7 +1174,7 @@ const staticRedirects = [
   {
     source: 'evidence',
     destination: 'https://www.manishvaghasiya.com/speaking-history',
-    title: 'Verified Speaking History & Seminar Archive',
+    title: 'Speaking History & Seminar Archive',
   },
 ]
 

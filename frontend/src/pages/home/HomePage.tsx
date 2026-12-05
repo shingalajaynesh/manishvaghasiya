@@ -152,9 +152,9 @@ export function HomePage() {
               <Button
                 type="link"
                 onClick={() => navigate('/speaking-history')}
-                className="!text-xs !font-bold !text-amber-800 hover:!underline"
+                className="!h-auto !max-w-full !whitespace-normal !text-xs !font-bold !text-amber-800 hover:!underline"
               >
-                View Documented Speaking History & Institutional Keynote Records →
+                See speaking history →
               </Button>
             </div>
           </MotionSection>
@@ -436,7 +436,7 @@ export function HomePage() {
 
       <PageSection
         title="Photo highlights"
-        description="A quick visual preview from public events, with the full collection available on the dedicated gallery page."
+        description="A few moments from recent seminars and talks. See more in the photo gallery."
         tone="warm"
       >
         <EventPhotoCarousel />
@@ -469,7 +469,7 @@ export function HomePage() {
               onClick={() => navigate(routePaths.speakingHistory)}
               className="!rounded-xl !font-semibold"
             >
-              View Documented Speaking History
+              View Speaking History
             </Button>
           </div>
         </div>

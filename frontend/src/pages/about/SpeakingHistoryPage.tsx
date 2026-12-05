@@ -249,7 +249,7 @@ export function SpeakingHistoryPage() {
   return (
     <>
       <SeoHead
-        title="Verified Speaking History & Seminar Archive | Manish Vaghasiya"
+        title="Speaking History & Seminar Archive | Manish Vaghasiya"
         description="Explore the chronological record of keynote seminars, youth workshops, and family conventions delivered by Manish Vaghasiya across Gujarat and India over two decades."
         canonicalUrl="https://www.manishvaghasiya.com/speaking-history"
         jsonLd={speakingJsonLd}
@@ -257,13 +257,13 @@ export function SpeakingHistoryPage() {
 
       <PageHero
         eyebrow="Credentials & Event Archive"
-        title="Verified Speaking History & Institutional Keynotes"
-        description="A transparent, documented record of live seminars, educational masterclasses, and family conventions delivered by Manish Vaghasiya across Gujarat over two decades."
+        title="Speaking History & Keynotes"
+        description="A record of live seminars, educational masterclasses, and family conventions delivered by Manish Vaghasiya across Gujarat over two decades."
       />
 
       <PageSection
         title="Two Decades of Documented Public Impact"
-        description="Verifiable event timeline, major auditorium venues, audience numbers, and educational institutional hosts."
+        description="Event timeline, venues and host institutions."
       >
         {/* Core Credentials & Institutional Impact */}
         <div className="mb-12 rounded-3xl border border-amber-200 bg-gradient-to-r from-amber-50 via-orange-50/40 to-amber-50 p-8 shadow-editorial">
@@ -386,7 +386,7 @@ export function SpeakingHistoryPage() {
             <div>
               <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-red-600 mb-1">
                 <YoutubeOutlined className="text-base" />
-                <span>Verified YouTube Lectures & Keynotes</span>
+                <span>YouTube Lectures & Keynotes</span>
               </div>
               <Title level={3} className="font-playfair !mb-1 !text-2xl !text-[var(--text-strong)]">
                 Watch Full Keynote Speeches

@@ -14,6 +14,7 @@ import {
 import { useUser } from '@clerk/clerk-react'
 import { API_URL } from '../../lib/api'
 import { recordSuccessfulPurchase, getDownloadToken } from '../../lib/userPurchases'
+import { getAttribution, trackEvent } from '../../lib/attribution'
 
 const { Title, Text, Paragraph } = Typography
 
@@ -106,6 +107,7 @@ export const RazorpayCheckout: React.FC<RazorpayCheckoutProps> = ({
         setName(user.fullName || user.firstName || '')
       }
       setModalOpen(true)
+      trackEvent('checkout_open', { bookId })
     }
   }
 
@@ -135,6 +137,7 @@ export const RazorpayCheckout: React.FC<RazorpayCheckoutProps> = ({
           buyerName: buyerName.trim() || 'Valued Reader',
           buyerEmail: buyerEmail.trim(),
           bookId,
+          attribution: getAttribution() || undefined,
           upgradeToken:
             bookId === 'combo-bundle'
               ? getDownloadToken('jivan-jitvu-che') || getDownloadToken('man-haryu-to-badhu-haryu') || undefined
@@ -156,6 +159,7 @@ export const RazorpayCheckout: React.FC<RazorpayCheckoutProps> = ({
         throw new Error(orderData.error || 'Failed to create Razorpay order')
       }
 
+      trackEvent('checkout_start', { bookId, amount: orderData.amountInRupees || amountInRupees })
       const razorpayKey = import.meta.env.VITE_RAZORPAY_KEY_ID || orderData.keyId
 
       // 2. Open Razorpay Modal with Native UPI support (no phone number required)
@@ -194,6 +198,7 @@ export const RazorpayCheckout: React.FC<RazorpayCheckoutProps> = ({
             } catch {}
 
             if (verifyRes.ok && verifyData.success) {
+              trackEvent('purchase', { bookId, amount: Number(orderData.amountInRupees || amountInRupees) })
               // Save purchase to persistent local storage immediately
               recordSuccessfulPurchase({
                 bookId,
